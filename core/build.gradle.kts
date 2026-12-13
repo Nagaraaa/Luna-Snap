@@ -1,0 +1,50 @@
+plugins {
+    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.kotlinAndroid)
+    alias(libs.plugins.compose.compiler)
+}
+
+android {
+    namespace = rootProject.ext["applicationId"].toString() + ".core"
+    compileSdk = 35
+
+    defaultConfig {
+        minSdk = 28
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    kotlinOptions {
+        jvmTarget = "21"
+    }
+}
+
+dependencies {
+    compileOnly(libs.xposed.api)
+    testImplementation(libs.junit)
+    implementation(libs.coroutines)
+    implementation(libs.recyclerview)
+    implementation(libs.gson)
+    implementation(libs.okhttp)
+    implementation(libs.androidx.documentfile)
+    implementation(libs.rhino)
+
+    implementation(project(":common"))
+    implementation(project(":mapper"))
+
+    implementation(libs.androidx.activity.ktx)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.material.icons.core)
+    implementation(libs.androidx.material.ripple)
+    implementation(libs.androidx.material.icons.extended)
+    implementation(libs.androidx.material3)
+    implementation(libs.hiddenapibypass)
+}

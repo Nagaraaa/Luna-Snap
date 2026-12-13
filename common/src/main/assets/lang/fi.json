@@ -1,0 +1,1064 @@
+{
+    "setup": {
+        "dialogs": {
+            "select_language": "Valitse Kieli",
+            "save_folder": "Luna Snap vaatii tallennus oikeudet ladatakseen mediaa Snapchatista.\nValitse sijainti mihin media tallennetaan.",
+            "select_save_folder_button": "Valitse kansio"
+        },
+        "mappings": {
+            "dialog": "Useiden Snapchat -versioiden dynaaminen tuki edellyttää kartoituksia. Kartoitukset vaaditaan että Luna Snap toimisi oikein. Tämän ei pitäisi kestää yli 5 sekuntia.",
+            "generate_failure_no_snapchat": "Luna Snap ei havainnut Snapchattia, yritä asentaa Snapchat uudelleen.",
+            "generate_failure": "Kartoituksien luomisessa tapahtui virhe. Yritä uudelleen."
+        },
+        "permissions": {
+            "dialog": "Jatkaaksesi sinun on täytettävä seuraavat vaatimukset:",
+            "notification_access": "Ilmoitusten Käyttöoikeus",
+            "battery_optimization": "Akun Optimointi",
+            "display_over_other_apps": "Näytä Muiden Sovellusten Päällä",
+            "request_button": "Pyyntö"
+        }
+    },
+    "manager": {
+        "routes": {
+            "features": "Ominaisuudet",
+            "home": "Etusivu",
+            "home_settings": "Asetukset",
+            "home_logs": "Lokit",
+            "social": "Sosiaalinen",
+            "scripts": "Komentosarjat",
+            "tasks": "Tehtävät",
+            "logger_history": "Lokejen historia",
+            "logged_stories": "kirjattuja tarinoita",
+            "manage_scope": "Muokkaa laajuutta",
+            "messaging_preview": "Esikatsoa",
+            "friend_tracker": "Kavereiden Seuranta",
+            "edit_rule": "Muokkaa Sääntöä",
+            "theming": "Teemat",
+            "edit_theme": "Muokkaa Teemaa",
+            "manage_repos": "Hallinnoi arkistoja",
+            "file_imports": "Tiedostojen Tuonti",
+            "better_location": "Tarkempi Sijainti"
+        },
+        "sections": {
+            "features": {
+                "disabled": "Pois päältä",
+                "export_option": "Exporttaa",
+                "import_option": "Importtaa",
+                "reset_option": "Resetoida",
+                "saved_config_snackbar": "Config tallennettu",
+                "config_import_failure_toast": "Configin tuonti epäonnistui {error}",
+                "config_import_success_toast": "Config tuotu onnistuneesti",
+                "config_export_success_toast": "Config viety onnistuneesti"
+            },
+            "social": {
+                "streaks_expiration_short": "{Tunnit}h",
+                "friends_tab": "Kaverit",
+                "groups_tab": "Ryhmät",
+                "empty_hint": "Tyhjä"
+            },
+            "home_logs": {
+                "saved_logs_success_toast": "Lokit tallennettu onnistuneesti",
+                "saved_logs_failure_toast": "Epäonnistui tallentamaan lokit",
+                "no_logs_hint": "Ei lokeja saatavilla",
+                "clear_logs_button": "Tyhjennä lokit",
+                "export_logs_button": "Exporttaa lokit",
+                "saving_logs_toast": "Tallennetaan lokeja, tämä voi kestää hetken ..."
+            },
+            "home_settings": {
+                "actions_title": "Tapahtumat",
+                "message_logger_title": "viestiloggeri",
+                "debug_title": "debug",
+                "success_toast": "Valmis!",
+                "message_logger_summary": "Tekstit\ntarinat",
+                "export_button": "Exporttaa",
+                "clear_button": "Tyhjentää",
+                "view_logger_history_button": "Katso logger historia"
+            },
+            "home": {
+                "update_title": "SnapEnchance päivitys",
+                "update_content": "Versio {version} on saatavilla!",
+                "update_button": "Lataa",
+                "debug_build_summary_date": "Kasattu: {date} ({days} days ago)",
+                "debug_build_summary_content": "Versio {versionName} ({versionCode})",
+                "version_title": "Luna Snap · v{versionName}",
+                "debug_build_summary_title": "Käytössäsi on Luna Snapin Debug versio",
+                "quick_actions_title": "Nopeat toiminnot"
+            },
+            "tasks": {
+                "no_tasks": "Ei tehtäviä",
+                "merge_files_toast": "Yhdistetään tiedostoja",
+                "remove_selected_tasks_title": "Oletko varma että haluat poistaa valitut tehtävät?",
+                "remove_all_tasks_title": "Oletko varma että haluat poistaa kaikki tehtävät?",
+                "delete_files_option": "Myös poista tiedostot",
+                "remove_selected_tasks_confirm": "Poista tehtävät?",
+                "remove_all_tasks_confirm": "Poista kaikki tehtävät?",
+                "failed_to_open_file": "Tiedoston avaaminen epäonnistui"
+            },
+            "manage_scope": {
+                "logged_stories_button": "Näytä logatut tarinat",
+                "rules_title": "Säännöt",
+                "not_found": "Ei löydetty",
+                "streaks_expiration_text_expired": "Vanhentunut",
+                "reminder_button": "Aseta muistutus",
+                "delete_scope_confirm_dialog_title": "Oletko varma että haluat poistaa {scope}?",
+                "streaks_title": "Striikit",
+                "streaks_length_text": "Pituus: {length}",
+                "streaks_expiration_text": "Vanhentuu {eta}",
+                "e2ee_title": "Päästä päähän salaus",
+                "participants_text": "{count} osallistujat"
+            },
+            "logged_stories": {
+                "story_failed_to_load": "Epäonnistui lataamaan",
+                "no_stories": "Ei tarinoita löydetty",
+                "save_from_cache_button": "Tallenna Välimuistista"
+            },
+            "logger_history": {
+                "list_friend_format": "Kaveri {name}",
+                "list_group_format": "Ryhmä {group}",
+                "unknown_sender": "Tuntematon Lähettäjä",
+                "message_parse_failed": "Viestin jäsentäminen epäonnistui",
+                "no_more_messages": "Ei lisää viestejä",
+                "chat_attachment": "Liite {index}",
+                "empty_message": "Tyhjä Keskustelu Viesti",
+                "download_attachment_failed_toast": "Liitteen lataaminen epäonnistui",
+                "reverse_order_checkbox": "Järjestyksen flippaaminen"
+            },
+            "messaging_preview": {
+                "save_selection_option": "Tallenna Valinta",
+                "save_all_option": "Tallenna Kaikki",
+                "mark_all_as_seen_option": "Merkitse kaikki Snäpit nähdyksi",
+                "delete_selection_option": "Poista Valinta",
+                "delete_all_option": "Poista Kaikki",
+                "bridge_connection_failed": "Yhdistäminen Snapchattiin siltauksen kautta epäonnistui",
+                "unsave_selection_option": "Poista valittu Tallennus",
+                "unsave_all_option": "Poista tallennus Kaikista",
+                "mark_selection_as_seen_option": "Merkitse valittu Snäppi nähdyksi",
+                "bridge_init_failed": "Viesti sillan käyttöönotto epäonnistui",
+                "message_fetch_failed": "Viestien haku epäonnistui",
+                "no_message_hint": "Ei viestiä"
+            },
+            "better_location": {
+                "latitude_dialog_hint": "Leveysaste",
+                "longitude_dialog_hint": "Pituusaste",
+                "save_dialog_button": "Tallenna",
+                "spoofed_coordinates_title": "Leveysaste {latitude}, Pituusaste {longitude}",
+                "save_coordinates_dialog_title": "Tallenna koordinaatit",
+                "saved_name_dialog_hint": "Tallennettu Nimi",
+                "suspend_location_updates": "Keskeytä sijaintipäivitykset",
+                "saved_coordinates_title": "Tallennetut koordinaatit",
+                "choose_location_button": "Valitse Sijainti",
+                "teleport_to_friend_button": "Hyppää kaverin luokse",
+                "spoof_location_toggle": "Väärennä sijainti",
+                "search_bar": "Hae",
+                "no_friends_map": "Ei ystäviä kartalla",
+                "no_friends_found": "Ystäviä ei löytynyt",
+                "no_saved_coordinates_hint": "Ei tallennettuja koordinaatteja",
+                "delete_dialog_title": "Poista tallennettu koordinaatti",
+                "delete_dialog_message": "Haluatko varmasti poistaa tämän tallennetun koordinaatin?",
+                "teleport_to_friend_title": "Hyppää kaverin luokse"
+            },
+            "theming": {
+                "no_themes_hint": "Teemoja ei löytynyt"
+            },
+            "file_imports": {
+                "file_delete_failed": "Tiedoston poistaminen epäonnistui",
+                "no_files_hint": "Täältä voit tuoda tiedostoja käytettäväksi Snapchatissa. Tuo tiedosto painamalla alla olevaa painiketta.",
+                "import_file_button": "Tuo tiedosto",
+                "file_not_found": "Tiedostoa ei löytynyt",
+                "file_import_failed": "Tiedoston tuonti epäonnistui: {error}",
+                "file_imported": "Tiedoston tuonti onnistui"
+            }
+        },
+        "dialogs": {
+            "add_friend": {
+                "title": "Lisää Kaveri tai Ryhmä",
+                "search_hint": "Etsi",
+                "fetch_error": "Tietojen noutaminen epäonnistui",
+                "category_groups": "Ryhmät",
+                "category_friends": "Kaverit"
+            },
+            "messaging_action": {
+                "select_all_button": "Valitse Kaikki",
+                "title": "Valitse sisältö tyypit toimintoon"
+            },
+            "reset_config": {
+                "title": "Alusta config",
+                "content": "Oletko varma että haluat alustaa configin?",
+                "success_toast": "Config alustettu onnistuneesti"
+            },
+            "scripting_warning": {
+                "title": "Varoitus",
+                "content": "Luna Snap sisältää skriptityökalun, joka mahdollistaa käyttäjän määrittämän koodin suorittamisen. Ole erittäin varovainen ja asenna moduuleja vain tunnetuista ja luotettavista lähteistä. Luottamattomat moduulit voivat aiheuttaa tietoturvariskejä järjestelmällesi."
+            },
+            "export_config": {
+                "title": "Viedäänkö arkaluonteisia tietoja?",
+                "content": "Haluatko viedä configuraation arkaluontoisilla tiedoilla? (Kuten sijaintikoordinaatit jne.)"
+            },
+            "file_imports": {
+                "settings_select_file_hint": "Valitse tuotu tiedosto"
+            }
+        }
+    },
+    "rules": {
+        "modes": {
+            "blacklist": "Blacklist tila",
+            "whitelist": "Whitelist tila"
+        },
+        "properties": {
+            "auto_download": {
+                "name": "Automaattinen Lataus",
+                "description": "Lataa automaattisesti vastaanotetun snäpin avauksen yhteydessä",
+                "options": {
+                    "blacklist": "Sulje pois automaattisesta latauksesta",
+                    "whitelist": "Automaattinen Lataus"
+                }
+            },
+            "stealth": {
+                "name": "Stealth mode",
+                "description": "Estää ketään tietämästä, että olet avannut heidän snäpin tai chatin",
+                "options": {
+                    "blacklist": "Sulje pois haamutilasta",
+                    "whitelist": "Haamutila"
+                }
+            },
+            "auto_save": {
+                "name": "Automaattinen Tallennus",
+                "description": "Tallentaa chat-viestit katselun yhteydessä",
+                "options": {
+                    "blacklist": "Sulje pois automaattinen tallentaminen",
+                    "whitelist": "Automaattinen tallennus"
+                }
+            },
+            "hide_friend_feed": {
+                "name": "Piilota Ystäväsyötteestä"
+            },
+            "e2e_encryption": {
+                "name": "Käytä E2E-salausta"
+            },
+            "pin_conversation": {
+                "name": "Kiinnitä Keskustelu"
+            },
+            "unsaveable_messages": {
+                "options": {
+                    "blacklist": "Jätä pois tallentamattomista viesteistä",
+                    "whitelist": "Tallentamattomat viestit"
+                },
+                "name": "Tallentamattomat viestit",
+                "description": "Estä viestien tallentaminen chatissa muilta ihmisiltä"
+            },
+            "auto_open_snaps": {
+                "name": "Avaa Snäpit Automaattisesti",
+                "options": {
+                    "whitelist": "Avaa Snäpit Automaattisesti",
+                    "blacklist": "Poislue Automaattisesta Snäppien Avaamisesta"
+                },
+                "description": "Avaa snäpit automaattisesti vastaanottaessa"
+            }
+        },
+        "toasts": {
+            "disabled": "{ruleName} Poissa päältä",
+            "enabled": "{ruleName} Päällä"
+        }
+    },
+    "features": {
+        "notices": {
+            "unstable": "⚠ Epävakaa",
+            "ban_risk": "⚠ Voi aiheuttaa eston tilillesi",
+            "internal_behavior": "⚠ Voi rikkoa Snapchatin sisäisiä toiminnallisuuksia",
+            "require_native_hooks": "⚠ Tämä vaatii kokeellisen \"Native Hooks\" ominaisuuden toimiakseen"
+        },
+        "properties": {
+            "downloader": {
+                "name": "Lataaja",
+                "description": "Lataa Snapchat Mediaa",
+                "properties": {
+                    "save_folder": {
+                        "name": "Tallennus Kansio",
+                        "description": "Valitse kansio, johon kaikki media ladataan"
+                    },
+                    "auto_download_sources": {
+                        "name": "Automaattiset Latauslähteet",
+                        "description": "Valitse lähteet, joista ladataan automaattisesti"
+                    },
+                    "prevent_self_auto_download": {
+                        "name": "Estä Automaattiset Lataukset Itseltä",
+                        "description": "Estää omia Snappejasi latautumasta automaattisesti"
+                    },
+                    "path_format": {
+                        "name": "Polun Muoto",
+                        "description": "Määritä tiedostopolun muoto"
+                    },
+                    "allow_duplicate": {
+                        "name": "Salli Kaksoiskappaleet",
+                        "description": "Salli saman median lataamisen useita kertoja"
+                    },
+                    "merge_overlays": {
+                        "name": "Yhdistä Päälitasot",
+                        "description": "Yhdistää snäpin tekstin ja median yhdeksi tiedostoksi"
+                    },
+                    "force_image_format": {
+                        "name": "Pakota Kuvan Formaatti",
+                        "description": "Pakottaa tallentamaan kuvat valitussa formaatissa"
+                    },
+                    "force_voice_note_format": {
+                        "name": "Pakota äänimuistiinpanomuoto",
+                        "description": "Pakottaa äänimuistiinpanot tallentamaan tietyssä muodossa"
+                    },
+                    "download_profile_pictures": {
+                        "name": "Lataa profiilikuvat",
+                        "description": "Antaa sinun ladata profiilikuvia profiilin sivulta"
+                    },
+                    "ffmpeg_options": {
+                        "name": "FFmpeg Asetukset",
+                        "description": "Määritä FFmpeg-lisäasetukset",
+                        "properties": {
+                            "threads": {
+                                "name": "Säikeet",
+                                "description": "Määritä rinnakkaisten säikeiden määrä"
+                            },
+                            "preset": {
+                                "name": "Esiasetus",
+                                "description": "Aseta muunnoksen nopeus"
+                            },
+                            "constant_rate_factor": {
+                                "name": "Vakionopeustekijä",
+                                "description": "Aseta videoenkooderin vakionopeuskerroin\n 0-51 libx264: lle"
+                            },
+                            "video_bitrate": {
+                                "name": "Videon bittinopeus",
+                                "description": "Aseta videon bittinopeus (kbps)"
+                            },
+                            "audio_bitrate": {
+                                "name": "Äänen bittinopeus",
+                                "description": "Aseta äänen bittinopeus (kbps)"
+                            },
+                            "custom_video_codec": {
+                                "name": "Mukautettu Videokoodekki",
+                                "description": "Aseta mukautettu videokoodekki (esim. libx264)"
+                            },
+                            "custom_audio_codec": {
+                                "name": "Mukautettu Äänikoodekki",
+                                "description": "Aseta mukautettu äänikoodekki (esim. AAC)"
+                            }
+                        }
+                    },
+                    "download_context_menu": {
+                        "name": "Latauksen lisävalikko",
+                        "description": "Antaa sinun ladata/esikatsella viestit keskustelusta tai tarinasta lisävalikosta\nPitkä painallus napeista pakottaa latauksen"
+                    },
+                    "custom_path_format": {
+                        "description": "Määritä mukautettu polku formaatti ladatulle medialla\n\nMahdolliset muuttujat\n - %username%\n - %source%\n - %hash%\n - %date_time%",
+                        "name": "Mukautettu Polku Formaatti"
+                    },
+                    "opera_download_button": {
+                        "description": "Lisää latauspainike oikeaan yläkulmaan Snappia katsoessa\nPitkä painallus napeista pakottaa latauksen",
+                        "name": "Opera Lataus Painike"
+                    }
+                }
+            },
+            "user_interface": {
+                "name": "Ulkoasu",
+                "description": "Muuta Snapchatin ulkoasua ja tuntumaa",
+                "properties": {
+                    "enable_app_appearance": {
+                        "name": "Ota käyttöön sovelluksen ulkoasuasetukset",
+                        "description": "Ottaa käyttöön piilotetun sovelluksen ulkoasuasetuksen\nEi välttämättä vaadita uudemmissa Snapchat-versioissa"
+                    },
+                    "friend_feed_message_preview": {
+                        "name": "Ystäväsyötteen Viestien Esikatselu",
+                        "description": "Näyttää esikatselun ystäväsyötteen viimeisimmistä viesteistä",
+                        "properties": {
+                            "amount": {
+                                "name": "Määrä",
+                                "description": "Esikatseltavien viestien määrä"
+                            }
+                        }
+                    },
+                    "bootstrap_override": {
+                        "name": "Bootstrap Ohitus",
+                        "description": "Ohittaa käyttöliittymän bootstrap-asetukset",
+                        "properties": {
+                            "app_appearance": {
+                                "name": "Sovelluksen Ulkoasu",
+                                "description": "Asettaa pysyvän sovelluksen ulkoasun"
+                            },
+                            "home_tab": {
+                                "name": "Koti-välilehti",
+                                "description": "Valitse välilehti mikä aukeaa Snapchatin käynnistyessä"
+                            }
+                        }
+                    },
+                    "map_friend_nametags": {
+                        "name": "Parannetut ystäväkartan nimilaput",
+                        "description": "Parantaa ystävien nimilappuja Snapkartassa"
+                    },
+                    "streak_expiration_info": {
+                        "name": "Näytä Striikkien Vanhenemistiedot",
+                        "description": "Näyttää striikkien loppumisajastin streakkilaskurin vieressä"
+                    },
+                    "hide_friend_feed_entry": {
+                        "name": "Piilota ystäväsyöte",
+                        "description": "Piilottaa tietyn ystävän ystäväsyötteestä\n Käytä sosiaalisen median välilehteä hallitaksesi tätä ominaisuutta"
+                    },
+                    "hide_streak_restore": {
+                        "name": "Piilota streakkien palautus",
+                        "description": "Piilottaa Palauta-painikkeen ystäväsyötteessä"
+                    },
+                    "hide_ui_components": {
+                        "name": "Piilota käyttöliittymäkomponentit",
+                        "description": "Valitse piilotettavat käyttöliittymäkomponentit"
+                    },
+                    "disable_spotlight": {
+                        "name": "Poista Valokeila Käytöstä",
+                        "description": "Poistaa Valokeila-sivun käytöstä"
+                    },
+                    "friend_feed_menu_buttons": {
+                        "name": "Ystävän syötteen valikkopainikkeet",
+                        "description": "Valitse, mitkä painikkeet näytetään ystäväsyötteen valikkopalkissa"
+                    },
+                    "enable_friend_feed_menu_bar": {
+                        "name": "Ystäväsyötteen valikkopalkki",
+                        "description": "Ottaa käyttöön uuden ystäväsyötteen valikkopalkin"
+                    },
+                    "snap_preview": {
+                        "description": "Näyttää pienen esikatselun näkemättömien Snappien vieressä chatissa",
+                        "name": "Snap preview"
+                    },
+                    "prevent_message_list_auto_scroll": {
+                        "description": "Estää viestiluetteloa menemästä alas viestiä lähetettäessä/vastaanotettaessa",
+                        "name": "Estä viestiluettelon automaattinen vieritys"
+                    },
+                    "hide_story_suggestions": {
+                        "name": "Piilota tarinaehdotukset",
+                        "description": "Poistaa ehdotukset Stories-sivulta"
+                    },
+                    "edit_text_override": {
+                        "description": "Ohittaa tekstikentän toiminnan",
+                        "name": "Muokkaa tekstin ohitusta"
+                    },
+                    "custom_theme": {
+                        "name": "Mukautettu Teema",
+                        "description": "Mukauta Snapchatin värejä\nHuomautus: jos valitset tumman teeman (kuten AMOLED), saatat joutua ottamaan tumman tilan käyttöön sovelluksen ulkoasuasetuksissa varmistaaksesi oikein toimivuuden"
+                    },
+                    "opera_media_quick_info": {
+                        "name": "Opera Media pikatiedot",
+                        "description": "Näyttää hyödyllisiä tietoja mediasta, kuten luontipäivämäärän Opera-katseluohjelman kontekstivalikossa"
+                    },
+                    "old_bitmoji_selfie": {
+                        "name": "Vanha Bitmoji-selfie",
+                        "description": "Tuo takaisin Bitmoji-selfiet vanhemmista Snapchat-versioista"
+                    },
+                    "auto_close_friend_feed_menu": {
+                        "name": "Sulje kaverisyötevalikko automaattisesti"
+                    },
+                    "stealth_mode_indicator": {
+                        "description": "Lisää 👻-emojin Stealth modessa käytyjen keskustelujen viereen"
+                    }
+                }
+            },
+            "messaging": {
+                "name": "Viestintä",
+                "description": "Muuta tapaa, jolla olet vuorovaikutuksessa ystävien kanssa",
+                "properties": {
+                    "anonymous_story_viewing": {
+                        "name": "Nimetön tarinan katselu",
+                        "description": "Estää ketään tietämästä, että olet nähnyt heidän tarinansa"
+                    },
+                    "hide_bitmoji_presence": {
+                        "name": "Piilota Bitmojin läsnäolo",
+                        "description": "Estää Bitmojia ponnahtamasta esiin chatissa"
+                    },
+                    "hide_typing_notifications": {
+                        "name": "Piilota Kirjoitusilmoitukset",
+                        "description": "Estää ketään huomaamasta, että kirjoitat viestiä"
+                    },
+                    "unlimited_snap_view_time": {
+                        "name": "Rajatot Snapin Katseluaika",
+                        "description": "Poistaa snäppien katselun aikarajan käytöstä"
+                    },
+                    "disable_replay_in_ff": {
+                        "name": "Poista uusinta käytöstä FF: ssä",
+                        "description": "Poistaa käytöstä mahdollisuuden toistaa kaverisyötteestä pitkällä painalluksella"
+                    },
+                    "prevent_message_sending": {
+                        "name": "Estä Viestien Lähettäminen",
+                        "description": "Estää tietyntyyppisten viestien lähettämisen"
+                    },
+                    "better_notifications": {
+                        "name": "Paremmat ilmoitukset",
+                        "description": "Antaa enemmän tietoja vastaanotetuissa ilmoituksissa",
+                        "properties": {
+                            "media_preview": {
+                                "name": "Median esikatselu"
+                            },
+                            "smart_replies": {
+                                "name": "Älykkäät vastaukset"
+                            },
+                            "group_notifications": {
+                                "name": "Ryhmän ilmoitukset"
+                            },
+                            "chat_preview": {
+                                "name": "Chatin esikatselu"
+                            },
+                            "download_button": {
+                                "name": "Lataa-painike"
+                            },
+                            "reply_button": {
+                                "name": "Vastaa-painike"
+                            },
+                            "media_caption": {
+                                "name": "Median kuvateksti"
+                            }
+                        }
+                    },
+                    "notification_blacklist": {
+                        "name": "Ilmoitusten Esto Lista",
+                        "description": "Valitse ilmoitukset joita et halua nähdä"
+                    },
+                    "message_logger": {
+                        "name": "Viestiloki",
+                        "description": "Estää viestien poistamisen",
+                        "properties": {
+                            "auto_purge": {
+                                "name": "Automaattinen puhdistus"
+                            },
+                            "message_filter": {
+                                "name": "Viestisuodatin"
+                            }
+                        }
+                    },
+                    "auto_save_messages_in_conversations": {
+                        "name": "Automaattinen Viestien Tallennus",
+                        "description": "Tallentaa automaattisesti jokaisen keskustelun viestin"
+                    },
+                    "gallery_media_send_override": {
+                        "name": "Gallerian Medialähetyksen Ohitus",
+                        "description": "Väärennä median lähde lähetettäessä galleriasta"
+                    },
+                    "mark_snap_as_seen_button": {
+                        "description": "Lisää painikkeen, joka merkitsee Snapin sellaisena kuin se näkyy sitä katseltaessa.\nTämä toimii myös silloin, kun Stealth Mode on käytössä",
+                        "name": "Merkitse Snap nähdyksi"
+                    },
+                    "bypass_screenshot_detection": {
+                        "name": "Ohita kuvakaappaus tunnistus",
+                        "description": "Estää Snapchatia havaitsemasta, kun otat kuvakaappauksen"
+                    },
+                    "prevent_story_rewatch_indicator": {
+                        "name": "Estä tarinan uudelleenkatselun indikaattori",
+                        "description": "Estää ketään tietämästä, että olet katsonut heidän tarinansa uudelleen"
+                    },
+                    "hide_peek_a_peek": {
+                        "name": "Piilota Peek-a-Peek",
+                        "description": "Estää ilmoituksen lähettämisen, kun pyyhkäiset puoliksi keskusteluun"
+                    },
+                    "auto_mark_as_read": {
+                        "name": "Merkitse automaattisesti luetuksi",
+                        "description": "Merkitsee viestit/napsautukset automaattisesti luetuiksi, vaikka Stealth Mode olisi käytössä"
+                    },
+                    "skip_when_marking_as_seen": {
+                        "name": "Ohita, kun merkitset nähdyksi"
+                    },
+                    "half_swipe_notifier": {
+                        "properties": {
+                            "min_duration": {
+                                "name": "Minimikesto"
+                            },
+                            "max_duration": {
+                                "name": "Enimmäiskesto"
+                            }
+                        }
+                    }
+                }
+            },
+            "global": {
+                "name": "Globaali",
+                "description": "Säädä Globaaleja Snapchatin Asetuksia",
+                "properties": {
+                    "snapchat_plus": {
+                        "name": "Snapchat Plus",
+                        "description": "Ota käyttöön Snapchat Plus ominaisuudet\nJotkin palvelinpohjaiset ominaisuudet eivät välttämättä toimi"
+                    },
+                    "auto_updater": {
+                        "name": "Automaattiset Päivitykset",
+                        "description": "Tarkistaa automaattisesti uudet päivitykset"
+                    },
+                    "disable_metrics": {
+                        "name": "Poista Analytiikka Käytöstä",
+                        "description": "Estä analyyttisten tietojen lähettäminen Snapchatille"
+                    },
+                    "block_ads": {
+                        "name": "Estä Mainokset",
+                        "description": "Estää mainoksia näkymästä"
+                    },
+                    "bypass_video_length_restriction": {
+                        "name": "Ohita videon pituus rajoitukset",
+                        "description": "Yksittäinen: lähettää yhden videon\nKatkottu: katkaise videot muokkauksen jälkeen"
+                    },
+                    "disable_google_play_dialogs": {
+                        "name": "Poista Google Play -palveluiden valintaikkunat käytöstä",
+                        "description": "Estä Google Play -palveluiden saatavuusvalintaikkunoiden näyttäminen"
+                    },
+                    "disable_snap_splitting": {
+                        "name": "Poista Snäppien katkominen käytöstä",
+                        "description": "Estää Snäppejä jakautumasta useisiin osiin\nLähettämäsi kuvat muuttuvat videoiksi"
+                    },
+                    "better_location": {
+                        "properties": {
+                            "walk_radius": {
+                                "name": "Kävelysäde"
+                            },
+                            "spoof_location": {
+                                "name": "Väärennä sijainti"
+                            },
+                            "spoof_headphones": {
+                                "name": "Väärennä Kuulokkeet"
+                            }
+                        },
+                        "name": "Tarkempi Sijainti"
+                    }
+                }
+            },
+            "rules": {
+                "name": "Säännöt",
+                "description": "Hallitse yksittäisten henkilöiden automaattisia ominaisuuksia"
+            },
+            "camera": {
+                "name": "Kamera",
+                "description": "Säädä oikeat asetukset täydellisen kuvan saamiseksi",
+                "properties": {
+                    "immersive_camera_preview": {
+                        "name": "Mukaansatempaava esikatselu",
+                        "description": "Estää Snapchatia rajaamasta kameran esikatselua.\nTämä saattaa aiheuttaa kameran välkkymistä joissakin laitteissa"
+                    },
+                    "force_camera_source_encoding": {
+                        "name": "Pakota kameran lähdekoodaus",
+                        "description": "Pakottaa kameran lähdekoodauksen"
+                    },
+                    "black_photos": {
+                        "name": "Mustat valokuvat"
+                    },
+                    "disable_cameras": {
+                        "name": "Poista kamerat käytöstä"
+                    },
+                    "custom_resolution": {
+                        "name": "Mukautettu resoluutio"
+                    },
+                    "hevc_recording": {
+                        "name": "HEVC-Nauhoitus"
+                    }
+                }
+            },
+            "streaks_reminder": {
+                "name": "Striikkien muistutukset",
+                "description": "Muistuttaa sinua loppuvista striikeistä",
+                "properties": {
+                    "interval": {
+                        "name": "Aikaväli",
+                        "description": "Kuinka usein sinua muistutetaan (tunneissa)"
+                    },
+                    "remaining_hours": {
+                        "name": "Jäljellä Oleva Aika",
+                        "description": "Jäljellä oleva aika ennen kuin muistutus näytetään"
+                    },
+                    "group_notifications": {
+                        "name": "Ryhmä ilmoitukset",
+                        "description": "Näytä ilmoitukset yhdessä ryhmässä"
+                    }
+                }
+            },
+            "experimental": {
+                "name": "Kokeelliset",
+                "description": "Kokeelliset ominaisuudet",
+                "properties": {
+                    "native_hooks": {
+                        "name": "Native Hooks",
+                        "description": "Vaarallinen ominaisuus joka kytkeytyy Snapchatin alkuperäiseen koodiin",
+                        "properties": {
+                            "disable_bitmoji": {
+                                "name": "Poista Bitmoji Käytöstä",
+                                "description": "Poista kavereiden profiili Bitmojit käytöstä"
+                            },
+                            "composer_hooks": {
+                                "name": "Composer hooks",
+                                "properties": {
+                                    "composer_console": {
+                                        "name": "Composer Konsoli"
+                                    },
+                                    "composer_logs": {
+                                        "name": "Composer Lokit"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "spoof": {
+                        "name": "Väärennä",
+                        "description": "Väärennä erinäisiä tietoja sinusta",
+                        "properties": {
+                            "fingerprint": {
+                                "name": "Laitteen sormenjälki"
+                            },
+                            "android_id": {
+                                "name": "Androidin ID"
+                            }
+                        }
+                    },
+                    "infinite_story_boost": {
+                        "name": "Loputon Tarinan Tehostus",
+                        "description": "Ohita Story Boost Limit -viive"
+                    },
+                    "meo_passcode_bypass": {
+                        "name": "Vain Omille Silmille- Tunnuskoodin Ohitus",
+                        "description": "Ohittaa salasanan \"Vain omille silmille\" osioon\nTämä toimii vain, jos salasana on syötetty oikein aiemmin"
+                    },
+                    "no_friend_score_delay": {
+                        "name": "Ei Snäppi-Score Viivettä",
+                        "description": "Poistaa viiveen katsottaessa Snäppi-scorea"
+                    },
+                    "e2ee": {
+                        "name": "End-To-End Salaus",
+                        "description": "Salaa viestisi AES: llä jaetun salaisen avaimen avulla\n Muista tallentaa avaimesi turvalliseen paikkaan!",
+                        "properties": {
+                            "encrypted_message_indicator": {
+                                "name": "Salatun viestin ilmaisin",
+                                "description": "Lisää 🔒 emoji salattujen viestien viereen"
+                            },
+                            "force_message_encryption": {
+                                "name": "Pakota Viestien Salaus",
+                                "description": "Estää salattujen viestien lähettämisen ihmisille, joilla ei ole E2E-salausta käytössä vain kun useita keskusteluja on valittu"
+                            }
+                        }
+                    },
+                    "add_friend_source_spoof": {
+                        "name": "Lisää ystävälähteen huijaus",
+                        "description": "Väärentää mistä kaveripyyntö on peräisin"
+                    },
+                    "hidden_snapchat_plus_features": {
+                        "name": "Piilotetut Snapchat Plus -ominaisuudet",
+                        "description": "Ottaa käyttöön julkaisemattomat/beta Snapchat Plus -ominaisuudet\nEi ehkä toimi vanhemmissa Snapchat-versioissa"
+                    },
+                    "better_transcript": {
+                        "properties": {
+                            "enhanced_transcript": {
+                                "name": "Parannettu transkriptio"
+                            }
+                        },
+                        "name": "Parempi transkriptio"
+                    },
+                    "app_lock": {
+                        "name": "Sovelluksen lukitus"
+                    },
+                    "cof_experiments": {
+                        "name": "COF experiments"
+                    },
+                    "edit_message": {
+                        "name": "Muokkaa viestejä"
+                    },
+                    "story_logger": {
+                        "name": "Tarinoiden Tallentaja"
+                    },
+                    "call_recorder": {
+                        "name": "Puhelun tallennin"
+                    },
+                    "account_switcher": {
+                        "name": "Tilinvaihtaja"
+                    }
+                }
+            },
+            "scripting": {
+                "name": "Komentojono",
+                "description": "Suorita mukautettuja komentosarjoja laajentaaksesi SnapEnhancea",
+                "properties": {
+                    "developer_mode": {
+                        "name": "Kehittäjätila",
+                        "description": "Näyttää virheenkorjaustiedot Snapchatin käyttöliittymässä"
+                    },
+                    "module_folder": {
+                        "name": "Moduulin kansio",
+                        "description": "Kansio, jossa komentosarjat sijaitsevat"
+                    },
+                    "auto_reload": {
+                        "name": "Automaattinen uudelleenlataus"
+                    },
+                    "integrated_ui": {
+                        "name": "Integroitu käyttöliittymä"
+                    }
+                }
+            },
+            "friend_tracker": {
+                "name": "Ystävä Tracker",
+                "properties": {
+                    "auto_purge": {
+                        "name": "Automaattinen puhdistus"
+                    }
+                }
+            }
+        },
+        "options": {
+            "app_appearance": {
+                "always_light": "Aina Vaalea",
+                "always_dark": "Aina Tumma"
+            },
+            "friend_feed_menu_buttons": {
+                "auto_download": "⬇️ Automaattinen Lataus",
+                "auto_save": "💬 Automaattinen Viestien Tallennus",
+                "stealth": "👻 Haamutila",
+                "conversation_info": "👤 Keskustelun Tiedot",
+                "e2e_encryption": "🔒 Käytä E2E-salausta"
+            },
+            "path_format": {
+                "create_author_folder": "Luo kansio jokaiselle kirjoittajalle",
+                "create_source_folder": "Luo oma kansio jokaiselle median lähdetyypille",
+                "append_hash": "Lisää tiedoston nimeen yksilöllinen tiiviste",
+                "append_source": "Lisää median lähde tiedoston nimeen",
+                "append_username": "Lisää käyttäjänimi tiedoston nimeen",
+                "append_date_time": "Lisää päivämäärä ja aika tiedoston nimeen"
+            },
+            "auto_download_sources": {
+                "friend_snaps": "Kaverien Snäpit",
+                "friend_stories": "Kaverien Tarinat",
+                "public_stories": "Julkiset Tarinat",
+                "spotlight": "Valokeila"
+            },
+            "logging": {
+                "started": "Aloitettu",
+                "success": "Suoritettu",
+                "progress": "Edistyminen",
+                "failure": "Epäonnistui"
+            },
+            "notifications": {
+                "chat_screenshot": "Kuvakaappaus",
+                "chat_screen_record": "Näytön Tallennus",
+                "snap_replay": "Snapin Uudelleenkatselu",
+                "camera_roll_save": "Tallennettu kameranrullaan",
+                "chat": "Chatti",
+                "chat_reply": "Chatin Vastaus",
+                "snap": "Snap",
+                "typing": "Kirjoittaa",
+                "stories": "Tarinat",
+                "chat_reaction": "DM Reaktio",
+                "group_chat_reaction": "Ryhmän Reaktio",
+                "initiate_audio": "Saapuva Äänipuhelu",
+                "abandon_audio": "Vastaamaton Äänipuhelu",
+                "initiate_video": "Saapuva Videopuhelu",
+                "abandon_video": "Vastaamaton Videopuhelu"
+            },
+            "gallery_media_send_override": {
+                "ORIGINAL": "Alkuperäinen",
+                "NOTE": "Ääniviesti",
+                "SNAP": "Snap",
+                "always_ask": "Kysy aina"
+            },
+            "hide_ui_components": {
+                "hide_profile_call_buttons": "Poista Profiilin Soittopainikkeet",
+                "hide_chat_call_buttons": "Poista Chatin Puhelupainikkeet",
+                "hide_live_location_share_button": "Poista Sijainnin Jakopainike",
+                "hide_stickers_button": "Poista Tarrat -painike",
+                "hide_voice_record_button": "Poista Äänityspainike"
+            },
+            "home_tab": {
+                "map": "Kartta",
+                "chat": "Chatti",
+                "camera": "Kamera",
+                "discover": "Tutustu",
+                "spotlight": "Valokeila"
+            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Käyttäjänimellä",
+                "added_by_mention": "Maininnasta",
+                "added_by_group_chat": "Ryhmäkeskustelusta",
+                "added_by_qr_code": "QR-koodilla",
+                "added_by_community": "Yhteisöstä"
+            },
+            "bypass_video_length_restriction": {
+                "single": "Yksittäinen media",
+                "split": "Jaettu media"
+            },
+            "auto_purge": {
+                "3_months": "3 Kuukautta",
+                "6_months": "6 Kuukautta",
+                "3_hours": "3 Tuntia",
+                "6_hours": "6 Tuntia",
+                "12_hours": "12 Tuntia",
+                "1_day": "1 Päivä",
+                "3_days": "3 Päivää",
+                "1_week": "1 Viikko",
+                "2_weeks": "2 Viikkoa",
+                "1_month": "1 kuukausi",
+                "1_hour": "1 Tunti"
+            },
+            "disable_story_sections": {
+                "suggested_stories": "Ehdotetut tarinat"
+            },
+            "disable_confirmation_dialogs": {
+                "remove_friend": "Poista ystävä",
+                "block_friend": "Estä ystävä",
+                "ignore_friend": "Ignoraa ystävä",
+                "hide_friend": "Piilota ystävä",
+                "hide_conversation": "Piilota keskustelu",
+                "erase_message": "Poista viesti"
+            },
+            "old_bitmoji_selfie": {
+                "2d": "2D bitmoji",
+                "3d": "3D bitmoji"
+            },
+            "auto_reload": {
+                "snapchat_only": "Vain Snapchat"
+            }
+        }
+    },
+    "friend_menu_option": {
+        "preview": "Esikatselu",
+        "stealth_mode": "",
+        "auto_download_blacklist": "Automaattisen latauksen esto lista",
+        "anti_auto_save": "Automaattisen tallennuksen esto"
+    },
+    "chat_action_menu": {
+        "preview_button": "Esikatselu",
+        "download_button": "Lataa",
+        "delete_logged_message_button": "Poista kirjattu viesti"
+    },
+    "opera_context_menu": {
+        "download": "Lataa Media"
+    },
+    "modal_option": {
+        "profile_info": "Profiilin Tiedot",
+        "close": "Sulje"
+    },
+    "gallery_media_send_override": {
+        "multiple_media_toast": "Voit lähettää vain yhden median kerrallaan"
+    },
+    "conversation_preview": {
+        "streak_expiration": "loppuu {day} päivän {hour} tunnin {minute} minuutin kuluttua",
+        "total_messages": "Lähetetyt/vastaanotetut viestit yhteensä: {count}",
+        "title": "Esikatselu",
+        "unknown_user": "Tuntematon käyttäjä"
+    },
+    "profile_info": {
+        "title": "Profiilin tiedot",
+        "first_created_username": "Ensimmäinen Käyttäjätunnus",
+        "mutable_username": "Muutettava Käyttäjätunnus",
+        "display_name": "Näyttönimi",
+        "added_date": "Lisätty Päivämäärä",
+        "birthday": "Syntymäpäivä: {month} {day}",
+        "friendship": "Ystävyys",
+        "add_source": "Lisää lähde",
+        "snapchat_plus": "Snapchat Plus",
+        "snapchat_plus_state": {
+            "subscribed": "Tilattu",
+            "not_subscribed": "Ei Tilattu"
+        }
+    },
+    "chat_export": {
+        "dialog_negative_button": "Peruuta",
+        "dialog_positive_button": "Vie",
+        "exported_to": "Viety {path}",
+        "exporting_chats": "Viedään Keskusteluja...",
+        "processing_chats": "Käsitellään {amount} keskustelu(a)...",
+        "export_fail": "Ei voitu viedä keskustelua {conversation}",
+        "writing_output": "Tulostetta kirjoitetaan...",
+        "finished": "Valmis! Voit nyt sulkea tämän ikkunan.",
+        "no_messages_found": "Viestejä ei löytynyt!",
+        "exporting_message": "Viedään {conversation}..."
+    },
+    "button": {
+        "ok": "OK",
+        "positive": "Kyllä",
+        "negative": "Ei",
+        "cancel": "Peruuta",
+        "open": "Avaa",
+        "download": "Lataa"
+    },
+    "profile_picture_downloader": {
+        "button": "Lataa Profiilikuva",
+        "title": "Profiilikuvan Lataaja",
+        "avatar_option": "Hahmo",
+        "background_option": "Tausta"
+    },
+    "download_processor": {
+        "attachment_type": {
+            "snap": "Snap",
+            "sticker": "Tarra",
+            "external_media": "Ulkoinen Media",
+            "note": "Merkintä",
+            "original_story": "Alkuperäinen Tarina"
+        },
+        "select_attachments_title": "Valitse ladattavat liitteet",
+        "download_started_toast": "Lataus aloitettu",
+        "unsupported_content_type_toast": "Sisältötyyppiä ei tueta!",
+        "failed_no_longer_available_toast": "Media ei ole enää saatavilla",
+        "no_attachments_toast": "Liitteitä ei löytynyt!",
+        "already_queued_toast": "Media on jo jonossa!",
+        "already_downloaded_toast": "Media on jo ladattu!",
+        "download_toast": "Ladataan {path}...",
+        "processing_toast": "Käsitellään {path}...",
+        "failed_generic_toast": "Lataus epäonnistui",
+        "failed_to_create_preview_toast": "Esikatselun luominen epäonnistui",
+        "failed_processing_toast": "Käsittely epäonnistui {error}",
+        "failed_gallery_toast": "Tallennus galleriaan epäonnistui {error}"
+    },
+    "streaks_reminder": {
+        "notification_title": "Striikit",
+        "notification_text": "Menetät Striikit {Kaveri}: n kanssa {hoursLeft} tunnin kuluttua"
+    },
+    "scopes": {
+        "friend": "Kaveri",
+        "group": "Ryhmä"
+    },
+    "actions": {
+        "bulk_messaging_action": {
+            "description": "Tee operaatiota kuten kavereiden poistaminen tai useiden keskuteluiden poisto",
+            "name": "Joukkoviestintätoiminto"
+        },
+        "regen_mappings": {
+            "name": "Tee uudelleen Kartoitus",
+            "description": "Tee kartoitus uudestaan manuaalisesti"
+        },
+        "export_memories": {
+            "description": "Vie Muistot ZIP tiedostoon",
+            "name": "Vie Muistot"
+        },
+        "change_language": {
+            "description": "Vaihda SnapEnchancen kieli",
+            "name": "Vaihda Kieli"
+        },
+        "export_chat_messages": {
+            "name": "Vie Chatti Viestit",
+            "description": "Vie keskustelun viestit JSON/HTML/TXT formaattiseen tiedostoon"
+        },
+        "manage_friend_list": {
+            "name": "Hallitse Kaveri Listaa",
+            "description": "Tuo/Vie kaveri lista varmuuskopiota tehdessä"
+        },
+        "clean_snapchat_cache": {
+            "name": "Puhdista Snapchatin Välimuisti",
+            "description": "Puhdistaa Snapchatin Välimuistin"
+        },
+        "security_features": {
+            "description": "Käytä suojausominaisuuksia",
+            "name": "Suojausominaisuudet"
+        },
+        "theming": {
+            "name": "Teema",
+            "description": "Mukauta Snapchatin ulkoasua ja tuntumaa"
+        },
+        "friend_tracker": {
+            "description": "Seuraa ystäviäsi Snapchatissa",
+            "name": "Ystävä Tracker"
+        },
+        "file_imports": {
+            "name": "Tiedostojen tuonti",
+            "description": "Tuo tiedostot käytettäväksi Snapchatissa"
+        },
+        "logger_history": {
+            "description": "Tarkastele kirjattujen viestien historiaa",
+            "name": "Kirjaajan historia"
+        }
+    },
+    "material3_strings": {
+        "date_picker_switch_to_calendar_mode": "Kalenteri",
+        "date_picker_switch_to_input_mode": "Syöte",
+        "date_picker_today_description": "Tänään",
+        "date_range_picker_day_in_range": "Valittu"
+    }
+}

@@ -1,0 +1,1600 @@
+{
+    "setup": {
+        "dialogs": {
+            "select_language": "Sprache auswählen",
+            "save_folder": "Luna Snap benötigt Zugriff auf den Gerätespeicher, um Medien von Snapchat herunterzuladen und zu sichern.\nBitte wähle einen Ziel-Ordner für die Downloads aus.",
+            "select_save_folder_button": "Ordner auswählen"
+        },
+        "mappings": {
+            "dialog": "Mappings werden generiert, dies könnte eine Weile dauern ...",
+            "generate_failure_no_snapchat": "Luna Snap konnte Snapchat nicht finden, bitte versuche Snapchat neu zu installieren.",
+            "generate_failure": "Beim Versuch, Zuordnungen zu generieren, ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        },
+        "permissions": {
+            "dialog": "Um fortfahren zu können, musst du diese Anforderungen erfüllen:",
+            "notification_access": "Benachrichtigungszugriff",
+            "battery_optimization": "Batterieoptimierung",
+            "display_over_other_apps": "Über anderen Apps anzeigen",
+            "request_button": "Anfordern"
+        }
+    },
+    "manager": {
+        "routes": {
+            "features": "Funktionen",
+            "home": "Startseite",
+            "home_settings": "Einstellungen",
+            "home_logs": "Protokolle",
+            "social": "Sozial",
+            "scripts": "Skripte",
+            "tasks": "Aufgaben",
+            "logger_history": "Logs Verlauf",
+            "logged_stories": "Geloggte Storys",
+            "messaging_preview": "Vorschau",
+            "manage_scope": "Verwalte Scope",
+            "friend_tracker": "Freund:in-tracker",
+            "edit_rule": "Regel bearbeiten",
+            "file_imports": "Dateiimporte",
+            "better_location": "Bessere Lage",
+            "manage_repos": "Repositorys verwalten",
+            "edit_theme": "Design ändern",
+            "theming": "Thematisierung",
+            "manage_rule_feature": "Regelfunktion verwalten"
+        },
+        "sections": {
+            "features": {
+                "disabled": "Deaktiviert",
+                "export_option": "Exportieren",
+                "import_option": "Importieren",
+                "reset_option": "Zurücksetzen",
+                "config_export_success_toast": "Einstellungen erfolgreich exportiert",
+                "config_import_success_toast": "Einstellungen erfolgreich importiert",
+                "config_import_failure_toast": "Einstellungen konnten nicht importiert werden {error}",
+                "saved_config_snackbar": "Einstellungen gespeichert",
+                "config_export_failure_toast": "Konfiguration konnte nicht exportiert werden {error}",
+                "older_required": "Dieses Feature benötigt Snapchat v{version} oder älter um ordnungsgemäß zu funktionieren",
+                "newer_required": "Dieses Feature benötigt Snapchat v{version} oder neuer um ordnungsgemäß zu funktionieren"
+            },
+            "social": {
+                "streaks_expiration_short": "{hours}h",
+                "empty_hint": "(leer)",
+                "friends_tab": "Freunde",
+                "groups_tab": "Gruppen"
+            },
+            "tasks": {
+                "no_tasks": "Keine Aufgaben",
+                "merge_files_toast": "Zusammenführen von {count} Dateien",
+                "remove_selected_tasks_title": "Sind Sie sicher, dass Sie die ausgewählten Aufgaben entfernen möchten?",
+                "remove_all_tasks_title": "Sind Sie sicher, dass Sie alle Aufgaben entfernen möchten?",
+                "delete_files_option": "Auch Dateien löschen",
+                "remove_selected_tasks_confirm": "{count} Aufgaben entfernen?",
+                "remove_all_tasks_confirm": "Alle Aufgaben entfernen?",
+                "failed_to_open_file": "Datei konnte nicht geöffnet werden"
+            },
+            "home": {
+                "update_title": "Luna Snap Update",
+                "update_content": "Version {version} ist verfügbar!",
+                "update_button": "Herunterladen",
+                "version_title": "Luna Snap · v{versionName}",
+                "quick_actions_title": "Schnelle Aktionen",
+                "debug_build_summary_title": "Sie führen einen debug build von Luna Snap",
+                "debug_build_summary_content": "Ausführung {versionName} ({versionCode})",
+                "debug_build_summary_date": "Baudatum: {date} ({days} Vor Tagen)"
+            },
+            "home_logs": {
+                "saving_logs_toast": "Speichern von Protokollen, das kann eine Weile dauern ...",
+                "saved_logs_failure_toast": "Speichern von Protokollen fehlgeschlagen",
+                "saved_logs_success_toast": "Protokolle erfolgreich gespeichert",
+                "no_logs_hint": "Keine Protokolle verfügbar",
+                "clear_logs_button": "Protokolle löschen",
+                "export_logs_button": "Protokolle exportieren"
+            },
+            "home_settings": {
+                "actions_title": "Aktionen",
+                "message_logger_title": "Nachrichtenaufzeichner",
+                "debug_title": "Debuggen",
+                "message_logger_summary": "{messageCount} Nachrichten\n{storyCount} Stories",
+                "success_toast": "Erledigt!",
+                "export_button": "Exportieren",
+                "clear_button": "Löschen",
+                "view_logger_history_button": "Historie des Nachrichtenaufzeichners ansehen"
+            },
+            "logged_stories": {
+                "story_failed_to_load": "Laden fehlgeschlagen",
+                "no_stories": "Keine Stories gefunden",
+                "save_from_cache_button": "Aus Zwischenspeicher speichern"
+            },
+            "messaging_preview": {
+                "bridge_connection_failed": "Verbindung zu Snapchat über den Brückendienst fehlgeschlagen",
+                "bridge_init_failed": "Initialisierung der Nachrichtenbrücke fehlgeschlagen",
+                "message_fetch_failed": "Fehler beim Abrufen der Nachrichten",
+                "no_message_hint": "Keine Nachricht",
+                "save_selection_option": "Auswahl speichern",
+                "save_all_option": "Alles speichern",
+                "unsave_selection_option": "Auswahl nicht mehr speichern",
+                "unsave_all_option": "Alles nicht mehr speichern",
+                "mark_selection_as_seen_option": "Ausgewählten Snap als gesehen markieren",
+                "mark_all_as_seen_option": "Alle Snaps als gesehen markieren",
+                "delete_selection_option": "Auswahl löschen",
+                "delete_all_option": "Alles löschen"
+            },
+            "logger_history": {
+                "list_friend_format": "Freund {name}",
+                "list_group_format": "Gruppe {name}",
+                "no_more_messages": "Keine weiteren Nachrichten",
+                "reverse_order_checkbox": "Umgekehrte Reihenfolge",
+                "chat_attachment": "Anhang {index}",
+                "empty_message": "Leere Chatnachricht",
+                "message_parse_failed": "Nachricht konnte nicht verarbeitet werden",
+                "unknown_sender": "Unbekannter Absender",
+                "download_attachment_failed_toast": "Fehler beim Herunterladen des Anhangs"
+            },
+            "manage_scope": {
+                "delete_scope_confirm_dialog_title": "Sind Sie sicher, dass Sie ein {scope} löschen wollen?",
+                "logged_stories_button": "Aufgezeichnete Stories anschauen",
+                "e2ee_title": "Ende-zu-Ende Verschlüsselung",
+                "rules_title": "Regeln",
+                "participants_text": "{count} Teilnehmer",
+                "not_found": "Nicht gefunden",
+                "streaks_title": "Streifen",
+                "streaks_length_text": "Länge: {length}",
+                "streaks_expiration_text": "Läuft ab in {eta}",
+                "streaks_expiration_text_expired": "Abgelaufen",
+                "reminder_button": "Erinnerung erstellen",
+                "notes_placeholder": "Klicken um eine Notiz hinzuzufügen"
+            },
+            "file_imports": {
+                "import_file_button": "Datei importieren",
+                "file_not_found": "Datei nicht gefunden",
+                "file_import_failed": "Datei konnte nicht importiert werden: {error}",
+                "file_imported": "Datei erfolgreich importiert",
+                "file_delete_failed": "Datei konnte nicht gelöscht werden",
+                "no_files_hint": "Hier können Sie Dateien zur Verwendung in Snapchat importieren. Klicken Sie auf die Schaltfläche unten, um eine Datei zu importieren."
+            },
+            "better_location": {
+                "spoofed_coordinates_title": "Lati {latitude}, Long {longitude}",
+                "save_coordinates_dialog_title": "Koordinaten speichern",
+                "saved_coordinates_title": "Gespeicherte Koordinaten",
+                "no_saved_coordinates_hint": "Keine gespeicherten Koordinaten",
+                "delete_dialog_title": "Gespeicherte Koordinate löschen",
+                "delete_dialog_message": "Sind Sie sicher, dass Sie diese gespeicherte Koordinate löschen möchten?",
+                "search_bar": "Suchen",
+                "latitude_dialog_hint": "Breite",
+                "choose_location_button": "Ort wählen",
+                "longitude_dialog_hint": "Längengrad",
+                "saved_name_dialog_hint": "Gespeicherter Name",
+                "save_dialog_button": "Speichern",
+                "teleport_to_friend_button": "Zum Freund teleportieren",
+                "spoof_location_toggle": "Spoof Standort",
+                "suspend_location_updates": "Standortaktualisierungen unterbrechen",
+                "no_friends_map": "Keine Freunde auf der Karte",
+                "teleport_to_friend_title": "Zum Freund teleportieren",
+                "no_friends_found": "Keine Freunde gefunden"
+            },
+            "theming": {
+                "no_themes_hint": "Keine Designs gefunden"
+            },
+            "manage_rule_feature": {
+                "disable_state_option": "Deaktiviert",
+                "whitelist_state_subtext": "Nur {count} Freude/Gruppen werden von dieser Regel betroffen sein",
+                "whitelist_state_option": "Niemand, außer ...",
+                "dialog_clear_confirmation_text": "Möchtest du die Liste wirklich löschen?",
+                "blacklist_state_subtext": "Jeder außer {count} Freunde/Gruppen werden von dieser Regel betroffen sein",
+                "disable_state_subtext": "Freunde/Gruppen sind nicht betroffen",
+                "blacklist_state_option": "Jeder außer...",
+                "whitelist_state_button": "Wähle erlaubte Freunde/Gruppen"
+            }
+        },
+        "dialogs": {
+            "add_friend": {
+                "title": "Freund oder Gruppe hinzufügen",
+                "search_hint": "Suchen",
+                "fetch_error": "Fehler beim Abrufen der Daten",
+                "category_groups": "Gruppen",
+                "category_friends": "Freunde"
+            },
+            "scripting_warning": {
+                "content": "Luna Snap enthält ein Skripting-Tool, das die Ausführung von benutzerdefinierten Code auf Ihrem Gerät ermöglicht. Seien Sie äußerst vorsichtig und installieren Sie nur Module aus bekannten, zuverlässigen Quellen. Unautorisierte oder ungeprüfte Module können Sicherheitsrisiken für Ihr System darstellen.",
+                "title": "Warnung"
+            },
+            "reset_config": {
+                "success_toast": "Einstellungen erfolgreich zurückgesetzt",
+                "title": "Einstellungen zurücksetzen",
+                "content": "Bist Du sicher, dass Du die Einstellungen zurücksetzen möchtest?"
+            },
+            "messaging_action": {
+                "title": "Wählen Sie die zu verarbeitenden Inhaltstypen um fortzufahren",
+                "select_all_button": "Alle auswählen"
+            },
+            "file_imports": {
+                "no_files_settings_hint": "Keine Dateien gefunden. Stellen Sie sicher, dass Sie die erforderlichen Dateien im Abschnitt „Dateiimporte“ importiert haben",
+                "settings_select_file_hint": "Wählen Sie eine importierte Datei aus"
+            },
+            "export_config": {
+                "content": "Möchten Sie die Konfiguration mit sensiblen Daten exportieren? (Zum Beispiel Standortkoordinaten usw.)",
+                "title": "Sensible Daten exportieren?"
+            }
+        }
+    },
+    "rules": {
+        "modes": {
+            "blacklist": "Blacklist Modus",
+            "whitelist": "Whitlist Modus"
+        },
+        "properties": {
+            "auto_download": {
+                "name": "Auto-Download",
+                "description": "Snaps beim Ansehen automatisch herunterladen",
+                "options": {
+                    "blacklist": "Vom Auto-Download ausschließen",
+                    "whitelist": "Auto-Download"
+                }
+            },
+            "stealth": {
+                "name": "Heimlicher Modus",
+                "description": "Verhindert, dass jemand weiß, dass du seine Snaps/Chats oder Konversationen geöffnet hast",
+                "options": {
+                    "blacklist": "Vom Heimlichen Modus ausschließen",
+                    "whitelist": "Heimlicher Modus"
+                }
+            },
+            "auto_save": {
+                "name": "Automatisches speichern",
+                "description": "Speichert Chat-Nachrichten beim Ansehen",
+                "options": {
+                    "blacklist": "Vom automatischen Speichern ausschließen",
+                    "whitelist": "Automatisch speichern"
+                }
+            },
+            "hide_friend_feed": {
+                "name": "Vom Freundes-Feed ausblenden"
+            },
+            "e2e_encryption": {
+                "name": "E2E-Verschlüsselung verwenden"
+            },
+            "pin_conversation": {
+                "name": "Unterhaltung anheften"
+            },
+            "unsaveable_messages": {
+                "name": "Nicht speicherbare Nachrichten",
+                "options": {
+                    "blacklist": "Von nicht speicherbaren Nachrichten ausschließen",
+                    "whitelist": "Nicht speicherbare Nachrichten"
+                },
+                "description": "Verhindert, dass Nachrichten im Chat von anderen Personen gespeichert werden können"
+            },
+            "auto_open_snaps": {
+                "name": "Öffne Snaps automatisch",
+                "description": "Öffnet Snaps selbstständig beim Empfangen",
+                "options": {
+                    "blacklist": "Von der automatischen Snap-Öffnung ausschließen",
+                    "whitelist": "Automatisches Öffnen von Snaps"
+                }
+            }
+        },
+        "toasts": {
+            "enabled": "{ruleName} aktiviert",
+            "disabled": "{ruleName} deaktiviert"
+        }
+    },
+    "features": {
+        "notices": {
+            "unstable": "⚠ Instabil",
+            "ban_risk": "⚠ Dieses Feature kann zu Bans führen",
+            "internal_behavior": "⚠ Dies kann das interne Verhalten von Snapchat stören",
+            "require_native_hooks": "⚠ Um korrekt zu funktionieren erfordert dieses Feature experimentelle Native Hooks"
+        },
+        "properties": {
+            "downloader": {
+                "name": "Herunterladen",
+                "description": "Snapchat Medien herunterladen",
+                "properties": {
+                    "save_folder": {
+                        "name": "Speicherverzeichnis",
+                        "description": "Wähle das Verzeichnis, in das alle Medien heruntergeladen werden sollen"
+                    },
+                    "auto_download_sources": {
+                        "name": "Quellen automatisch herunterladen",
+                        "description": "Wähle die Quellen, von denen automatisch herunterzuladen ist"
+                    },
+                    "prevent_self_auto_download": {
+                        "name": "Selbst-Auto-Download verhindern",
+                        "description": "Verhindert, dass eigene Snaps automatisch heruntergeladen werden"
+                    },
+                    "path_format": {
+                        "name": "Pfadformat",
+                        "description": "Gib das Dateiformat an"
+                    },
+                    "allow_duplicate": {
+                        "name": "Duplikate erlauben",
+                        "description": "Ermöglicht es, dass dieselben Medien mehrmals heruntergeladen werden"
+                    },
+                    "merge_overlays": {
+                        "name": "Overlays zusammenführen",
+                        "description": "Kombiniert den Text und die Medien eines Snaps in eine Datei"
+                    },
+                    "force_image_format": {
+                        "name": "Bildformat erzwingen",
+                        "description": "Erzwingt das Speichern von Bildern in einem bestimmten Format"
+                    },
+                    "force_voice_note_format": {
+                        "name": "Sprachnotiz Format erzwingen",
+                        "description": "Erzwingt das Speichern von Sprachnotizen in einem bestimmten Format"
+                    },
+                    "download_profile_pictures": {
+                        "name": "Profilbilder herunterladen",
+                        "description": "Ermöglicht das Herunterladen von Profilbildern von einer Profilseite"
+                    },
+                    "ffmpeg_options": {
+                        "name": "FFmpeg-Optionen",
+                        "description": "Zusätzliche FFmpeg-Optionen angeben",
+                        "properties": {
+                            "threads": {
+                                "name": "Threads",
+                                "description": "Die Anzahl Threads, welche zu gebrauchen ist"
+                            },
+                            "preset": {
+                                "name": "Voreinstellungen",
+                                "description": "Geschwindigkeit der Konvertierung festlegen"
+                            },
+                            "constant_rate_factor": {
+                                "description": "Setze den Constant Rate Factor für den Video-Encoder\nvon 0 bis 51 für libx264",
+                                "name": "Konstanter Rate-Faktor"
+                            },
+                            "video_bitrate": {
+                                "name": "Videobitrate",
+                                "description": "Video-Bitrate (kbps) festlegen"
+                            },
+                            "audio_bitrate": {
+                                "name": "Audiobitrate",
+                                "description": "Audio-Bitrate (kbps) festlegen"
+                            },
+                            "custom_video_codec": {
+                                "name": "Benutzerdefinierter Video-Codec",
+                                "description": "Wähle einen benutzerdefinierten Video-Codec (z.B. libx264)"
+                            },
+                            "custom_audio_codec": {
+                                "name": "Benutzerdefinierter Audio-Codec",
+                                "description": "Wähle einen benutzerdefinierten Audio-Codec (z.B. AAC)"
+                            }
+                        }
+                    },
+                    "custom_path_format": {
+                        "description": "Legen Sie ein benutzerdefiniertes Pfadformat für heruntergeladene Medien fest\n\nVerfügbare Variablen:\n - %username%\n - %source%\n - %hash%\n - %date_time%",
+                        "name": "Benutzerdefiniertes Pfadformat"
+                    },
+                    "opera_download_button": {
+                        "description": "Fügt einen Download-Button in der oberen rechten Ecke hinzu, wenn ein Snap angezeigt wird.\nGedrückt halten um einen Download zu starten",
+                        "name": "Schwebender Download Button"
+                    },
+                    "download_context_menu": {
+                        "name": "Download Kontext Menü",
+                        "description": "Ermöglicht es, Nachrichten oder eine Story herunterzuladen/vorher anzuschauen mithilfe des Kontext Menüs.\nLanges Drücken des Knopfes erzwingt den Download"
+                    },
+                    "auto_download_voice_notes": {
+                        "name": "Automatisches herunterladen von Audio-Nachrichten",
+                        "description": "Lädt automatisch Sprachnotizen beim abspielen herunter"
+                    }
+                }
+            },
+            "user_interface": {
+                "name": "Benutzeroberfläche",
+                "description": "Ändere das Aussehen von Snapchat",
+                "properties": {
+                    "enable_app_appearance": {
+                        "name": "Aktiviert die App Darstellungseinstellungen",
+                        "description": "Aktiviert die versteckte App-Erscheinungsbild Einstellung,\nbei neueren Snapchat-Versionen möglicherweise nicht erforderlich"
+                    },
+                    "friend_feed_message_preview": {
+                        "name": "Freund Feed Nachrichten Vorschau",
+                        "description": "Zeigt eine Vorschau der letzten Nachrichten im Freundes-Feed",
+                        "properties": {
+                            "amount": {
+                                "name": "Anzahl",
+                                "description": "Die Anzahl der Nachrichten, die in der Vorschau angezeigt werden"
+                            }
+                        }
+                    },
+                    "bootstrap_override": {
+                        "name": "Bootstrap Überschreibung",
+                        "description": "Bootstrap-Einstellungen der Benutzeroberfläche überschreiben",
+                        "properties": {
+                            "app_appearance": {
+                                "name": "App-Erscheinungsbild",
+                                "description": "Legt eine dauerhafte App-Darstellung fest"
+                            },
+                            "home_tab": {
+                                "name": "Home Registerkarte",
+                                "description": "Überschreibt den Start-Tab beim Öffnen von Snapchat"
+                            }
+                        }
+                    },
+                    "map_friend_nametags": {
+                        "name": "Verbesserte Karten-Namensschilder von Freunden",
+                        "description": "Verbessert die Namensschilder von Freunden auf der Snapmap"
+                    },
+                    "streak_expiration_info": {
+                        "name": "Informationen zum Flammen-Ablauf anzeigen",
+                        "description": "Zeigt einen Flammen-Ablauf-Timer neben dem Flammen-Zähler"
+                    },
+                    "hide_friend_feed_entry": {
+                        "name": "Freund Feed Eintrag ausblenden",
+                        "description": "Versteckt einen bestimmten Freund aus dem Freundes-Feed,\nBenutze den sozialen Tab um diese Funktion zu verwalten"
+                    },
+                    "hide_streak_restore": {
+                        "name": "Flammen-Wiederherstellung verstecken",
+                        "description": "Versteckt den Wiederherstellen-Button im Freundesfeed"
+                    },
+                    "hide_ui_components": {
+                        "name": "UI-Komponenten ausblenden",
+                        "description": "Wähle aus welche UI-Elemente ausgeblendet werden sollen"
+                    },
+                    "disable_spotlight": {
+                        "name": "Spotlight deaktivieren",
+                        "description": "Deaktiviert die Spotlight Seite"
+                    },
+                    "friend_feed_menu_buttons": {
+                        "name": "Schaltflächen für das Freunde-Feed Menü",
+                        "description": "Wähle aus welche Schaltflächen in der Freunde Feed Menüleiste angezeigt werden sollen"
+                    },
+                    "enable_friend_feed_menu_bar": {
+                        "name": "Freunde Feed Menüleiste",
+                        "description": "Aktiviert die neue Freunde Feed Menüleiste"
+                    },
+                    "opera_media_quick_info": {
+                        "description": "Zeigt nützliche Informationen zu Medien wie das Erstellungsdatum im Kontextmenü der Snap-Ansicht an",
+                        "name": "Medien Schnellinfo"
+                    },
+                    "vertical_story_viewer": {
+                        "name": "Vertikale Story Ansicht",
+                        "description": "Aktiviert die vertikale Story Ansicht für alle Storys"
+                    },
+                    "old_bitmoji_selfie": {
+                        "name": "Altes Bitmoji-Selfie",
+                        "description": "Bringt die Bitmoji-Selfies aus früheren Snapchat-Versionen zurück"
+                    },
+                    "prevent_message_list_auto_scroll": {
+                        "name": "Automatisches Scrollen der Nachrichtenliste verhindern",
+                        "description": "Verhindert, dass die Nachrichtenliste beim Senden/Empfangen einer Nachricht nach unten scrollt"
+                    },
+                    "edit_text_override": {
+                        "name": "Textfeld-Verhalten überschreiben",
+                        "description": "Überschreibt das Verhalten von Textfeldern"
+                    },
+                    "snap_preview": {
+                        "name": "Snap-Vorschau",
+                        "description": "Zeigt eine kleine Vorschau neben ungesehenen Snaps im Chat an"
+                    },
+                    "hide_story_suggestions": {
+                        "name": "Story Vorschläge ausblenden",
+                        "description": "Entfernt Empfehlungen von der Story‐Seite"
+                    },
+                    "stealth_mode_indicator": {
+                        "name": "Diebstahl Modus Indikator",
+                        "description": "Fügt den Konversationen im Stealth-Modus ein 👻-Emoji hinzu"
+                    },
+                    "message_indicators": {
+                        "name": "Nachrichtenindikatoren",
+                        "description": "Fügt Nachrichten spezifische Anzeigesymbole hinzu\nHinweis: Die Symbole sind möglicherweise nicht 100 % genau"
+                    },
+                    "auto_close_friend_feed_menu": {
+                        "name": "Freunde-Feed-Menü automatisch schließen",
+                        "description": "Schließt das Freunde-Feed-Menü automatisch, nachdem eine Einstellungstaste gedrückt wurde"
+                    },
+                    "custom_theme": {
+                        "name": "Benutzerdefiniertes Design",
+                        "description": "Anpassung der Farben in Snapchat\nNotiz: Wenn du ein dunkles Thema (wie AMOLED) auswählst, musst du möglicherweise den dunklen Modus in den App-Einstellungen aktivieren, um ein besseres Ergebniss zu erhalten"
+                    }
+                }
+            },
+            "messaging": {
+                "name": "Mitteilungen",
+                "description": "Ändern wie mit Freunden interagiert wird",
+                "properties": {
+                    "anonymous_story_viewing": {
+                        "name": "Anonyme Story Ansicht",
+                        "description": "Verhindert, dass jemand erfährt, dass du seine Story gesehen hast"
+                    },
+                    "hide_bitmoji_presence": {
+                        "name": "Bitmoji Präsenz verstecken",
+                        "description": "Verhindert, dass dein Bitmoji im Chat auftaucht"
+                    },
+                    "hide_typing_notifications": {
+                        "name": "Tippen-Benachrichtigungen verbergen",
+                        "description": "Verhindert, dass jemand erfährt, dass du eine Nachricht tippst"
+                    },
+                    "unlimited_snap_view_time": {
+                        "name": "Unbegrenzte Zeit zum Ansehen von Snaps",
+                        "description": "Entfernt das Zeitlimit für die Anzeige von Snaps"
+                    },
+                    "disable_replay_in_ff": {
+                        "name": "Replay in FF deaktivieren",
+                        "description": "Deaktiviert die Möglichkeit, mit einem langen Drücken vom Freundes-Feed zu wiederholen"
+                    },
+                    "prevent_message_sending": {
+                        "name": "Nachrichtenversand verhindern",
+                        "description": "Verhindert das Versenden bestimmter Nachrichten"
+                    },
+                    "better_notifications": {
+                        "name": "Bessere Benachrichtigungen",
+                        "description": "Zeige weitere Informationen in Benachrichtigungen an",
+                        "properties": {
+                            "chat_preview": {
+                                "name": "Chat-Vorschau",
+                                "description": "Zeigt eine Vorschau der empfangenen Nachrichten in der Benachrichtigung an"
+                            },
+                            "reply_button": {
+                                "name": "Antwortknopf",
+                                "description": "Fügt der Benachrichtigung eine Antwortschaltfläche hinzu"
+                            },
+                            "group_notifications": {
+                                "name": "Gruppenbenachrichtigungen",
+                                "description": "Gruppieren Sie Benachrichtigungen zu einer einzigen"
+                            },
+                            "media_preview": {
+                                "name": "Medienvorschau",
+                                "description": "Zeigt eine Vorschau der ausgewählten Medientypen in der Benachrichtigung an"
+                            },
+                            "media_caption": {
+                                "name": "Medienuntertitel",
+                                "description": "Zeigt die angehängte Bildunterschrift der Medien in der Benachrichtigung an"
+                            },
+                            "stacked_media_messages": {
+                                "name": "Gestapelte Mediennachrichten",
+                                "description": "Kombiniert mehrere Mediennachrichten in einer Textbenachrichtigung, wenn sie nicht in der Vorschau angezeigt werden können. In Kombination mit der Chat-Vorschau verwenden"
+                            },
+                            "friend_add_source": {
+                                "name": "Quelle neuer Freunde",
+                                "description": "Zeigt die Quelle einer Freundschaftsanfrage in der Benachrichtigung an"
+                            },
+                            "download_button": {
+                                "name": "Download-Button",
+                                "description": "Ermöglicht das Herunterladen von Medien aus der Benachrichtigung"
+                            },
+                            "mark_as_read_button": {
+                                "name": "Schaltfläche „Als gelesen markieren“",
+                                "description": "Ermöglicht es dir, eine Nachricht aus der Benachrichtigung als gelesen zu markieren"
+                            },
+                            "mark_as_read_and_save_in_chat": {
+                                "name": "Als gelesen markieren und im Chat speichern",
+                                "description": "Fügt der Benachrichtigung eine Schaltfläche „Als gelesen markieren und im Chat speichern“ hinzu"
+                            },
+                            "smart_replies": {
+                                "name": "Intelligente Antworten",
+                                "description": "Fügt vorgeschlagene Antworten zu Benachrichtigungen hinzu (Android 10+). In Kombination mit der Antwortschaltfläche verwenden"
+                            }
+                        }
+                    },
+                    "notification_blacklist": {
+                        "name": "Benachrichtigungs Blacklist",
+                        "description": "Wählen Sie Benachrichtigungen aus, die blockiert werden sollen"
+                    },
+                    "message_logger": {
+                        "name": "Nachrichten Logger",
+                        "description": "Verhindert, dass Nachrichten gelöscht werden",
+                        "properties": {
+                            "message_filter": {
+                                "name": "Nachrichtenfilter",
+                                "description": "Wählen Sie aus, welche Nachrichten behalten werden sollen (leer für alle Nachrichten)"
+                            },
+                            "auto_purge": {
+                                "description": "Löscht automatisch zwischengespeicherte Nachrichten, die älter als die angegebene Zeit sind",
+                                "name": "Automatische Bereinigung"
+                            },
+                            "keep_my_own_messages": {
+                                "name": "Eigene Nachrichten behalten",
+                                "description": "Verhindert, dass Ihre eigenen Nachrichten gelöscht werden"
+                            }
+                        }
+                    },
+                    "auto_save_messages_in_conversations": {
+                        "name": "Automatisches Speichern von Nachrichten",
+                        "description": "Speichert automatisch jede Nachricht in Unterhaltungen"
+                    },
+                    "gallery_media_send_override": {
+                        "name": "Galerie-Medien senden Überschreiben",
+                        "description": "Fälscht die Medienquelle, wenn etwas von der Galerie gesendet wird"
+                    },
+                    "bypass_screenshot_detection": {
+                        "description": "Verhindert, dass Snapchat erkennt, wenn du einen Screenshot machst",
+                        "name": "Umgehen der Screenshot-Erkennung"
+                    },
+                    "half_swipe_notifier": {
+                        "name": "Über Half-Swipes informieren",
+                        "description": "Benachrichtigt Sie, wenn jemand halb in ihren Chat swiped",
+                        "properties": {
+                            "min_duration": {
+                                "name": "Mindestdauer",
+                                "description": "Die Mindestdauer der halben Swipes (in Sekunden)"
+                            },
+                            "max_duration": {
+                                "description": "Die maximale Dauer des halben Swipes (in Sekunden)",
+                                "name": "Maximale Dauer"
+                            }
+                        }
+                    },
+                    "prevent_story_rewatch_indicator": {
+                        "name": "Wiederholungs-Indikator bei Stories verhindern",
+                        "description": "Verhindert, dass andere wissen, dass Sie ihre Story noch einmal angeschaut haben"
+                    },
+                    "hide_peek_a_peek": {
+                        "description": "Verhindert, dass eine Benachrichtigung gesendet wird, wenn Sie halb in einen Chat swipen",
+                        "name": "Vorschau Benachrichtigung verhindern"
+                    },
+                    "strip_media_metadata": {
+                        "description": "Entfernt Metadaten von Medien vor dem Versand als Nachricht",
+                        "name": "Medien-Metadaten entfernen"
+                    },
+                    "bypass_message_retention_policy": {
+                        "name": "Umgehung der Richtlinie zur Aufbewahrung von Nachrichten",
+                        "description": "Verhindert, dass Nachrichten nach dem Anzeigen gelöscht werden"
+                    },
+                    "call_start_confirmation": {
+                        "name": "Bestätigung des Starts eines Anrufs",
+                        "description": "Zeigt einen Bestätigungsdialog beim Starten eines Anrufs an"
+                    },
+                    "loop_media_playback": {
+                        "name": "Medien Wiedergabe Wiederholen",
+                        "description": "Wiederholt Snaps & Stories beim ansehen in einer Schleife"
+                    },
+                    "bypass_message_action_restrictions": {
+                        "description": "Ermöglicht es Ihnen, auf einen Snap zu reagieren, ohne ihn geöffnet zu haben, oder eine nicht speicherbare Nachricht zu speichern",
+                        "name": "Umgehung von Nachrichtenaktionsbeschränkungen"
+                    },
+                    "remove_groups_locked_status": {
+                        "name": "Entfernen des Gruppen-Sperrstatus",
+                        "description": "Ermöglicht es Ihnen, nach dem Rauswurf Gruppeninformationen anzuzeigen"
+                    },
+                    "auto_mark_as_read": {
+                        "name": "Automatisch als gelesen markieren",
+                        "description": "Markiert Nachrichten bzw. Snaps automatisch als gelesen wenn der Stealth Mode aktiviert ist"
+                    },
+                    "friend_mutation_notifier": {
+                        "name": "Freund:innen-Änderungsbenachrichigung",
+                        "description": "Benachrichtigt Sie, wenn sich etwas im Profil eines Freundes ändert"
+                    },
+                    "unlimited_conversation_pinning": {
+                        "name": "Unlimitiertes Anpinnen von Konversationen",
+                        "description": "Erlaubt dir eine unlimitierte Anzahl von Konversationen lokal anzupinnen"
+                    },
+                    "skip_when_marking_as_seen": {
+                        "description": "Springt automatisch zum nächsten Snap, wenn ein Snap als gesehen markiert wird.\nIn Kombination mit der Schaltfläche „Snap als gesehen markieren“ verwenden",
+                        "name": "Beim Markieren als gesehen überspringen"
+                    },
+                    "mark_snap_as_seen_button": {
+                        "name": "Schaltfläche Snap als gesehen markieren",
+                        "description": "Fügt eine Schaltfläche hinzu, um einen Snap beim Anzeigen als sichtbar zu markieren.\nDies funktioniert auch, wenn der Stealth Modus aktiviert ist"
+                    }
+                }
+            },
+            "global": {
+                "name": "Global",
+                "description": "Globale Snapchat-Einstellungen anpassen",
+                "properties": {
+                    "snapchat_plus": {
+                        "name": "Snapchat Plus",
+                        "description": "Aktiviert Snapchat Plus Funktionen\nEinige serverseitige Funktionen funktionieren möglicherweise nicht"
+                    },
+                    "auto_updater": {
+                        "name": "Automatischer Updater",
+                        "description": "Automatisch auf Updates prüfen"
+                    },
+                    "disable_metrics": {
+                        "name": "Metriken deaktivieren",
+                        "description": "Verhindert das Senden von analytischen Daten an Snapchat"
+                    },
+                    "block_ads": {
+                        "name": "Werbung blockieren",
+                        "description": "Verhindert die Anzeige von Werbung"
+                    },
+                    "bypass_video_length_restriction": {
+                        "name": "Umgeht Videolängenbeschränkungen",
+                        "description": "Einzel: sendet ein einzelnes Video\nSplitt: Videos nach Bearbeitung aufteilen"
+                    },
+                    "disable_google_play_dialogs": {
+                        "name": "Google Play-Service Dialog deaktivieren",
+                        "description": "Verfügbarkeitsdialog für Google Play Services nicht anzeigen"
+                    },
+                    "disable_snap_splitting": {
+                        "name": "Snap-Aufteilung deaktivieren",
+                        "description": "Verhindert, dass Snaps in mehrere Teile aufgeteilt werden\nBilder werden in Videos umgewandelt"
+                    },
+                    "disable_confirmation_dialogs": {
+                        "name": "Bestätigungsdialoge deaktivieren",
+                        "description": "Bestätigt automatisch ausgewählte Aktionen"
+                    },
+                    "spotlight_comments_username": {
+                        "name": "Spotlight Kommentare Benutzername",
+                        "description": "Zeigt den Benutzernamen des Autors in Spotlight-Kommentaren an"
+                    },
+                    "disable_story_sections": {
+                        "name": "Story Sektion deaktivieren",
+                        "description": "Entfernt Sektionen von der Story-Seite\nErfordert möglicherweise eine Aktualisierung, um richtig zu funktionieren"
+                    },
+                    "better_location": {
+                        "name": "Snapmap Plus",
+                        "description": "Verbessert die Snapmap",
+                        "properties": {
+                            "spoof_location": {
+                                "name": "Standort simulieren",
+                                "description": "Ändert deinen Standort auf einen bestimmten Ort"
+                            },
+                            "coordinates": {
+                                "name": "Koordinaten",
+                                "description": "Setze Koordinaten, deren Ort simuliert werden soll"
+                            },
+                            "always_update_location": {
+                                "name": "Dauerhafte Standort-Updates",
+                                "description": "Zwingt Snapchat dazu, die den falschen Standort beizubehalten, auch wenn es kein GPS Signal erhält"
+                            },
+                            "spoof_battery_level": {
+                                "name": "­Akkuladung simulieren",
+                                "description": "Simuliert einen falschen Akkustand auf der Snapmap\nDer Wert sollte zwischen 0% und 100% liegen"
+                            },
+                            "spoof_headphones": {
+                                "name": "Kopfhörer",
+                                "description": "Simuliert auf der Snapmap, dass du gerade Musik hörst"
+                            },
+                            "suspend_location_updates": {
+                                "name": "Button zum Deaktivieren",
+                                "description": "Fügt in den Karteneinstellungen einen Button hinzu, um Standortaktualisierungen zu pausieren"
+                            },
+                            "walk_radius": {
+                                "name": "Radius",
+                                "description": "Laufe zufälligerweise in diesem Radius (ft) herum"
+                            }
+                        }
+                    },
+                    "default_volume_controls": {
+                        "name": "Standard Lautstärkekontrolle",
+                        "description": "Zwinge Snapchat die Systemlautstärke zu nutzen"
+                    },
+                    "disable_memories_snap_feed": {
+                        "name": "Memories Snap Feed deaktivieren",
+                        "description": "Verhindert, dass Snapchat aktuelle Erinnerungen anzeigt, wenn Sie in der Kamera nach oben wischen"
+                    },
+                    "disable_permission_requests": {
+                        "name": "Berechtigungsanfragen deaktivieren",
+                        "description": "Verhindert, dass Snapchat nach bestimmten Berechtigungen fragt"
+                    },
+                    "default_video_playback_rate": {
+                        "name": "Standardmäßige Videowiedergaberate",
+                        "description": "Legt die Standardgeschwindigkeit für die Wiedergabe von Videos fest\n\tDer Wert muss zwischen 0,1 und 4,0 liegen"
+                    },
+                    "video_playback_rate_slider": {
+                        "name": "Schieberegler für die Videowiedergaberate",
+                        "description": "Fügt einen Schieberegler im Opera-Kontextmenü hinzu, um die Videowiedergabegeschwindigkeit zu ändern\nHinweis: Änderungen gelten nur für nachfolgende Videos"
+                    },
+                    "hide_active_music": {
+                        "name": "Aktive Musik ausblenden",
+                        "description": "Verhindert, dass Snapchat erkennt, dass Sie Musik hören.\nSo können Sie mithilfe der Lautstärketasten Snaps aufnehmen, während Sie Musik hören"
+                    },
+                    "media_upload_quality": {
+                        "properties": {
+                            "disable_image_compression": {
+                                "name": "Deaktiviert Bildkompression",
+                                "description": "Deaktiviert Bildkompression, wenn Medien hochgeladen werden"
+                            },
+                            "custom_image_upload_format": {
+                                "description": "Setzt ein benutzerdefiniertes Bildhochladformat\nWähle ein verlustfreies Format (wie PNG) für die beste Qualität",
+                                "name": "Benutzerdefiniertes Bild-Upload-Format"
+                            },
+                            "force_video_upload_source_quality": {
+                                "name": "Erzwingen Sie die Qualität der Video-Upload-Quelle",
+                                "description": "Erzwing Snapchat die Quellenqualität zu nutzen, wenn Videos hochgelden werden\nBitte merke, dass dies eventuell die Metadaten von Medien nicht entfernt"
+                            }
+                        },
+                        "name": "Qualität",
+                        "description": "Überschreibt die Medienuploadqualität"
+                    },
+                    "disable_custom_tabs": {
+                        "name": "Deaktivieren Sie benutzerdefinierte Registerkarten",
+                        "description": "Öffnet Links in unterstützen Applikationen, anstatt dem Webbrowser"
+                    },
+                    "disable_telecom_framework": {
+                        "name": "Deaktivieren Sie das Telecom Framework",
+                        "description": "Verhindert, dass Snapchat das Android Telecom-Framework verwendet\nDadurch können Sie während eines Anrufs Musik hören"
+                    }
+                }
+            },
+            "rules": {
+                "name": "Regeln",
+                "description": "Automatische Funktionen für einzelne Personen verwalten"
+            },
+            "camera": {
+                "name": "Kamera",
+                "description": "Pass die richtigen Einstellungen für den perfekten Snap an",
+                "properties": {
+                    "immersive_camera_preview": {
+                        "name": "Immersive Vorschau",
+                        "description": "Verhindert das Beschneiden der Kameravorschau\nDas kann dazu führen, dass die Kamera auf einigen Geräten flickert"
+                    },
+                    "force_camera_source_encoding": {
+                        "name": "Kodierung der Kameraquelle erzwingen",
+                        "description": "Erzwingt die Kodierung der Kameraquelle"
+                    },
+                    "hevc_recording": {
+                        "name": "HEVC Aufnahme",
+                        "description": "Verwendet HEVC (H.265) Codec für die Videoaufzeichnung"
+                    },
+                    "black_photos": {
+                        "description": "Ersetzt die aufgenommenen Fotos durch einen schwarzen Hintergrund\nVideos sind davon nicht betroffen",
+                        "name": "Schwarze Fotos"
+                    },
+                    "override_front_resolution": {
+                        "name": "Überschreiben der Frontauflösung",
+                        "description": "Überschreibt die Kameraauflösung für die Selfie-Kamera"
+                    },
+                    "override_back_resolution": {
+                        "name": "Hauptkamera Auflösung überschreiben",
+                        "description": "Überschreibt die Kameraauflösung der Hauptkamera"
+                    },
+                    "custom_resolution": {
+                        "name": "Benutzerdefinierte Auflösung",
+                        "description": "Legt eine benutzerdefinierte Kameraauflösung (Breite x Höhe) fest (z. B. 1920x1080).\nDie benutzerdefinierte Auflösung muss von Ihrem Gerät unterstützt werden"
+                    },
+                    "disable_cameras": {
+                        "name": "Kameras deaktivieren",
+                        "description": "Verhindert, dass Snapchat die gewählten Kameras nutzt"
+                    },
+                    "front_custom_frame_rate": {
+                        "name": "Benutzerdefinierte Frame-Rate Selfie-Kamera",
+                        "description": "Überschreibt die Frame-Rate der Selfie-Kamera"
+                    },
+                    "back_custom_frame_rate": {
+                        "description": "Überschreibt die Frame-Rate der Haupt-Kamera",
+                        "name": "Benutzerdefinierte Frame-Rate Haupt-Kamera"
+                    }
+                }
+            },
+            "streaks_reminder": {
+                "name": "Flammen-Erinnerung",
+                "description": "Benachrichtigt dich regelmäßig über deine Flammen",
+                "properties": {
+                    "interval": {
+                        "name": "Intervall",
+                        "description": "Das Intervall zwischen jeder Erinnerung (Stunden)"
+                    },
+                    "remaining_hours": {
+                        "name": "Verbleibende Zeit",
+                        "description": "Die verbleibende Zeit, bevor die Benachrichtigung angezeigt wird (in Stunden)"
+                    },
+                    "group_notifications": {
+                        "name": "Gruppierte Benachrichtigungen",
+                        "description": "Benachrichtigungen in eine einzelne gruppieren"
+                    }
+                }
+            },
+            "experimental": {
+                "name": "Experimentell",
+                "description": "Experimentelle Funktionen",
+                "properties": {
+                    "native_hooks": {
+                        "name": "Native Hooks",
+                        "description": "Unsichere Funktionen, welche sich in Snapchats nativen Code einhängen",
+                        "properties": {
+                            "disable_bitmoji": {
+                                "name": "Bitmojis deaktivieren",
+                                "description": "Deaktiviert das Bitmoji des Freund:innenprofil"
+                            },
+                            "composer_hooks": {
+                                "properties": {
+                                    "bypass_camera_roll_limit": {
+                                        "name": "Umgeht das Kamerarollenlimit",
+                                        "description": "Erhöht die maximale Anzahl von Medien, die Sie aus der Kamerarolle senden können"
+                                    },
+                                    "composer_console": {
+                                        "name": "Composer-Konsole",
+                                        "description": "Ermöglicht das Ausführen von JavaScript-Code in Composer (nur arm64)"
+                                    },
+                                    "composer_logs": {
+                                        "name": "Composer-Protokolle",
+                                        "description": "Leitet Konsolenprotokolle von Composer zu Luna Snap um"
+                                    },
+                                    "show_first_created_username": {
+                                        "name": "Zeige erstgewählten Benutzernamen",
+                                        "description": "Zeige den erstgewählten Benutzernamen neben dem jetzigen Benutzernamen in der Profileseite"
+                                    }
+                                },
+                                "name": "Composer Haken",
+                                "description": "Injiziert Code in das Composer UI-Framework (nur arm64)"
+                            },
+                            "custom_emoji_font": {
+                                "name": "Benutzerdefinierte Emoji Schriftart",
+                                "description": "Ermöglicht die Verwendung einer benutzerdefinierten Emoji Schriftart. Funktioniert nur mit .ttf Schriftarten"
+                            }
+                        }
+                    },
+                    "spoof": {
+                        "name": "Simulieren",
+                        "description": "Verschiedene Informationen über dich vortäuschen",
+                        "properties": {
+                            "randomize_persistent_device_token": {
+                                "description": "Erzeugt ein zufälliges Geräte-Token nach jedem Login",
+                                "name": "Dauerhaftes Geräte-Token zufällig auswählen"
+                            },
+                            "remove_mock_location_flag": {
+                                "name": "Kennzeichnung für den gefälschten Standort entfernen",
+                                "description": "Verhindert, dass Snapchat gefälschte Standorte erkennt"
+                            },
+                            "android_id": {
+                                "name": "Android ID",
+                                "description": "Fälscht deine Android ID mit dem angegebenen Wert"
+                            },
+                            "fingerprint": {
+                                "description": "Fälscht den Sicherheitsabdruck deines Gerätes",
+                                "name": "Geräte-Fingerabdruck"
+                            },
+                            "remove_vpn_transport_flag": {
+                                "description": "Hindert Snapchat daran, VPNs zu erkennen",
+                                "name": "VPN-Transport-Flagge entfernen"
+                            },
+                            "play_store_installer_package_name": {
+                                "description": "Überschreibt den Namen des Installationspakets auf com.android.vending_machine",
+                                "name": "Goolge Play Installationsname des Paketes"
+                            }
+                        }
+                    },
+                    "infinite_story_boost": {
+                        "name": "Unendlicher Story Boost",
+                        "description": "Story Boost Limit Verzögerung umgehen"
+                    },
+                    "meo_passcode_bypass": {
+                        "name": "Passwortumgehung für privaten Bereich",
+                        "description": "Umgeht das Passwort für den privaten Bereich\nFunktioniert nur, wenn das korrekte Passwort schon einmal eingegeben wurde"
+                    },
+                    "no_friend_score_delay": {
+                        "name": "Keine Friend Score Verzögerung",
+                        "description": "Entfernt die Verzögerung beim Betrachten einer Friends Score"
+                    },
+                    "e2ee": {
+                        "name": "Ende-zu-Ende-Verschlüsselung",
+                        "description": "Verschlüsselt deine Nachrichten mit AES unter Verwendung eines freigegebenen geheimen Schlüssels\nAchte darauf, dass du deinen Schlüssel an einem sicheren Ort aufbewahrst!",
+                        "properties": {
+                            "encrypted_message_indicator": {
+                                "name": "Anzeige für verschlüsselte Nachrichten",
+                                "description": "Fügt einen 🔒 Emoji neben verschlüsselten Nachrichten hinzu"
+                            },
+                            "force_message_encryption": {
+                                "name": "Nachrichtenverschlüsselung erzwingen",
+                                "description": "Verhindert das Senden von verschlüsselten Nachrichten an Personen, die keine E2E-Verschlüsselung aktiviert haben, wenn mehrere Unterhaltungen ausgewählt sind"
+                            }
+                        }
+                    },
+                    "add_friend_source_spoof": {
+                        "name": "Freundesquellen-Änderung hinzufügen",
+                        "description": "Verfälscht die Quelle einer Freundschaftsanfrage"
+                    },
+                    "hidden_snapchat_plus_features": {
+                        "name": "Verborgene Snapchat Plus-Funktionen",
+                        "description": "Aktiviert unveröffentlichte/beta Snapchat Plus Funktionen\nKönnte auf älteren Snapchat-Versionen nicht funktionieren"
+                    },
+                    "prevent_forced_logout": {
+                        "name": "Erzwungenen Logout verhindern",
+                        "description": "Verhindert, dass Snapchat dich abmeldet, wenn du dich auf einem anderen Gerät anmeldest"
+                    },
+                    "convert_message_locally": {
+                        "description": "Konvertiert Snaps lokal in externe Chat-Medien. Dies erscheint im Kontextmenü für den Chat-Download",
+                        "name": "Nachricht lokal umwandeln"
+                    },
+                    "story_logger": {
+                        "description": "Liefert eine Historie der Stories von Freund:innen",
+                        "name": "Geschichtenprotokollierer"
+                    },
+                    "call_recorder": {
+                        "name": "Anrufaufzeichner",
+                        "description": "Zeichnet automatisch Audioanrufe auf"
+                    },
+                    "media_file_picker": {
+                        "name": "Mediendatei-Auswahl",
+                        "description": "Ermöglicht es beliebige Video und Audio Dateien von der Gallerie auszuwählen"
+                    },
+                    "account_switcher": {
+                        "name": "­Accountwechsler",
+                        "description": "Ermöglicht es Ihnen, zwischen Konten zu wechseln, ohne sich auszuloggen\nHalten Sie lange auf das Suchsymbol neben Ihrem Bitmoji-Profil, um das Menü zu öffnen\nHinweis: Diese Funktion ist experimentell und wird wahrscheinlich in Zukunft geändert",
+                        "properties": {
+                            "auto_backup_current_account": {
+                                "name": "Automatisches Backup des aktuellen Accounts",
+                                "description": "Automatisch wird das aktuelle Konto gesichert, wenn Sie sich ausloggen oder zwischen Konten wechseln"
+                            }
+                        }
+                    },
+                    "edit_message": {
+                        "description": "Ermöglicht es Nachrichten in Konversationen zu bearbeiten",
+                        "name": "Nachrichten bearbeiten"
+                    },
+                    "app_lock": {
+                        "name": "App-Sperre",
+                        "description": "Verhindert den Zugriff auf Snapchat ohne dein Passwort",
+                        "properties": {
+                            "lock_on_resume": {
+                                "description": "Sperrt die App, sobald sie wieder geöffnet wird",
+                                "name": "Sperren beim Fortsetzen"
+                            }
+                        }
+                    },
+                    "custom_streaks_expiration_format": {
+                        "name": "Eigenes Ablaufdatum für Flammen",
+                        "description": "Passt das Ablaufdatumformat für Flammen an\n\nVerfügbare Variablen:\n- %c: Anzahl der Serien\n- %e: Sanduhr-Emoji\n- %d: Tage\n- %h: Stunden\n- %m: Minuten\n- %s: Sekunden\n- %w: Verbleibende Zeit"
+                    },
+                    "best_friend_pinning": {
+                        "name": "Bester Freund Pinning",
+                        "description": "Erlaubt einen Freund als besten Freund Nummer 1 anzupinnen. Notiz: Nur du kannst deinen gepinnten besten Freund sehen"
+                    },
+                    "better_transcript": {
+                        "properties": {
+                            "force_transcription": {
+                                "name": "Transkription von Sprachnotizen erzwingen",
+                                "description": "Ermöglicht die Transkription aller Sprachnotizen"
+                            },
+                            "enhanced_transcript": {
+                                "description": "Verbessert das Transkript von Sprachnotizen mithilfe von DeepL.\nBevor Sie diese Funktion nutzen, stellen Sie bitte sicher, dass Sie deren Datenschutzbestimmungen gelesen haben.",
+                                "name": "Erweitertes Transkript"
+                            },
+                            "preferred_transcription_lang": {
+                                "name": "Bevorzugte Transkriptionssprache",
+                                "description": "Die bevorzugte Sprache für das Sprachnotiz-Transkript (z. B. EN, ES, FR)"
+                            },
+                            "enhanced_transcript_in_notifications": {
+                                "name": "Verbessertes Transkript in Benachrichtigungen",
+                                "description": "Transkribiert Sprachnotizen in Benachrichtigungen mithilfe von DeepL. Dazu muss die Chat-Vorschau-Funktion in Better Notifications aktiviert sein"
+                            }
+                        },
+                        "name": "Besseres Transkript",
+                        "description": "Verbessert die Transkription von Sprachnotizen"
+                    },
+                    "cof_experiments": {
+                        "name": "COF Experimente",
+                        "description": "Aktiviert unveröffentlichte/Beta Snapchat Funktionen"
+                    },
+                    "context_menu_fix": {
+                        "name": "Kontextmenü Korrektur",
+                        "description": "Versuchen Sie, das Freunde Feed Menü zu reparieren, da es nicht korrekt angezeigt werden kann, wenn das Gerät offline ist"
+                    }
+                }
+            },
+            "scripting": {
+                "name": "Scripting",
+                "description": "Benutzerdefinierte Skripte ausführen, um Luna Snap zu erweitern",
+                "properties": {
+                    "developer_mode": {
+                        "name": "Entwickler:innenmodus",
+                        "description": "Zeigt Debug-Informationen auf Snapchat's UI"
+                    },
+                    "module_folder": {
+                        "name": "Modulordner",
+                        "description": "Der Ordner, in dem sich die Skripte befinden"
+                    },
+                    "integrated_ui": {
+                        "name": "Integrierte Benutzeroberfläche",
+                        "description": "Erlaubt Skripten, benutzerdefinierte UI-Komponenten zu Snapchat hinzuzufügen"
+                    },
+                    "disable_log_anonymization": {
+                        "description": "Deaktiviert die Anonymisierung von Logs",
+                        "name": "Log-Anonymisierung deaktivieren"
+                    },
+                    "auto_reload": {
+                        "description": "Automatisches Neuladen von Skripten, wenn diese sich ändern",
+                        "name": "Automatisches Neuladen"
+                    }
+                }
+            },
+            "friend_tracker": {
+                "properties": {
+                    "allow_running_in_background": {
+                        "name": "Hintergrundnutzung erlauben",
+                        "description": "Ermöglicht die Ausführung des Trackers im Hintergrund. Hinweis: Dadurch wird Ihr Akku erheblich entladen"
+                    },
+                    "record_messaging_events": {
+                        "name": "Nachrichtenevents aufzeichnen",
+                        "description": "Zeichnet Nachrichtenereignisse wie das Öffnen eines Snaps, das Lesen einer Nachricht usw. auf."
+                    },
+                    "auto_purge": {
+                        "description": "Löscht zwischengespeicherte Ereignisse automatisch, wenn sie älter als die spezifizierte Dauer sind",
+                        "name": "Automatisch Löschen"
+                    }
+                },
+                "name": "Freundestracker",
+                "description": "Die Aktivität der Freunde aufzeichnen"
+            }
+        },
+        "options": {
+            "app_appearance": {
+                "always_light": "Immer hell",
+                "always_dark": "Immer dunkel"
+            },
+            "friend_feed_menu_buttons": {
+                "auto_download": "⬇️ Auto-Download",
+                "auto_save": "💬 Auto-Nachricht-Speichern",
+                "stealth": "👻 Heimlicher Modus",
+                "conversation_info": "👤 Gesprächsinformationen",
+                "e2e_encryption": "🔒 E2E-Verschlüsselung verwenden",
+                "mark_stories_as_seen_locally": "👀 Stories als lokal gesehen markieren",
+                "mark_snaps_as_seen": "👀 Snaps als gesehen markieren",
+                "unsaveable_messages": "⬇️ Nicht speicherbare Nachrichten",
+                "auto_open_snaps": "📷 Automatisches Öffnen von Snaps"
+            },
+            "path_format": {
+                "create_author_folder": "Erzeuge ein Verzeichnis für jeden Benutzer",
+                "create_source_folder": "Ordner für jeden Medienquellentyp erstellen",
+                "append_hash": "Fügt jedem Dateinamen einen einzigartigen Hash hinzu",
+                "append_source": "Füge die Medienquelle zum Dateinamen hinzu",
+                "append_username": "Füge den Benutzernamen zum Dateinamen hinzu",
+                "append_date_time": "Füge Datum und Uhrzeit zum Dateinamen hinzu"
+            },
+            "auto_download_sources": {
+                "friend_snaps": "Freund-Snaps",
+                "friend_stories": "Freund-Stories",
+                "public_stories": "Öffentliche Stories",
+                "spotlight": "Scheinwerfer"
+            },
+            "logging": {
+                "started": "Gestartet",
+                "success": "Erfolgreich",
+                "progress": "Fortschritt",
+                "failure": "Fehler"
+            },
+            "notifications": {
+                "chat_screenshot": "Screenshot",
+                "chat_screen_record": "Bildschirmaufnahme",
+                "snap_replay": "Snap Wiederholung",
+                "camera_roll_save": "In Aufnahmen gespeichert",
+                "chat": "Chat",
+                "chat_reply": "Chat Antwort",
+                "snap": "Schnapp",
+                "typing": "Schreiben",
+                "stories": "Geschichten",
+                "chat_reaction": "DM-Reaktion",
+                "group_chat_reaction": "Gruppenreaktion",
+                "initiate_audio": "Eingehender Audioanruf",
+                "abandon_audio": "Verpasster Audioanruf",
+                "initiate_video": "Eingehender Videoanruf",
+                "abandon_video": "Verpasster Videoanruf",
+                "speaking": "Sprache"
+            },
+            "gallery_media_send_override": {
+                "ORIGINAL": "Original",
+                "NOTE": "Audio-Notiz",
+                "SNAP": "Schnapp",
+                "always_ask": "Immer Fragen"
+            },
+            "hide_ui_components": {
+                "hide_profile_call_buttons": "Entferne Anruf Tasten",
+                "hide_chat_call_buttons": "Entferne Anruf Tasten im Chat",
+                "hide_live_location_share_button": "Schaltfläche Live-Standortfreigabe entfernen",
+                "hide_stickers_button": "Entferne Stickers Taste",
+                "hide_voice_record_button": "Knopf für Sprachaufzeichnung entfernen",
+                "hide_unread_chat_hint": "Hinweis auf ungelesene Chats entfernen",
+                "hide_post_to_story_buttons": "Entfernen Sie die Schaltflächen In Story posten bevor Sie einen Snap senden"
+            },
+            "home_tab": {
+                "map": "Karte",
+                "chat": "Chat",
+                "camera": "Kamera",
+                "discover": "Entdecken",
+                "spotlight": "Scheinwerfer"
+            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Nach Benutzername",
+                "added_by_mention": "Durch Erwähnung",
+                "added_by_group_chat": "Per Gruppenchat",
+                "added_by_qr_code": "Per QR-Code",
+                "added_by_community": "Per Community",
+                "added_by_quick_add": "Von Schnell Hinzufügen ->!!HOHES RISIKO, GEBANNT ZU WERDEN!!<-"
+            },
+            "bypass_video_length_restriction": {
+                "single": "Einzelnes Medium",
+                "split": "Medien aufteilen"
+            },
+            "auto_reload": {
+                "snapchat_only": "Nur Snapchat",
+                "all": "Alles (Snapchat + Luna Snap)"
+            },
+            "strip_media_metadata": {
+                "remove_audio_note_duration": "Dauer der Sprachnachricht entfernen",
+                "remove_audio_note_transcript_capability": "Sprachnachricht-Transkriptionsfunktion entfernen",
+                "hide_extras": "Extras ausblenden (z. B. Erwähnungen)",
+                "hide_caption_text": "Bildunterschriftstext ausblenden",
+                "hide_snap_filters": "Snap Filter ausblenden"
+            },
+            "auto_purge": {
+                "1_day": "1 Tag",
+                "1_week": "1 Woche",
+                "1_month": "1 Monat",
+                "2_weeks": "2 Wochen",
+                "never": "Nie",
+                "1_hour": "1 Stunde",
+                "3_hours": "3 Stunden",
+                "6_months": "6 Monate",
+                "3_days": "3 Tage",
+                "6_hours": "6 Stunden",
+                "3_months": "3 Monate",
+                "12_hours": "12 Stunden"
+            },
+            "disable_confirmation_dialogs": {
+                "hide_conversation": "Konversation ausblenden",
+                "clear_conversation": "Konversation aus dem Freundes-Feed löschen",
+                "remove_friend": "Freund entfernen",
+                "hide_friend": "Freund ausblenden",
+                "ignore_friend": "Freund ignorieren",
+                "block_friend": "Freund blockieren",
+                "erase_message": "Nachricht löschen"
+            },
+            "edit_text_override": {
+                "bypass_text_input_limit": "Umgehen des Limits für die Texteingabe",
+                "multi_line_chat_input": "Mehrzeiliges Chat-Eingabefeld"
+            },
+            "old_bitmoji_selfie": {
+                "2d": "2D Bitmoji",
+                "3d": "3D Bitmoji"
+            },
+            "hide_story_suggestions": {
+                "hide_suggested_friend_stories": "Empfohlene Stories von Freunden ausblenden",
+                "hide_my_stories": "Meine Stories verbergen"
+            },
+            "disable_story_sections": {
+                "friends": "Freunde",
+                "following": "Folge Ich",
+                "discover": "Entdecken",
+                "suggested_stories": "Vorgeschlagene Geschichten"
+            },
+            "disable_cameras": {
+                "front": "Selfie Kamera",
+                "back": "Hauptkamera"
+            },
+            "disable_permission_requests": {
+                "notifications": "Benachrichtigungen",
+                "read_media_images": "Medienbilder lesen",
+                "camera": "Kamera",
+                "microphone": "Mikrofon",
+                "read_media_video": "Medienvideos lesen",
+                "read_contacts": "Kontakte lesen",
+                "location": "Standort",
+                "nearby_devices": "In der Nähe befindliche Geräte",
+                "phone_calls": "Telefonanrufe"
+            },
+            "message_indicators": {
+                "encryption_indicator": "Fügt neben Nachrichten, die nur an Sie gesendet wurden, ein 🔒-Symbol hinzu",
+                "location_indicator": "Fügt Snaps ein 📍-Symbol hinzu, wenn sie mit aktivierter Standortfunktion gesendet wurden",
+                "platform_indicator": "Fügt das Plattformsymbol hinzu, von der aus ein Medium gesendet wurde (z. B. Android, iOS, Web)",
+                "director_mode_indicator": "Fügt Snaps ein ✏️-Symbol hinzu, wenn sie mit dem Director-Modus gesendet wurden, der verwendet werden kann, um Galeriebilder als Snaps zu senden",
+                "ovf_editor_indicator": "Kennzeichnet, ob ein Snap mit dem OVF-Editor gesendet wurde"
+            },
+            "auto_mark_as_read": {
+                "conversation_read": "Markiert eine Konversation als gelesen sobald eine Narchicht gesendet wird",
+                "snap_reply": "Markiert Snaps als gelesen, sobald auf sie geantwortet wird"
+            },
+            "friend_mutation_notifier": {
+                "remove_friend": "Benachrichtige, wenn dich jemand als Freund entfernt",
+                "bitmoji_avatar_changes": "Benachrichtige, wenn jemand sein Bitmoji-Avatar ändert",
+                "bitmoji_background_changes": "Benachrichtige, wenn jemand den Hintergrund seines Bitmoji ändert",
+                "birthday_changes": "Benachrichtige, wenn jemand sein Geburtsdatum ändert",
+                "bitmoji_selfie_changes": "Benachrichtigen, wenn jemand sein Bitmoji-Selfie ändert",
+                "bitmoji_scene_changes": "Benachrichtige, wenn jemand seine Bitmoji-Szene ändert"
+            }
+        }
+    },
+    "friend_menu_option": {
+        "preview": "Vorschau",
+        "stealth_mode": "Inkognitomodus",
+        "auto_download_blacklist": "Blacklist für automatische Downloads",
+        "anti_auto_save": "Anti-Auto-Speichern",
+        "mark_snaps_as_seen": "Snaps als gesehen markieren",
+        "mark_stories_as_seen_locally": "Stories als lokal gesehen markieren"
+    },
+    "chat_action_menu": {
+        "preview_button": "Vorschau",
+        "download_button": "Download",
+        "delete_logged_message_button": "Gespeicherte Nachrichten löschen",
+        "convert_message": "Nachricht konvertieren",
+        "edit_message": "Nachricht bearbeiten",
+        "show_chat_edit_history": "Chat Bearbeitungsverlauf anzeigen"
+    },
+    "opera_context_menu": {
+        "download": "Medien herunterladen",
+        "media_duration": "Mediendauer: {duration} ms",
+        "show_debug_info": "Debug-Informationen anzeigen",
+        "expires_at": "Läuft am {date} ab",
+        "created_at": "Erstellt am {date}",
+        "sent_at": "Gesendet am {date}",
+        "media_size": "Mediengröße: {size}"
+    },
+    "modal_option": {
+        "profile_info": "Profil Info",
+        "close": "Schließen"
+    },
+    "gallery_media_send_override": {
+        "multiple_media_toast": "Du kannst nur eine Datei auf einmal senden"
+    },
+    "conversation_preview": {
+        "streak_expiration": "läuft in {day} Tagen, {hour} Stunden, {minute} Minuten ab",
+        "total_messages": "Insgesamt gesendete/empfangene Nachrichten: {count}",
+        "title": "Vorschau",
+        "unknown_user": "Unbekannter Benutzer",
+        "no_messages": "Keine Nachrichten gefunden!"
+    },
+    "profile_info": {
+        "title": "Profil Info",
+        "first_created_username": "Erster Benutzername",
+        "mutable_username": "Änderbarer Benutzername",
+        "display_name": "Anzeigename",
+        "added_date": "Datum hinzugefügt",
+        "birthday": "Geburtstag: {month} {day}",
+        "friendship": "Freundschaft",
+        "add_source": "Quelle hinzufügen",
+        "snapchat_plus": "Snapchat Plus",
+        "snapchat_plus_state": {
+            "subscribed": "Abonniert",
+            "not_subscribed": "Nicht abonniert"
+        },
+        "hidden_birthday": "Geburtstag : Versteckt"
+    },
+    "chat_export": {
+        "dialog_negative_button": "Abbrechen",
+        "dialog_positive_button": "Exportieren",
+        "exported_to": "Exportiert zu {path}",
+        "exporting_chats": "Chats exportieren...",
+        "processing_chats": "{amount} Konversationen werden verarbeitet...",
+        "export_fail": "Konversation {conversation} konnte nicht exportiert werden",
+        "writing_output": "Ausgabe schreiben...",
+        "finished": "Fertig! Du kannst diesen Dialog jetzt schließen.",
+        "no_messages_found": "Keine Nachrichten gefunden!",
+        "exporting_message": "{conversation} wird exportiert...",
+        "exporter_dialog": {
+            "text_field_selection_all": "Alle",
+            "export_file_format_title": "Dateiformat für den Export",
+            "download_medias_title": "Medien herunterladen",
+            "amount_of_messages_title": "Anzahl der Nachrichten (für alle leer lassen)",
+            "message_type_filter_title": "Nachrichten nach Typ filtern",
+            "text_field_selection": "{amount} ausgewählt",
+            "select_conversations_title": "Konversationen auswählen"
+        }
+    },
+    "button": {
+        "ok": "OK",
+        "positive": "Ja",
+        "negative": "Nein",
+        "cancel": "Abbrechen",
+        "open": "Öffnen",
+        "download": "Download"
+    },
+    "profile_picture_downloader": {
+        "button": "Profilbilder herunterladen",
+        "title": "Profilbild-Downloader",
+        "avatar_option": "Avatar",
+        "background_option": "Hintergrund"
+    },
+    "download_processor": {
+        "attachment_type": {
+            "snap": "Schnapp",
+            "sticker": "Aufkleber",
+            "external_media": "Externe Medien",
+            "note": "Notiz",
+            "original_story": "Originale Story",
+            "gif": "GIF"
+        },
+        "select_attachments_title": "Anhänge auswählen",
+        "download_started_toast": "Download gestartet",
+        "unsupported_content_type_toast": "Nicht unterstützter Content-Typ!",
+        "failed_no_longer_available_toast": "Datei ist nicht mehr verfügbar",
+        "no_attachments_toast": "Keine Anhänge gefunden!",
+        "already_queued_toast": "Datei wird bereits bearbeitet!",
+        "already_downloaded_toast": "Datei wurde bereits heruntergeladen!",
+        "download_toast": "{path} wird heruntergeladen...",
+        "processing_toast": "Verarbeite {path}...",
+        "failed_generic_toast": "Download fehlgeschlagen",
+        "failed_to_create_preview_toast": "Fehler beim Erstellen der Vorschau",
+        "failed_processing_toast": "Fehler beim Verarbeiten {error}",
+        "failed_gallery_toast": "Speichern in der Galerie fehlgeschlagen {error}",
+        "dash_no_chapter": "Kein Abschnitt gefunden",
+        "dash_dialog": {
+            "title": "Dash-Medium herunterladen",
+            "download_all": "Alle herunterladen",
+            "segment_text": "Segment {from} - {to}"
+        }
+    },
+    "streaks_reminder": {
+        "notification_title": "Flammen",
+        "notification_text": "Du wirst deine Flammen mit {friend} in {hoursLeft} Stunden verlieren"
+    },
+    "content_type": {
+        "FAMILY_CENTER_INVITE": "Family Center einladen",
+        "STATUS_CONVERSATION_CAPTURE_RECORD": "Bildschirmaufnahme",
+        "STATUS_CALL_MISSED_VIDEO": "Verpasster Videoanruf",
+        "CREATIVE_TOOL_ITEM": "Kreativ-Werkzeug Element",
+        "STICKER": "Aufkleber",
+        "TINY_SNAP": "Winziger Snap",
+        "STATUS_SAVE_TO_CAMERA_ROLL": "In Camera Roll gespeichert",
+        "EXTERNAL_MEDIA": "Externe Medien",
+        "SNAP": "Schnapp",
+        "LOCATION": "Standort",
+        "CHAT": "Chat",
+        "STATUS_PLUS_GIFT": "Status Plus Geschenk",
+        "STATUS_COUNTDOWN": "Countdown",
+        "LIVE_LOCATION_SHARE": "Live-Standort teilen",
+        "STATUS": "Status",
+        "STATUS_CONVERSATION_CAPTURE_SCREENSHOT": "Screenshot",
+        "FAMILY_CENTER_ACCEPT": "Family Center akzeptieren",
+        "FAMILY_CENTER_LEAVE": "Family Center verlassen",
+        "STATUS_CALL_MISSED_AUDIO": "Verpasster Sprachanruf",
+        "NOTE": "Sprachnachricht",
+        "MAP_REACTION": "Kartenreaktion",
+        "SHARE": "Teilen"
+    },
+    "better_notifications": {
+        "button": {
+            "download": "Herunterladen",
+            "reply": "Antwort",
+            "mark_as_read": "Als gelesen markieren"
+        }
+    },
+    "half_swipe_notifier": {
+        "notification_content_group": "{friend} hat gerade halb in {group} für {duration} Sekunden geswiped",
+        "notification_channel_name": "Halb-Swipe",
+        "notification_content_dm": "{friend} hat gerade für {duration} Sekunden halb in deinen Chat geswiped"
+    },
+    "friendship_link_type": {
+        "mutual": "Gegenseitig",
+        "deleted": "Gelöscht",
+        "following": "Folge Ich",
+        "incoming_follower": "Eingehender Follower",
+        "incoming": "Eingehend",
+        "blocked": "Blockiert",
+        "suggested": "Empfohlen",
+        "outgoing": "Ausgehend"
+    },
+    "call_start_confirmation": {
+        "dialog_message": "Sind Sie sicher, dass Sie einen Anruf starten wollen?",
+        "dialog_title": "Anruf starten"
+    },
+    "bulk_messaging_action": {
+        "choose_action_title": "Wähle eine Aktion",
+        "progress_status": "Verarbeite {index} von {total}",
+        "actions": {
+            "clear_conversations": "Lösche Konversationen",
+            "remove_friends": "Freunde entfernen"
+        },
+        "selection_dialog_continue_button": "Weiter",
+        "confirmation_dialog": {
+            "message": "Das betrifft alle ausgewählten Freunde. Diese Aktion kann nicht rückgängig gemacht werden.",
+            "title": "Sind Sie sicher?"
+        }
+    },
+    "media_download_source": {
+        "none": "Keine",
+        "profile_picture": "Profilbild",
+        "chat_media": "Chat-Medium",
+        "public_story": "Öffentliche Story",
+        "spotlight": "Scheinwerfer",
+        "pending": "Ausstehend",
+        "story": "Geschichte",
+        "story_logger": "Story Logger",
+        "merged": "Zusammengeführt",
+        "message_logger": "Nachrichtenprotokollierung",
+        "voice_call": "Sprachanruf"
+    },
+    "material3_strings": {
+        "date_input_invalid_not_allowed": "Invalides Datum",
+        "date_range_picker_scroll_to_previous_month": "Vorheriger Monat",
+        "date_input_invalid_for_pattern": "Invalides Datum",
+        "date_picker_today_description": "Heute",
+        "date_picker_switch_to_calendar_mode": "Kalender",
+        "date_range_picker_start_headline": "Von",
+        "date_range_picker_end_headline": "Bis",
+        "date_range_picker_scroll_to_next_month": "Nächster Monat",
+        "date_input_invalid_year_range": "Invalides Jahr",
+        "date_range_input_invalid_range_input": "Ungültiger Datumsbereich",
+        "date_picker_switch_to_input_mode": "Eingabe",
+        "date_range_picker_day_in_range": "Gewählt",
+        "date_range_picker_title": "Wähle einen Zeitraum"
+    },
+    "actions": {
+        "clean_snapchat_cache": {
+            "name": "Leere den Snapchat Cache",
+            "description": "Leert den Snapchat Cache"
+        },
+        "manage_friend_list": {
+            "name": "Freundesliste verwalten",
+            "description": "Im-/ex- portiere deine Freundesliste beim Backup"
+        },
+        "export_chat_messages": {
+            "name": "Exportiere die Chatnachrichten",
+            "description": "Exportiert Chat-Nachrichten in eine JSON/HTML/TXT Datei"
+        },
+        "export_memories": {
+            "name": "Exportiere die Memories",
+            "description": "Exportiere die Memories in eine ZIP-Datei"
+        },
+        "bulk_messaging_action": {
+            "name": "Massen Nachrichten Aktion",
+            "description": "Führt Operationen wie das Löschen von Freunden oder amassenlöschung von Konversationen durch"
+        },
+        "regen_mappings": {
+            "name": "Erneuere die Mappings",
+            "description": "Erneuere die Mappings manuell"
+        },
+        "change_language": {
+            "name": "Sprache ändern",
+            "description": "Ändere die Sprache von Luna Snap"
+        },
+        "file_imports": {
+            "description": "Importieren Sie Dateien zur Verwendung in Snapchat",
+            "name": "Dateiimporte"
+        },
+        "friend_tracker": {
+            "name": "Freunde Tracker",
+            "description": "Verfolgen Sie Ihre Freunde auf Snapchat"
+        },
+        "logger_history": {
+            "name": "Logger Verlauf",
+            "description": "Sehen Sie sich den Verlauf der protokollierten Nachrichten an"
+        },
+        "security_features": {
+            "name": "Sicherheitsfunktionen",
+            "description": "Ändern Sie die Einstellungen für Sicherheitsfunktionen"
+        },
+        "theming": {
+            "name": "Designs",
+            "description": "Passen Sie das Erscheinungsbild von Snapchat an"
+        },
+        "disclaimer_statement": {
+            "description": "Ließ den Disclaimer"
+        }
+    },
+    "mark_as_seen": {
+        "already_unseen_toast": "Schon als ungelesen markiert!",
+        "no_unseen_snaps_toast": "Es wurden keine ungesehenen Snaps gefunden!",
+        "seen_toast": "Markiert als gesehen!",
+        "unseen_toast": "Markiert als ungesehen!",
+        "already_seen_toast": "Bereits markiert als gesehen!"
+    },
+    "scopes": {
+        "friend": "Freund:in",
+        "group": "Gruppe"
+    },
+    "end_to_end_encryption": {
+        "toolbox": {
+            "no_shared_key": "Sie haben noch kein gemeinsames Geheimnis mit diesem Freund. Klicken Sie unten, um ein neues zu erstellen.",
+            "shared_key_fingerprint": "Dein Fingerabdruck ist:\n\n{fingerprint}\n\nSieh nach, ob er mit dem Fingerabdruck deines Freundes übereinstimmt!",
+            "initiate_exchange_button": "Schlüsselaustausch einleiten"
+        },
+        "confirmation_dialogs": {
+            "title": "Ende-zu-Ende Verschlüsselung",
+            "confirmation_1": "WARNUNG: Dadurch wird Ihr vorhandener Schlüssel überschrieben. Sie werden den Zugang zu allen verschlüsselten Nachrichten dieses Freundes verlieren. Sind Sie sicher, dass Sie fortfahren möchten?",
+            "confirmation_2": "Sind Sie WIRKLICH sicher, dass Sie weitermachen wollen? Dies ist Ihre letzte Chance, einen Rückzieher zu machen."
+        },
+        "native_hooks_send_failure_toast": "Senden fehlgeschlagen! Bitte aktivieren Sie die nativen Hooks in den Einstellungen.",
+        "no_participants_to_encrypt_toast": "Sie haben in diesem Gespräch keine Freunde, mit denen Sie Nachrichten verschlüsseln können!",
+        "encryption_failed_toast": "Nachricht konnte nicht verschlüsselt werden! Prüfen Sie logcat für weitere Details.",
+        "accept_public_key_success_toast": "Öffentlicher Schlüssel erfolgreich akzeptiert!",
+        "accept_secret_key_success_toast": "Geschafft! Sie können nun verschlüsselte Nachrichten an diesen Freund senden und empfangen.",
+        "accept_secret_key_failure_toast": "Akzeptieren des geheimen Schlüssels fehlgeschlagen",
+        "outgoing_secret_message": "Schlüsselaustausch-Antwort",
+        "accept_secret_button": "Geheimnis akzeptieren",
+        "accept_public_key_button": "Öffentlichen Schlüssel akzeptieren",
+        "incoming_pk_message": "Sie haben gerade eine Anfrage für einen öffentlichen Schlüssel erhalten. Klicken Sie unten, um sie anzunehmen.",
+        "outgoing_pk_message": "Schlüsselaustausch-Anfrage",
+        "accept_public_key_failure_toast": "Akzeptieren des öffentlichen Schlüssels fehlgeschlagen",
+        "unencrypted_conversation_send_failure_toast": "Sie können keine verschlüsselten Inhalte zu verschlüsselten und unverschlüsselten Gesprächen gleichzeitig senden!",
+        "incoming_secret_message": "Ihr Freund hat gerade Ihren öffentlichen Schlüssel akzeptiert. Klicken Sie unten, um das Passwort zu akzeptieren."
+    },
+    "biometric_auth": {
+        "unlock_button": "Entsperren",
+        "title": "Entsperre Snapchat",
+        "subtitle": "Bestätigen, dass du es bist, um Snapchat zu öffnen"
+    },
+    "auto_open_snaps": {
+        "title": "Auto-Öffnen von Snaps",
+        "notification_content": "{count} Snaps geöffnet"
+    },
+    "friend_mutation_observer": {
+        "birthday_removed": "{username} hat sein/ ihr Geburtsdatum ({birthday}) entfernt",
+        "birthday_changed": "{username} hat sein/ ihr Geburtsdatum von {oldBirthday} auf {newBirthday} geändert",
+        "bitmoji_background_changed": "{username} hat den Hintergrund seines/ ihres Bitmojis geändert",
+        "birthday_added": "{username} hat sein/ ihr Geburtsdatum ({birthday}) hinzugefügt",
+        "bitmoji_scene_changed": "{username} hat seine/ ihre Bitmoji-Szene geändert",
+        "bitmoji_selfie_changed": "{username} hat sein/ ihr Bitmoji-Selfie geändert",
+        "bitmoji_avatar_changed": "{username} hat sein/ ihr Bitmoji-Avatar geändert",
+        "notification_channel_name": "Freund:innen-Veränderungs-Stalker",
+        "friend_removed": "{username} hat dich als Freund:in entfernt"
+    }
+}

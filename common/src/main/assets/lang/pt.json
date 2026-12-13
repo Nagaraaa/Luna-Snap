@@ -1,0 +1,59 @@
+{
+    "chat_action_menu": {
+        "preview_button": "Pré-visualização",
+        "download_button": "Descarregar"
+    },
+    "modal_option": {
+        "profile_info": "Informações do Perfil",
+        "close": "Fechar"
+    },
+    "conversation_preview": {
+        "streak_expiration": "expira em {day} dias {hour} horas {minute} minutos",
+        "title": "Pré-visualização",
+        "unknown_user": "Usuário Desconhecido"
+    },
+    "profile_info": {
+        "title": "Informações do Perfil",
+        "display_name": "Nome de Exibição",
+        "birthday": "Aniversário: {month} {day}"
+    },
+    "chat_export": {
+        "dialog_negative_button": "Cancelar",
+        "dialog_positive_button": "Exportar",
+        "exported_to": "Exportado para {path}",
+        "exporting_chats": "A Exportar Conversas...",
+        "processing_chats": "A Processar {amount} conversas...",
+        "export_fail": "Falha ao exportar a conversa {conversation}",
+        "finished": "Pronto! Já pode fechar este diálogo.",
+        "no_messages_found": "Nenhuma mensagem foi encontrada!",
+        "exporting_message": "A Exportar {conversation}..."
+    },
+    "button": {
+        "ok": "Aceitar",
+        "positive": "Sim",
+        "negative": "Não",
+        "cancel": "Cancelar",
+        "open": "Abrir"
+    },
+    "setup": {
+        "dialogs": {
+            "select_save_folder_button": "Selecione a pasta",
+            "select_language": "Selecione o idioma",
+            "save_folder": "Luna Snap requer permissões de armazenamento para baixar e salvar mídia do Snapchat.\nEscolha o local para onde a mídia deve ser baixada."
+        },
+        "mappings": {
+            "dialog": "Para suportar dinamicamente uma ampla variedade de versões do Snapchat, os mapeamentos são necessários para que o Luna Snap funcione corretamente. Isso não deve levar mais de 5 segundos.",
+            "generate_failure_no_snapchat": "O Luna Snap não conseguiu detectar o Snapchat. Tente reinstalar o Snapchat.",
+            "generate_failure": "Ocorreu um erro ao tentar gerar mapeamentos, tente novamente."
+        },
+        "permissions": {
+            "notification_access": "Acesso a notificações",
+            "dialog": "Para continuar, é necessário preencher os seguintes requisitos:"
+        }
+    },
+    "send_override_dialog": {
+        "duration": "Duração: {duration}",
+        "saveable_snap_hint": "Tornar o Snap guardável no chat",
+        "unlimited_duration": "Ilimitado"
+    }
+}

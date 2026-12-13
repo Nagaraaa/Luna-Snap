@@ -1,0 +1,1594 @@
+{
+    "setup": {
+        "dialogs": {
+            "select_language": "زبان کا انتخاب کریں",
+            "save_folder": "Luna Snap کو Snapchat سے میڈیا کو ڈاؤن لوڈ اور محفوظ کرنے کے لیے سٹوریج کی اجازت درکار ہے۔\nبراہ کرم وہ مقام منتخب کریں جہاں میڈیا کو ڈاؤن لوڈ کیا جانا چاہیے۔",
+            "select_save_folder_button": "فولڈر منتخب کریں"
+        },
+        "mappings": {
+            "dialog": "میپنگ تیار ہو رہی ہے، اس میں کچھ وقت لگ سکتا ہے...",
+            "generate_failure_no_snapchat": "Luna Snap Snapchat کا پتہ لگانے سے قاصر تھا، براہ کرم Snapchat کو دوبارہ انسٹال کرنے کی کوشش کریں۔",
+            "generate_failure": "میپنگ بنانے کی کوشش کے دوران ایک خرابی پیش آگئی، براہ کرم دوبارہ کوشش کریں۔"
+        },
+        "permissions": {
+            "dialog": "جاری رکھنے کے لیے آپ کو درج ذیل تقاضوں کو پورا کرنا ہوگا:",
+            "notification_access": "اطلاع تک رسائی",
+            "battery_optimization": "بیٹری کی اصلاح",
+            "display_over_other_apps": "دیگر ایپس پر ڈسپلے کریں",
+            "request_button": "درخواست"
+        }
+    },
+    "scopes": {
+        "friend": "دوست",
+        "group": "گروپ"
+    },
+    "manager": {
+        "routes": {
+            "tasks": "کام",
+            "features": "خصوصیات",
+            "home": "ہوم",
+            "home_settings": "سیٹنگ",
+            "home_logs": "لاگز",
+            "logger_history": "لوگر ہسٹری",
+            "logged_stories": "لاگ شدہ سٹوریز",
+            "friend_tracker": "فرینڈ ٹریکر",
+            "edit_rule": "اصول میں ترمیم کریں",
+            "file_imports": "فائل امپورٹ",
+            "social": "سوشل",
+            "manage_scope": "منیج سکوپ",
+            "messaging_preview": "پریویو",
+            "scripts": "اسکرپٹس",
+            "better_location": "بہتر لوکیشن",
+            "theming": "تھیمنگ",
+            "edit_theme": "تھیم میں ترمیم کریں",
+            "manage_repos": "ذخیروں کا نظم کریں",
+            "manage_rule_feature": "اصول کی خصوصیت کا نظم کریں"
+        },
+        "sections": {
+            "home": {
+                "version_title": "Luna Snap · v{versionName}",
+                "update_title": "SE ایکسٹینڈیڈ اپ ڈیٹ",
+                "update_content": "ورژن {version} دستیاب ہے!",
+                "update_button": "ڈاؤنلوڈ",
+                "debug_build_summary_title": "آپ SE ایکسٹینڈیڈ کی ڈیبگ بلڈ چلا رہے ہیں",
+                "debug_build_summary_content": "ورژن {versionName} ({versionCode})",
+                "debug_build_summary_date": "تعمیر کی تاریخ: {date} ({day} دن پہلے)",
+                "quick_actions_title": "فوری ایکشن"
+            },
+            "home_logs": {
+                "no_logs_hint": "کوئی لاگ دستیاب نہیں ہے",
+                "clear_logs_button": "لاگز صاف کریں",
+                "export_logs_button": "ایکسپورٹ لاگز",
+                "saving_logs_toast": "لاگز کو محفوظ کیا جا رہا ہے، اس میں کچھ وقت لگ سکتا ہے...",
+                "saved_logs_success_toast": "لاگز کامیابی کے ساتھ محفوظ ہو گئے",
+                "saved_logs_failure_toast": "لاگز محفوظ نہیں ہوئے"
+            },
+            "home_settings": {
+                "actions_title": "ایکشنز",
+                "message_logger_title": "میسیج لوگر",
+                "debug_title": "ڈیبگ",
+                "success_toast": "ہو گیا!!",
+                "message_logger_summary": "{messageCount} پیغامات\n{storyCount} کہانیاں",
+                "export_button": "ایکسپورٹ",
+                "clear_button": "کلیئر",
+                "view_logger_history_button": "ویو لوگر ہسٹری"
+            },
+            "tasks": {
+                "no_tasks": "کوئی ٹاسک نہیں",
+                "failed_to_open_file": "فائل کھولنے میں ناکام",
+                "merge_files_toast": "{count} فائلوں کو ضم کرنا",
+                "remove_selected_tasks_title": "کیا آپ واقعی منتخب کردہ کاموں کو ہٹانا چاہتے ہیں؟",
+                "remove_all_tasks_title": "‮کیا آپ واقعی تمام کاموں کو ہٹانا چاہتے ہیں؟",
+                "delete_files_option": "فائلیں بھی ڈیلیٹ کریں",
+                "remove_selected_tasks_confirm": "{count} ٹاسکس کو ہٹائیں؟",
+                "remove_all_tasks_confirm": "تمام ٹاسک کو ہٹائیں؟"
+            },
+            "features": {
+                "disabled": "دیسبلڈ",
+                "export_option": "ایکسپورٹ",
+                "import_option": "امپورٹ",
+                "reset_option": "دوبارہ ترتیب دیں",
+                "config_export_success_toast": "کنفگ کامیابی کے ساتھ ایکسپورٹ ہو گئی",
+                "config_import_success_toast": "کنفگ کامیابی کے ساتھ امپورٹ ہو گئی",
+                "config_import_failure_toast": "کنفگ {error} امپورٹ کرنے میں ناکام",
+                "config_export_failure_toast": "کنفگ {error} ایکسپورٹ کرنے میں ناکام",
+                "saved_config_snackbar": "کنفگ محفوظ ہو گئی"
+            },
+            "social": {
+                "friends_tab": "فرینڈز",
+                "groups_tab": "گروپس",
+                "empty_hint": "(خالی)",
+                "streaks_expiration_short": "{hours}h"
+            },
+            "manage_scope": {
+                "logged_stories_button": "لاگ شدہ سٹوریز دکھائیں",
+                "e2ee_title": "آخر-تا-آخر خفیہ رکھنا",
+                "rules_title": "رولز",
+                "participants_text": "{count} شرکاء",
+                "not_found": "نہیں ملا",
+                "streaks_title": "سٹریکس",
+                "streaks_length_text": "لمبائی: {length}",
+                "streaks_expiration_text": "{eta} میں ایکسپائر ہو جائے گا",
+                "streaks_expiration_text_expired": "ایکسپائرڈ",
+                "reminder_button": "سیٹ ریمائنڈر",
+                "delete_scope_confirm_dialog_title": "کیا آپ واقعی ایک {scope} کو ڈیلیٹ کرنا چاہتے ہیں؟"
+            },
+            "logged_stories": {
+                "story_failed_to_load": "لوڈ کرنے میں ناکام",
+                "no_stories": "کوئی سٹوریز نہیں ملی",
+                "save_from_cache_button": "کیشے سے محفوظ کیا"
+            },
+            "messaging_preview": {
+                "bridge_connection_failed": "بریج کرنے میں ناکام۔ یقینی بنائیں کہ Snapchat background میں چل رہا ہے",
+                "bridge_init_failed": "میسیج برج کو شروع کرنے میں ناکام۔ یقینی بنائیں کہ Snapchat background میں چل رہا ہے",
+                "message_fetch_failed": "میسیج حاصل کرنے میں ناکام",
+                "no_message_hint": "نو میسیج",
+                "save_selection_option": "انتخاب کو محفوظ کریں",
+                "save_all_option": "سارا محفوظ کریں",
+                "unsave_selection_option": "انتخاب کو غیر محفوظ کریں",
+                "unsave_all_option": "سبھی کو غیر محفوظ کریں",
+                "mark_selection_as_seen_option": "مارک سنیپ اث سین",
+                "mark_all_as_seen_option": "مارک ال سنپس ایس سین",
+                "delete_selection_option": "ڈیلیٹ سیلیکشن",
+                "delete_all_option": "ڈیلیٹ ال"
+            },
+            "logger_history": {
+                "list_friend_format": "دوست {name}",
+                "list_group_format": "گروپ کا {نام}",
+                "no_more_messages": "مزید پیغامات نہیں",
+                "reverse_order_checkbox": "آرڈر محفوظ کریں",
+                "chat_attachment": "منسلکہ {index}",
+                "empty_message": "خالی چیٹ پیغام",
+                "message_parse_failed": "پیغام کو پارس کرنے میں ناکام",
+                "unknown_sender": "نامعلوم ارسال کنندہ",
+                "download_attachment_failed_toast": "منسلکہ ڈاؤن لوڈ کرنے میں ناکام"
+            },
+            "file_imports": {
+                "import_file_button": "فائل امپورٹ کریں",
+                "file_not_found": "فائل نہیں ملی",
+                "file_import_failed": "فائل درآمد کرنے میں ناکام: {error}",
+                "file_imported": "فائل کامیابی کے ساتھ امپورٹ ہوگئی",
+                "file_delete_failed": "فائل کو حذف کرنے میں ناکام",
+                "no_files_hint": "یہاں آپ Snapchat میں استعمال کے لیے فائلیں درآمد کر سکتے ہیں۔ فائل درآمد کرنے کے لیے نیچے دیا گیا بٹن دبائیں۔"
+            },
+            "better_location": {
+                "spoofed_coordinates_title": "لات{latitude}, ایل این جی {longitude}",
+                "save_coordinates_dialog_title": "کوآرڈینیٹس کو محفوظ کریں",
+                "saved_name_dialog_hint": "محفوظ کردہ نام",
+                "latitude_dialog_hint": "طول",
+                "longitude_dialog_hint": "طول البلد",
+                "save_dialog_button": "محفوظ",
+                "choose_location_button": "محفوظ کریں",
+                "teleport_to_friend_button": "دوست کو ٹیلیپورٹ کریں",
+                "spoof_location_toggle": "لوکیشن اسپوف کریں",
+                "suspend_location_updates": "مقام کی تازہ کاریوں کو معطل کریں",
+                "saved_coordinates_title": "محفوظ کردہ نقاط",
+                "no_saved_coordinates_hint": "کوئی محفوظ کردہ نقاط نہیں ہیں",
+                "delete_dialog_title": "محفوظ کردہ کوآرڈینیٹ کو حذف کریں",
+                "delete_dialog_message": "کیا آپ واقعی اس محفوظ کردہ کوآرڈینیٹ کو حذف کرنا چاہتے ہیں؟",
+                "teleport_to_friend_title": "دوست کو ٹیلی پورٹ کریں",
+                "search_bar": "سرچ",
+                "no_friends_map": "نقشے پر کوئی دوست نہیں ہے",
+                "no_friends_found": "کوئی دوست نہیں ملا"
+            },
+            "manage_rule_feature": {
+                "disable_state_option": "معذور"
+            }
+        },
+        "dialogs": {
+            "add_friend": {
+                "title": "دوست یا گروپ شامل کریں",
+                "search_hint": "سرچ",
+                "fetch_error": "ڈیٹا حاصل کرنے میں ناکام",
+                "category_groups": "گروپس",
+                "category_friends": "فرینڈز"
+            },
+            "scripting_warning": {
+                "title": "وارننگ",
+                "content": "Luna Snap میں ایک اسکرپٹنگ ٹول شامل ہے، جو آپ کے آلے پر صارف کے متعین کوڈ کے نفاذ کی اجازت دیتا ہے۔ انتہائی احتیاط برتیں اور صرف معروف، قابل اعتماد ذرائع سے ماڈیول انسٹال کریں۔ غیر مجاز یا غیر تصدیق شدہ ماڈیولز آپ کے سسٹم کے لیے حفاظتی خطرات پیدا کر سکتے ہیں۔"
+            },
+            "reset_config": {
+                "title": "‬ترتیب کو دوبارہ ترتیب دیں",
+                "content": "کیا آپ واقعی تشکیل کو دوبارہ ترتیب دینا چاہتے ہیں؟",
+                "success_toast": "ترتیب کامیابی کے ساتھ دوبارہ ترتیب دی گئی"
+            },
+            "export_config": {
+                "title": "حساس ڈیٹا برآمد کریں؟",
+                "content": "کیا آپ حساس ڈیٹا کے ساتھ تشکیل برآمد کرنا چاہتے ہیں؟ (جیسے مقام کے نقاط وغیرہ)"
+            },
+            "messaging_action": {
+                "title": "عمل کرنے کے لیے مواد کی اقسام کا انتخاب کریں",
+                "select_all_button": "تمام منتخب کریں"
+            },
+            "file_imports": {
+                "no_files_settings_hint": "کوئی فائل نہیں ملی۔ یقینی بنائیں کہ آپ نے فائل امپورٹس سیکشن میں مطلوبہ فائلیں درآمد کی ہیں",
+                "settings_select_file_hint": "ایک امپورٹ شدا فائل منتخب کریں"
+            }
+        }
+    },
+    "rules": {
+        "toasts": {
+            "enabled": "{ruleName} فعال ہے",
+            "disabled": "{ruleName} کو غیر فعال کر دیا گیا"
+        },
+        "modes": {
+            "blacklist": "بلیک لسٹ موڈ",
+            "whitelist": "وائٹ لسٹ موڈ"
+        },
+        "properties": {
+            "auto_download": {
+                "name": "آٹو ڈاؤن لوڈ",
+                "description": "سنیپس کو دیکھتے وقت خودکار طور پر ڈاؤن لوڈ کریں",
+                "options": {
+                    "blacklist": "آٹو ڈاؤن لوڈ سے خارج کریں",
+                    "whitelist": "آٹو ڈاؤنلوڈ"
+                }
+            },
+            "stealth": {
+                "name": "اسٹیلتھ موڈ",
+                "description": "کسی کو بھی یہ جاننے سے روکتا ہے کہ آپ نے ان کی سنیپ/چیٹ اور بات چیت کھولی ہے",
+                "options": {
+                    "blacklist": "اسٹیلتھ موڈ سے خارج کریں",
+                    "whitelist": "سٹیلتھ موڈ"
+                }
+            },
+            "auto_save": {
+                "name": "آٹو سیو",
+                "description": "چیٹ پیغامات کو دیکھتے وقت ان کو محفوظ کرتا ہے",
+                "options": {
+                    "blacklist": "آٹو سیو سے خارج کریں",
+                    "whitelist": "آٹو سیو"
+                }
+            },
+            "unsaveable_messages": {
+                "name": "ناقابل محفوظ پیغامات",
+                "description": "پیغامات کو دوسرے لوگوں کے چیٹ میں محفوظ ہونے سے روکتا ہے",
+                "options": {
+                    "blacklist": "غیر محفوظ پیغامات سے خارج کریں",
+                    "whitelist": "ناقابل محفوظ پیغامات"
+                }
+            },
+            "auto_open_snaps": {
+                "name": "آٹو اوپن سنیپس",
+                "description": "Snaps وصول کرتے وقت انہیں خودکار طور پر کھولتا ہے",
+                "options": {
+                    "blacklist": "آٹو اوپن سنیپس سے خارج کریں",
+                    "whitelist": "آٹو اوپن سنیپس"
+                }
+            },
+            "hide_friend_feed": {
+                "name": "فرینڈ فیڈ سے چھپائیں"
+            },
+            "e2e_encryption": {
+                "name": "E2E انکرپشن استعمال کریں"
+            },
+            "pin_conversation": {
+                "name": "‮پن بات چیت"
+            }
+        }
+    },
+    "actions": {
+        "clean_snapchat_cache": {
+            "name": "اسنیپ چیٹ کیشے کو صاف کریں",
+            "description": "اسنیپ چیٹ کیشے کو صاف کریں"
+        },
+        "manage_friend_list": {
+            "name": "فرینڈ لسٹ کا نظم کریں",
+            "description": "بیک اپ لیتے وقت اپنے دوستوں کی فہرست درآمد/برآمد کریں"
+        },
+        "export_chat_messages": {
+            "name": "چیٹ پیغامات برآمد کریں",
+            "description": "گفتگو کے پیغامات کو JSON/HTML/TXT فائل میں برآمد کرتا ہے"
+        },
+        "export_memories": {
+            "name": "یادیں برآمد کریں",
+            "description": "یادوں کو زپ فائل میں برآمد کرتا ہے"
+        },
+        "bulk_messaging_action": {
+            "name": "بلک میسجنگ ایکشن",
+            "description": "دوستوں کو حذف کرنے یا بات چیت کو بڑے پیمانے پر حذف کرنے جیسے کام انجام دیتا ہے"
+        },
+        "regen_mappings": {
+            "name": "Mappings کو دوبارہ تخلیق کریں",
+            "description": "میپنگ کو دستی طور پر دوبارہ تخلیق کریں"
+        },
+        "change_language": {
+            "name": "زبان تبدیل کریں",
+            "description": "SE ایکسٹینڈیڈ کی زبان کو تبدیل کریں"
+        },
+        "file_imports": {
+            "name": "فائل امپورٹس",
+            "description": "Snapchat میں استعمال کے لیے فائلیں درآمد کریں"
+        },
+        "friend_tracker": {
+            "name": "فرینڈز ٹریکر",
+            "description": "Snapchat پر اپنے دوستوں کو ٹریک کریں"
+        },
+        "logger_history": {
+            "name": "لوگر ہسٹری",
+            "description": "لاگ ان پیغامات کی تاریخ دیکھیں"
+        }
+    },
+    "features": {
+        "notices": {
+            "unstable": "⚠ غیر مستحکم",
+            "ban_risk": "⚠ یہ خصوصیت پابندی کا سبب بن سکتی ہے",
+            "internal_behavior": "⚠ یہ خصوصیت پابندی کا سبب بن سکتی ہے",
+            "require_native_hooks": "⚠ اس خصوصیت کے لیے تجرباتی مقامی ہکس درست طریقے سے کام کرنے کی ضرورت ہے"
+        },
+        "properties": {
+            "downloader": {
+                "name": "ڈاؤنلوڈر",
+                "description": "سنیپ چیٹ میڈیا ڈاؤن لوڈ کریں",
+                "properties": {
+                    "save_folder": {
+                        "name": "فولڈر محفوظ کریں",
+                        "description": "وہ ڈائرکٹری منتخب کریں جس میں تمام میڈیا کو ڈاؤن لوڈ کیا جانا چاہیے"
+                    },
+                    "auto_download_sources": {
+                        "name": "خودکار ڈاؤن لوڈ ذرائع",
+                        "description": "خود بخود ڈاؤن لوڈ کرنے کے لیے ذرائع منتخب کریں"
+                    },
+                    "prevent_self_auto_download": {
+                        "name": "سیلف آٹو ڈاؤن لوڈ کو روکیں",
+                        "description": "آپ کی اپنی سنیپس کو خود بخود ڈاؤن لوڈ ہونے سے روکتا ہے"
+                    },
+                    "path_format": {
+                        "name": "راستے کی شکل",
+                        "description": "فائل پاتھ فارمیٹ کی وضاحت کریں"
+                    },
+                    "allow_duplicate": {
+                        "name": "‮ڈپلیکیٹ کی اجازت دیں",
+                        "description": "ایک ہی میڈیا کو متعدد بار ڈاؤن لوڈ کرنے کی اجازت دیتا ہے"
+                    },
+                    "merge_overlays": {
+                        "name": "اوورلیز کو ضم کریں",
+                        "description": "اسنیپ کے متن اور میڈیا کو ایک فائل میں یکجا کرتا ہے"
+                    },
+                    "force_image_format": {
+                        "name": "زبردستی تصویری فارمیٹ",
+                        "description": "تصاویر کو ایک مخصوص فارمیٹ میں محفوظ کرنے پر مجبور کرتا ہے"
+                    },
+                    "force_voice_note_format": {
+                        "name": "صوتی نوٹ فارمیٹ کو مجبور کریں",
+                        "description": "صوتی نوٹس کو ایک مخصوص فارمیٹ میں محفوظ کرنے پر مجبور کرتا ہے"
+                    },
+                    "download_profile_pictures": {
+                        "name": "‬پروفائل پکچرز ڈاؤن لوڈ کریں",
+                        "description": "‮آپ کو پروفائل پیج سے پروفائل پکچرز ڈاؤن لوڈ کرنے کی اجازت دیتا ہے"
+                    },
+                    "opera_download_button": {
+                        "name": "اوپیرا ڈاؤن لوڈ بٹن",
+                        "description": "سنیپ دیکھتے وقت اوپر دائیں کونے میں ڈاؤن لوڈ بٹن شامل کرتا ہے۔\nبٹنوں پر دیر تک دبانے سے ڈاؤن لوڈ ہو جائے گا"
+                    },
+                    "download_context_menu": {
+                        "name": "سیاق و سباق کا مینو ڈاؤن لوڈ کریں",
+                        "description": "آپ کو سیاق و سباق کے مینو کا استعمال کرتے ہوئے گفتگو یا کہانی سے پیغامات ڈاؤن لوڈ/پیش نظارہ کرنے کی اجازت دیتا ہے\nبٹنوں پر دیر تک دبانے سے ڈاؤن لوڈ ہو جائے گا"
+                    },
+                    "ffmpeg_options": {
+                        "name": "FFmpeg اختیارات",
+                        "description": "اضافی FFmpeg اختیارات کی وضاحت کریں",
+                        "properties": {
+                            "threads": {
+                                "name": "تھریڈز",
+                                "description": "استعمال کرنے کے لیے تھریڈز کی مقدار"
+                            },
+                            "preset": {
+                                "name": "پرسٹ",
+                                "description": "‬تبادلوں کی رفتار مقرر کریں"
+                            },
+                            "constant_rate_factor": {
+                                "name": "مستقل شرح فیکٹر",
+                                "description": "ویڈیو انکوڈر کے لیے مستقل شرح کا عنصر سیٹ کریں۔\nlibx264 کے لیے 0 سے 51 تک"
+                            },
+                            "video_bitrate": {
+                                "name": "ویڈیو بٹری",
+                                "description": "ویڈیو بٹریٹ سیٹ کریں (kbps)"
+                            },
+                            "audio_bitrate": {
+                                "name": "آڈیو بٹریٹ",
+                                "description": "‭آڈیو بٹریٹ سیٹ کریں (kbps)"
+                            },
+                            "custom_video_codec": {
+                                "name": "حسب ضرورت ویڈیو کوڈیک",
+                                "description": "ایک حسب ضرورت ویڈیو کوڈیک سیٹ کریں (جیسے libx264)"
+                            },
+                            "custom_audio_codec": {
+                                "name": "‬حسب ضرورت آڈیو کوڈیک",
+                                "description": "ایک حسب ضرورت آڈیو کوڈیک سیٹ کریں (جیسے AAC)"
+                            }
+                        }
+                    },
+                    "custom_path_format": {
+                        "name": "کسٹم پاتھ فارمیٹ",
+                        "description": "ڈاؤن لوڈ کردہ میڈیا کے لیے اپنی مرضی کے راستے کی شکل کی وضاحت کریں۔\n\nدستیاب متغیرات:\n - % username%\n - ٪ذریعہ٪\n - % ہیش%\n - ٪تاریخ وقت٪"
+                    }
+                }
+            },
+            "user_interface": {
+                "name": "یوزر انٹرفیس",
+                "description": "Snapchat کی شکل و صورت کو تبدیل کریں",
+                "properties": {
+                    "enable_app_appearance": {
+                        "name": "ایپ کی ظاہری شکل کی ترتیبات کو فعال کریں",
+                        "description": "پوشیدہ ایپ ظاہری ترتیب کو فعال کرتا ہے۔\nاسنیپ چیٹ کے نئے ورژنز پر اس کی ضرورت نہیں ہوسکتی ہے"
+                    },
+                    "friend_feed_message_preview": {
+                        "name": "فرینڈ فیڈ میسج کا پیش نظارہ",
+                        "description": "فرینڈ فیڈ میں آخری پیغامات کا پیش نظارہ دکھاتا ہے",
+                        "properties": {
+                            "amount": {
+                                "name": "امونٹ",
+                                "description": "پیش نظارہ کرنے کے لیے پیغامات کی مقدار"
+                            }
+                        }
+                    },
+                    "snap_preview": {
+                        "name": "سنیپ پیش نظارہ",
+                        "description": "چیٹ میں نادیدہ سنیپس کے آگے ایک چھوٹا پیش نظارہ دکھاتا ہے"
+                    },
+                    "bootstrap_override": {
+                        "name": "بوٹسٹریپ اوور رائیڈ",
+                        "description": "یوزر انٹرفیس بوٹسٹریپ کی ترتیبات کو اوور رائیڈ کرتا ہے",
+                        "properties": {
+                            "app_appearance": {
+                                "name": "ایپ کی ظاہری شکل",
+                                "description": "ایپ کی مستقل ظاہری شکل سیٹ کرتا ہے"
+                            },
+                            "home_tab": {
+                                "name": "ہوم ٹیب",
+                                "description": "Snapchat کھولتے وقت اسٹارٹ اپ ٹیب کو اوور رائیڈ کرتا ہے"
+                            }
+                        }
+                    },
+                    "map_friend_nametags": {
+                        "name": "بہتر کردہ دوست کے نقشے کے نام ٹیگز",
+                        "description": "‮سنیپ میپ پر دوستوں کے نام کے ٹیگز کو بہتر بناتا ہے"
+                    },
+                    "prevent_message_list_auto_scroll": {
+                        "name": "پیغام کی فہرست آٹو سکرول کو روکیں",
+                        "description": "پیغام بھیجنے/ وصول کرتے وقت پیغام کی فہرست کو نیچے تک سکرول کرنے سے روکتا ہے"
+                    },
+                    "streak_expiration_info": {
+                        "name": "اسٹریک کی میعاد ختم ہونے کی معلومات دکھائیں",
+                        "description": "Streaks کاؤنٹر کے آگے ایک سٹریک ایکسپائری ٹائمر دکھاتا ہے"
+                    },
+                    "hide_friend_feed_entry": {
+                        "name": "فرینڈ فیڈ انٹری چھپائیں",
+                        "description": "فرینڈ فیڈ سے مخصوص دوست کو چھپاتا ہے۔\nاس خصوصیت کا نظم کرنے کے لیے سوشل ٹیب کا استعمال کریں"
+                    },
+                    "hide_streak_restore": {
+                        "name": "اسٹریک کی بحالی کو چھپائیں",
+                        "description": "فرینڈ فیڈ میں ریسٹور بٹن کو چھپاتا ہے"
+                    },
+                    "hide_story_suggestions": {
+                        "name": "کہانی کی تجاویز چھپائیں",
+                        "description": "کہانیوں کے صفحہ سے تجاویز کو ہٹاتا ہے"
+                    },
+                    "hide_ui_components": {
+                        "name": "UI اجزاء چھپائیں",
+                        "description": "منتخب کریں کہ کون سے UI اجزاء کو چھپانا ہے"
+                    },
+                    "opera_media_quick_info": {
+                        "name": "اوپیرا میڈیا فوری معلومات",
+                        "description": "میڈیا کی مفید معلومات دکھاتا ہے جیسے اوپیرا ویور سیاق و سباق کے مینو میں تخلیق کی تاریخ"
+                    },
+                    "old_bitmoji_selfie": {
+                        "name": "پرانی Bitmoji سیلفی",
+                        "description": "پرانے Snapchat ورژن سے Bitmoji سیلفیز واپس لاتا ہے"
+                    },
+                    "disable_spotlight": {
+                        "name": "اسپاٹ لائٹ کو غیر فعال کریں",
+                        "description": "اسپاٹ لائٹ صفحہ کو غیر فعال کرتا ہے"
+                    },
+                    "friend_feed_menu_buttons": {
+                        "name": "فرینڈ فیڈ مینو بٹن",
+                        "description": "فرینڈ فیڈ مینو میں کون سے بٹن دکھائے جائیں منتخب کریں"
+                    },
+                    "vertical_story_viewer": {
+                        "name": "عمودی کہانی دیکھنے والا",
+                        "description": "تمام کہانیوں کے لیے عمودی کہانی دیکھنے والے کو فعال کرتا ہے"
+                    },
+                    "enable_friend_feed_menu_bar": {
+                        "name": "فرینڈ فیڈ مینو بار",
+                        "description": "نئے فرینڈ فیڈ مینو بار کو فعال کرتا ہے"
+                    },
+                    "message_indicators": {
+                        "name": "پیغام کے اشارے",
+                        "description": "پیغامات میں مخصوص اشارے کی شبیہیں شامل کرتا ہے۔\nنوٹ: اشارے شاید 100% درست نہ ہوں"
+                    },
+                    "stealth_mode_indicator": {
+                        "name": "اسٹیلتھ موڈ اشارے",
+                        "description": "اسٹیلتھ موڈ میں گفتگو کے آگے ایک 👻 ایموجی شامل کرتا ہے"
+                    },
+                    "edit_text_override": {
+                        "name": "متن اوور رائیڈ میں ترمیم کریں",
+                        "description": "ٹیکسٹ فیلڈ کے رویے کو اوور رائیڈ کرتا ہے"
+                    }
+                }
+            },
+            "messaging": {
+                "name": "میسیجنگ",
+                "description": "اپنے دوستوں کے ساتھ بات چیت کرنے کا طریقہ تبدیل کریں",
+                "properties": {
+                    "bypass_screenshot_detection": {
+                        "name": "اسکرین شاٹ کی کھوج کو نظرانداز کریں",
+                        "description": "جب آپ اسکرین شاٹ لیتے ہیں تو اسنیپ چیٹ کو پتہ لگانے سے روکتا ہے"
+                    },
+                    "anonymous_story_viewing": {
+                        "name": "گمنام کہانی دیکھنا",
+                        "description": "کسی کو یہ جاننے سے روکتا ہے کہ آپ نے ان کی کہانی دیکھی ہے"
+                    },
+                    "prevent_story_rewatch_indicator": {
+                        "name": "کہانی دوبارہ دیکھنے کے اشارے کو روکیں",
+                        "description": "کسی کو یہ جاننے سے روکتا ہے کہ آپ نے ان کی کہانی کو دوبارہ دیکھا ہے"
+                    },
+                    "hide_peek_a_peek": {
+                        "name": "جھانکنا چھپائیں",
+                        "description": "جب آپ چیٹ میں آدھا سوائپ کرتے ہیں تو اطلاع بھیجے جانے سے روکتا ہے"
+                    },
+                    "hide_bitmoji_presence": {
+                        "name": "Bitmoji کی موجودگی چھپائیں",
+                        "description": "چیٹ میں رہتے ہوئے آپ کے Bitmoji کو پاپ اپ ہونے سے روکتا ہے"
+                    },
+                    "hide_typing_notifications": {
+                        "name": "ٹائپنگ کی اطلاعات چھپائیں",
+                        "description": "کسی کو یہ جاننے سے روکتا ہے کہ آپ پیغام ٹائپ کر رہے ہیں"
+                    },
+                    "unlimited_snap_view_time": {
+                        "name": "لامحدود سنیپ ویو ٹائم",
+                        "description": "Snaps دیکھنے کے لیے وقت کی حد کو ہٹاتا ہے"
+                    },
+                    "auto_mark_as_read": {
+                        "name": "خودکار طور پر پڑھا ہوا نشان زد کریں",
+                        "description": "اسٹیلتھ موڈ کے فعال ہونے پر بھی پیغامات/اسنیپ کو خود بخود پڑھا ہوا نشان زد کرتا ہے"
+                    },
+                    "mark_snap_as_seen_button": {
+                        "name": "سنیپ کو دیکھا بٹن کے بطور نشان زد کریں",
+                        "description": "اسنیپ کو دیکھتے وقت اسے نشان زد کرنے کے لیے بٹن شامل کرتا ہے۔\nیہ اسٹیلتھ موڈ کے فعال ہونے پر بھی کام کرے گا"
+                    },
+                    "skip_when_marking_as_seen": {
+                        "name": "دیکھا کے بطور نشان زد کرتے وقت چھوڑ دیں",
+                        "description": "جب کسی سنیپ کو دیکھا گیا نشان زد کرتے وقت خود بخود اگلے اسنیپ پر چلا جاتا ہے۔\nمارک اسنیپ کو بطور سین بٹن کے ساتھ ملا کر استعمال کریں"
+                    },
+                    "loop_media_playback": {
+                        "name": "لوپ میڈیا پلے بیک",
+                        "description": "سنیپس / کہانیاں دیکھتے وقت میڈیا پلے بیک کو لوپ کرتا ہے"
+                    },
+                    "disable_replay_in_ff": {
+                        "name": "FF میں ری پلے کو غیر فعال کریں",
+                        "description": "فرینڈ فیڈ سے طویل پریس کے ساتھ دوبارہ چلانے کی صلاحیت کو غیر فعال کرتا ہے"
+                    },
+                    "half_swipe_notifier": {
+                        "name": "آدھا سوائپ نوٹیفائر",
+                        "description": "جب کوئی گفتگو میں آدھا سوائپ کرتا ہے تو آپ کو مطلع کرتا ہے",
+                        "properties": {
+                            "min_duration": {
+                                "name": "کم از کم دورانیہ",
+                                "description": "آدھے سوائپ کی کم از کم مدت (سیکنڈ میں)"
+                            },
+                            "max_duration": {
+                                "name": "زیادہ سے زیادہ دورانیہ",
+                                "description": "آدھے سوائپ کا زیادہ سے زیادہ دورانیہ (سیکنڈ میں)"
+                            }
+                        }
+                    },
+                    "call_start_confirmation": {
+                        "name": "کال شروع کرنے کی تصدیق",
+                        "description": "کال شروع کرنے پر ایک تصدیقی ڈائیلاگ دکھاتا ہے"
+                    },
+                    "unlimited_conversation_pinning": {
+                        "name": "لامحدود گفتگو پننگ",
+                        "description": "آپ کو مقامی طور پر لامحدود گفتگو کو پن کرنے کی اجازت دیتا ہے"
+                    },
+                    "prevent_message_sending": {
+                        "name": "پیغام بھیجنے سے روکیں",
+                        "description": "مخصوص قسم کے پیغامات بھیجنے سے روکتا ہے"
+                    },
+                    "friend_mutation_notifier": {
+                        "name": "فرینڈ میوٹیشن نوٹیفائر",
+                        "description": "کسی دوست کے پروفائل میں کچھ تبدیل ہونے پر آپ کو مطلع کرتا ہے"
+                    },
+                    "better_notifications": {
+                        "name": "‫بہتر اطلاعات",
+                        "description": "موصول ہونے والی اطلاعات میں مزید معلومات شامل کرتا ہے",
+                        "properties": {
+                            "group_notifications": {
+                                "name": "گروپ اطلاعات",
+                                "description": "نوٹیفکیشنز کو ایک میں گروپ کریں"
+                            },
+                            "chat_preview": {
+                                "name": "چیٹ کا پیش نظارہ",
+                                "description": "اطلاع میں موصول ہونے والے پیغامات کا پیش نظارہ دکھاتا ہے"
+                            },
+                            "media_preview": {
+                                "name": "میڈیا پیش نظارہ",
+                                "description": "نوٹیفکیشن میں میڈیا کی منتخب اقسام کا پیش نظارہ دکھاتا ہے"
+                            },
+                            "media_caption": {
+                                "name": "میڈیا کیپشن",
+                                "description": "نوٹیفکیشن میں میڈیا کا منسلک کیپشن دکھاتا ہے"
+                            },
+                            "stacked_media_messages": {
+                                "name": "اسٹیک شدہ میڈیا پیغامات",
+                                "description": "متعدد میڈیا پیغامات کو ایک متنی اطلاع میں جوڑتا ہے جب ان کا پیش نظارہ نہیں کیا جا سکتا ہے۔ چیٹ پیش نظارہ کے ساتھ مل کر استعمال کریں"
+                            },
+                            "friend_add_source": {
+                                "name": "دوست ماخذ شامل کریں",
+                                "description": "‬نوٹیفکیشن میں دوستی کی درخواست کا ذریعہ دکھاتا ہے"
+                            },
+                            "reply_button": {
+                                "name": "جوابی بٹن",
+                                "description": "اطلاع میں جوابی بٹن شامل کرتا ہے"
+                            },
+                            "smart_replies": {
+                                "name": "سمارٹ جوابات",
+                                "description": "اطلاعات میں تجویز کردہ جوابات شامل کرتا ہے (Android 10+)۔ جوابی بٹن کے ساتھ مل کر استعمال کریں"
+                            },
+                            "download_button": {
+                                "name": "ڈاؤن لوڈ بٹن",
+                                "description": "آپ کو اطلاع سے میڈیا ڈاؤن لوڈ کرنے کی اجازت دیتا ہے"
+                            },
+                            "mark_as_read_button": {
+                                "name": "ریڈ بٹن کے بطور نشان زد کریں",
+                                "description": "آپ کو اطلاع سے پڑھے گئے پیغام کو نشان زد کرنے کی اجازت دیتا ہے"
+                            },
+                            "mark_as_read_and_save_in_chat": {
+                                "name": "پڑھنے کے بطور نشان زد کریں اور چیٹ میں محفوظ کریں",
+                                "description": "نوٹیفکیشن میں چیٹ بٹن میں پڑھیں اور محفوظ کریں کے بطور نشان شامل کرتا ہے"
+                            }
+                        }
+                    },
+                    "notification_blacklist": {
+                        "name": "‭نوٹیفکیشن بلیک لسٹ",
+                        "description": "ان اطلاعات کو منتخب کریں جن کو بلاک کیا جانا چاہئے"
+                    },
+                    "message_logger": {
+                        "name": "میسج لاگر",
+                        "description": "پیغامات کو حذف ہونے سے روکتا ہے",
+                        "properties": {
+                            "keep_my_own_messages": {
+                                "name": "میرے اپنے پیغامات رکھیں",
+                                "description": "پیغامات کو حذف ہونے سے روکتا ہے"
+                            },
+                            "auto_purge": {
+                                "name": "‭آٹو صاف کرنا",
+                                "description": "کیش شدہ پیغامات کو خود بخود حذف کر دیتا ہے جو مقررہ وقت سے زیادہ پرانے ہوتے ہیں"
+                            },
+                            "message_filter": {
+                                "name": "میسج فلٹر",
+                                "description": "منتخب کریں کہ کون سے پیغامات لاگ ان ہونے چاہئیں (تمام پیغامات کے لیے خالی)"
+                            }
+                        }
+                    },
+                    "auto_save_messages_in_conversations": {
+                        "name": "آٹو محفوظ پیغامات",
+                        "description": "بات چیت میں ہر پیغام کو خود بخود محفوظ کرتا ہے"
+                    },
+                    "gallery_media_send_override": {
+                        "name": "گیلری میڈیا بھیجیں اوور رائیڈ",
+                        "description": "گیلری سے بھیجتے وقت میڈیا کے ماخذ کو دھوکہ دیتا ہے"
+                    },
+                    "strip_media_metadata": {
+                        "name": "سٹرپ میڈیا میٹا ڈیٹا",
+                        "description": "پیغام کے بطور بھیجنے سے پہلے میڈیا کا میٹا ڈیٹا ہٹاتا ہے"
+                    },
+                    "bypass_message_retention_policy": {
+                        "name": "بائی پاس میسج برقرار رکھنے کی پالیسی",
+                        "description": "پیغامات کو دیکھنے کے بعد حذف ہونے سے روکتا ہے"
+                    },
+                    "bypass_message_action_restrictions": {
+                        "name": "بائی پاس میسج ایکشن پابندیاں",
+                        "description": "آپ کو اسنیپ کو کھولے بغیر اس پر ردعمل ظاہر کرنے یا ناقابل محفوظ پیغام کو محفوظ کرنے کی اجازت دیتا ہے"
+                    },
+                    "remove_groups_locked_status": {
+                        "name": "گروپس لاک اسٹیٹس کو ہٹا دیں",
+                        "description": "آپ کو لات مارنے کے بعد گروپ کی معلومات دیکھنے کی اجازت دیتا ہے"
+                    }
+                }
+            },
+            "global": {
+                "name": "گلوبل",
+                "description": "گلوبل اسنیپ چیٹ کی ترتیبات کو موافق بنائیں",
+                "properties": {
+                    "better_location": {
+                        "name": "بیٹر لوکیشن",
+                        "description": "Snapchat مقام کو بہتر بناتا ہے",
+                        "properties": {
+                            "spoof_location": {
+                                "name": "سپوف لوکیشن",
+                                "description": "‮آپ کے مقام کو ایک مخصوص جگہ سے دھوکہ دیتا ہے"
+                            },
+                            "coordinates": {
+                                "name": "کوآرڈینیٹر",
+                                "description": "جعل سازی والے مقام کے نقاط مقرر کریں"
+                            },
+                            "walk_radius": {
+                                "name": "چہل قدمی کا ردیس",
+                                "description": "تصادفی طور پر اس رداس (فٹ) کے اندر گھومنا پھرنا"
+                            },
+                            "always_update_location": {
+                                "name": "ہمیشہ مقام کو اپ ڈیٹ کریں",
+                                "description": "اسنیپ چیٹ کو مقام اپ ڈیٹ کرنے پر مجبور کریں چاہے کوئی GPS ڈیٹا موصول نہ ہو"
+                            },
+                            "suspend_location_updates": {
+                                "name": "مقام کی تازہ کاریوں کو معطل کریں",
+                                "description": "آپ کے مقام کو اپ ڈیٹ ہونے سے روکتا ہے"
+                            },
+                            "spoof_battery_level": {
+                                "name": "سپوف بیٹری لیول",
+                                "description": "نقشے پر آپ کے آلے کی بیٹری لیول کو دھوکہ دیتا ہے۔\nقدر 0 اور 100 کے درمیان ہونی چاہیے"
+                            },
+                            "spoof_headphones": {
+                                "name": "سپوف ہیڈ فون",
+                                "description": "نقشے پر موسیقی سننے کی حیثیت کو دھوکہ دیتا ہے"
+                            }
+                        }
+                    },
+                    "snapchat_plus": {
+                        "name": "سنیپ چیٹ پلس",
+                        "description": "‮Snapchat Plus کی خصوصیات کو فعال کرتا ہے۔\nہو سکتا ہے کچھ سرور کی طرف والی خصوصیات کام نہ کریں"
+                    },
+                    "media_upload_quality": {
+                        "name": "میڈیا اپ لوڈ کا معیار",
+                        "description": "میڈیا اپ لوڈ کے معیار کو اوور رائیڈ کرتا ہے",
+                        "properties": {
+                            "force_video_upload_source_quality": {
+                                "name": "زبردستی ویڈیو اپ لوڈ سورس کوالٹی",
+                                "description": "ویڈیوز اپ لوڈ کرتے وقت اسنیپ چیٹ کو ماخذ کا معیار استعمال کرنے پر مجبور کرتا ہے۔\nبراہ کرم نوٹ کریں کہ یہ میڈیا سے میٹا ڈیٹا کو نہیں ہٹا سکتا ہے"
+                            },
+                            "disable_image_compression": {
+                                "name": "امیج کمپریشن کو غیر فعال کریں",
+                                "description": "میڈیا اپ لوڈ کرتے وقت امیج کمپریشن کو غیر فعال کرتا ہے"
+                            },
+                            "custom_image_upload_format": {
+                                "name": "حسب ضرورت امیج اپ لوڈ فارمیٹ",
+                                "description": "حسب ضرورت امیج اپ لوڈ فارمیٹ سیٹ کرتا ہے۔\nبہترین کوالٹی کے لیے بغیر نقصان کے فارمیٹ (جیسے PNG) کا انتخاب کریں"
+                            }
+                        }
+                    },
+                    "disable_confirmation_dialogs": {
+                        "name": "تصدیقی ڈائیلاگز کو غیر فعال کریں",
+                        "description": "خودکار طور پر منتخب اعمال کی تصدیق کرتا ہے"
+                    },
+                    "auto_updater": {
+                        "name": "آٹو اپڈیٹر",
+                        "description": "خود بخود نئی اپ ڈیٹس کی جانچ پڑتال کرتا ہے"
+                    },
+                    "disable_metrics": {
+                        "name": "میٹرکس کو غیر فعال کریں",
+                        "description": "Snapchat کو مخصوص تجزیاتی ڈیٹا بھیجنے سے روکتا ہے"
+                    },
+                    "disable_story_sections": {
+                        "name": "کہانی کے حصوں کو غیر فعال کریں",
+                        "description": "کہانیوں کے صفحہ سے حصوں کو ہٹاتا ہے۔\nصحیح طریقے سے کام کرنے کے لیے ریفریش کی ضرورت پڑ سکتی ہے"
+                    },
+                    "block_ads": {
+                        "name": "اشتہارات کو مسدود کریں",
+                        "description": "اشتہارات کو ظاہر ہونے سے روکتا ہے"
+                    },
+                    "disable_custom_tabs": {
+                        "name": "حسب ضرورت ٹیبز کو غیر فعال کریں",
+                        "description": "ویب براؤزر کے بجائے معاون ایپلیکیشنز میں لنکس کھولتا ہے"
+                    },
+                    "disable_permission_requests": {
+                        "name": "‮اجازت کی درخواستوں کو غیر فعال کریں",
+                        "description": "‮اسنیپ چیٹ کو مخصوص اجازتیں مانگنے سے روکتا ہے"
+                    },
+                    "disable_memories_snap_feed": {
+                        "name": "یادوں کی اسنیپ فیڈ کو غیر فعال کریں",
+                        "description": "جب آپ کیمرے میں اوپر سوائپ کرتے ہیں تو اسنیپ چیٹ کو حالیہ یادیں دکھانے سے روکتا ہے"
+                    },
+                    "spotlight_comments_username": {
+                        "name": "اسپاٹ لائٹ تبصرے صارف کا نام",
+                        "description": "اسپاٹ لائٹ تبصروں میں مصنف کا صارف نام دکھاتا ہے"
+                    },
+                    "bypass_video_length_restriction": {
+                        "name": "ویڈیو کی لمبائی کی پابندیوں کو نظرانداز کریں",
+                        "description": "سنگل: ایک ویڈیو بھیجتا ہے۔\nتقسیم: ترمیم کے بعد ویڈیوز تقسیم کریں"
+                    },
+                    "default_video_playback_rate": {
+                        "name": "پہلے سے طے شدہ ویڈیو پلے بیک کی شرح",
+                        "description": "ویڈیوز کے پلے بیک کے لیے پہلے سے طے شدہ رفتار سیٹ کرتا ہے۔\nقدر 0.1 اور 4.0 کے درمیان ہونی چاہیے"
+                    },
+                    "video_playback_rate_slider": {
+                        "name": "ویڈیو پلے بیک ریٹ سلائیڈر",
+                        "description": "ویڈیو پلے بیک کی شرح کو تبدیل کرنے کے لیے اوپیرا سیاق و سباق کے مینو میں ایک سلائیڈر شامل کرتا ہے۔\nنوٹ: تبدیلیاں صرف بعد میں آنے والی ویڈیوز پر لاگو ہوتی ہیں"
+                    },
+                    "disable_google_play_dialogs": {
+                        "name": "‬گوگل پلے سروسز ڈائیلاگز کو غیر فعال کریں",
+                        "description": "‬Google Play سروسز کی دستیابی کے ڈائیلاگز کو دکھائے جانے سے روکیں"
+                    },
+                    "default_volume_controls": {
+                        "name": "ڈیفالٹ والیوم کنٹرولز",
+                        "description": "Snapchat کو سسٹم والیوم کنٹرول استعمال کرنے پر مجبور کرتا ہے"
+                    },
+                    "disable_telecom_framework": {
+                        "name": "ٹیلی کام فریم ورک کو غیر فعال کریں",
+                        "description": "اسنیپ چیٹ کو اینڈرائیڈ ٹیلی کام فریم ورک استعمال کرنے سے روکتا ہے۔\nیہ آپ کو کال کے دوران موسیقی سننے کی اجازت دیتا ہے"
+                    },
+                    "hide_active_music": {
+                        "name": "ایکٹو میوزک چھپائیں",
+                        "description": "Snapchat کو یہ جاننے سے روکتا ہے کہ آپ موسیقی سن رہے ہیں۔\nیہ آپ کو موسیقی سنتے ہوئے کنٹرول والیوم بٹن کا استعمال کرتے ہوئے سنیپ لینے کی اجازت دے گا"
+                    },
+                    "disable_snap_splitting": {
+                        "name": "سنیپ اسپلٹنگ کو غیر فعال کریں",
+                        "description": "Snaps کو متعدد حصوں میں تقسیم ہونے سے روکتا ہے۔\nآپ کی بھیجی گئی تصاویر ویڈیوز میں تبدیل ہو جائیں گی"
+                    }
+                }
+            },
+            "rules": {
+                "name": "اصول",
+                "description": "انفرادی لوگوں کے لیے خودکار خصوصیات کا نظم کریں"
+            },
+            "camera": {
+                "name": "کیمرہ",
+                "description": "کامل اسنیپ کے لیے صحیح ترتیبات کو ایڈجسٹ کریں",
+                "properties": {
+                    "disable_cameras": {
+                        "name": "کیمروں کو غیر فعال کریں",
+                        "description": "Snapchat کو منتخب کیمرے استعمال کرنے سے روکتا ہے"
+                    },
+                    "black_photos": {
+                        "name": "سیاہ تصاویر",
+                        "description": "کیپچر کی گئی تصاویر کو سیاہ پس منظر سے بدل دیتا ہے۔\nویڈیوز متاثر نہیں ہوتے ہیں"
+                    },
+                    "immersive_camera_preview": {
+                        "name": "عمیق پیش نظارہ",
+                        "description": "اسنیپ چیٹ کو کیمرے کے پیش نظارہ کو تراشنے سے روکتا ہے۔\nاس سے کیمرہ کچھ آلات پر جھلملانے کا سبب بن سکتا ہے"
+                    },
+                    "override_front_resolution": {
+                        "name": "فرنٹ ریزولوشن کو اوور رائڈ کریں",
+                        "description": "سامنے والے کیمرے کے لیے کیمرہ ریزولوشن کو اوور رائیڈ کرتا ہے"
+                    },
+                    "override_back_resolution": {
+                        "name": "اوور رائڈ بیک ریزولوشن",
+                        "description": "پچھلے کیمرے کے لیے کیمرہ ریزولوشن کو اوور رائیڈ کرتا ہے"
+                    },
+                    "custom_resolution": {
+                        "name": "حسب ضرورت ریزولوشن",
+                        "description": "ایک حسب ضرورت کیمرہ ریزولوشن سیٹ کرتا ہے، چوڑائی x اونچائی (جیسے 1920x1080)۔\nحسب ضرورت ریزولیوشن کو آپ کے آلے کے ذریعے سپورٹ کیا جانا چاہیے"
+                    },
+                    "front_custom_frame_rate": {
+                        "name": "فرنٹ کسٹم فریم ریٹ",
+                        "description": "‭‬سامنے والے کیمرے کے فریم کی شرح کو اوور رائیڈ کرتا ہے"
+                    },
+                    "back_custom_frame_rate": {
+                        "name": "بیک حسب ضرورت فریم ریٹ",
+                        "description": "پچھلے کیمرے کے فریم کی شرح کو اوور رائیڈ کرتا ہے"
+                    },
+                    "force_camera_source_encoding": {
+                        "name": "کیمرہ سورس انکوڈنگ پر زور دیں",
+                        "description": "کیمرہ سورس انکوڈنگ پر مجبور کرتا ہے"
+                    },
+                    "hevc_recording": {
+                        "name": "HEVC ریکارڈنگ",
+                        "description": "ویڈیو ریکارڈنگ کے لیے HEVC (H.265) کوڈیک استعمال کرتا ہے"
+                    }
+                }
+            },
+            "streaks_reminder": {
+                "name": "اسٹریکس کی یاد دہانی",
+                "description": "وقتاً فوقتاً آپ کو آپ کے Streaks کے بارے میں مطلع کرتا ہے",
+                "properties": {
+                    "interval": {
+                        "name": "وقفہ",
+                        "description": "ہر یاد دہانی کے درمیان وقفہ (گھنٹے)"
+                    },
+                    "remaining_hours": {
+                        "name": "باقی وقت",
+                        "description": "نوٹیفکیشن ظاہر ہونے سے پہلے باقی وقت (گھنٹے)"
+                    },
+                    "group_notifications": {
+                        "name": "گروپ نوٹیفکیشن",
+                        "description": "نوٹیفکیشنز کو ایک میں گروپ کریں"
+                    }
+                }
+            },
+            "experimental": {
+                "name": "ایکسپیریمینٹل",
+                "description": "ایکسپیریمینٹل فیچرز",
+                "properties": {
+                    "native_hooks": {
+                        "name": "نیٹو ہوکس",
+                        "description": "‮غیر محفوظ خصوصیات جو اسنیپ چیٹ کے مقامی کوڈ میں شامل ہیں",
+                        "properties": {
+                            "composer_hooks": {
+                                "name": "کمپوزر ہکس",
+                                "description": "کمپوزر کراس پلیٹ فارم UI فریم ورک میں کوڈ داخل کرتا ہے",
+                                "properties": {
+                                    "show_first_created_username": {
+                                        "name": "پہلے تخلیق شدہ صارف نام دکھائیں",
+                                        "description": "پروفائل صفحہ میں موجودہ صارف نام کے آگے پہلا بنایا ہوا صارف نام دکھاتا ہے"
+                                    },
+                                    "bypass_camera_roll_limit": {
+                                        "name": "بائی پاس کیمرہ رول کی حد",
+                                        "description": "میڈیا کی زیادہ سے زیادہ مقدار کو بڑھاتا ہے جسے آپ کیمرہ رول سے بھیج سکتے ہیں"
+                                    },
+                                    "composer_console": {
+                                        "name": "کمپوزر کنسول",
+                                        "description": "آپ کو کمپوزر میں جاوا اسکرپٹ کوڈ پر عمل کرنے کی اجازت دیتا ہے (صرف ARM64)"
+                                    },
+                                    "composer_logs": {
+                                        "name": "کمپوزر لاگز",
+                                        "description": "کمپوزر کے کنسول لاگز کو ایس ای ایکسٹینڈ پر ری ڈائریکٹ کرتا ہے"
+                                    }
+                                }
+                            },
+                            "disable_bitmoji": {
+                                "name": "Bitmoji کو غیر فعال کریں",
+                                "description": "دوستوں کی پروفائل Bitmoji کو غیر فعال کرتا ہے"
+                            },
+                            "custom_emoji_font": {
+                                "name": "حسب ضرورت ایموجی فونٹ",
+                                "description": "آپ کو حسب ضرورت ایموجی فونٹ استعمال کرنے کی اجازت دیتا ہے۔ صرف .ttf فونٹس کے ساتھ کام کرتا ہے"
+                            }
+                        }
+                    },
+                    "spoof": {
+                        "name": "سپوف",
+                        "description": "اپنے بارے میں مختلف معلومات کو دھوکہ دیں",
+                        "properties": {
+                            "play_store_installer_package_name": {
+                                "name": "پلے اسٹور انسٹالر پیکیج کا نام",
+                                "description": "انسٹالر پیکیج کے نام کو com.android.vending پر اوور رائیڈ کرتا ہے"
+                            },
+                            "fingerprint": {
+                                "name": "ڈیوائس فنگر پرنٹ",
+                                "description": "آپ کے ڈیوائس کے فنگر پرنٹ کو دھوکہ دیتا ہے"
+                            },
+                            "android_id": {
+                                "name": "اینڈرائیڈ آئی ڈی",
+                                "description": "‫آپ کی اینڈرائیڈ آئی ڈی کو متعین قدر کے مطابق بناتا ہے"
+                            },
+                            "remove_vpn_transport_flag": {
+                                "name": "VPN ٹرانسپورٹ پرچم کو ہٹا دیں",
+                                "description": "Snapchat کو VPNs کا پتہ لگانے سے روکتا ہے"
+                            },
+                            "remove_mock_location_flag": {
+                                "name": "فرضی مقام کا جھنڈا ہٹا دیں",
+                                "description": "‮Snapchat کو فرضی مقام کا پتہ لگانے سے روکتا ہے"
+                            },
+                            "randomize_persistent_device_token": {
+                                "name": "پرسسٹنٹ ڈیوائس ٹوکن کو بے ترتیب بنائیں",
+                                "description": "ہر لاگ ان کے بعد ایک بے ترتیب ڈیوائس ٹوکن تیار کرتا ہے"
+                            }
+                        }
+                    },
+                    "convert_message_locally": {
+                        "name": "پیغام کو مقامی طور پر تبدیل کریں",
+                        "description": "اسنیپ کو مقامی طور پر بیرونی میڈیا چیٹ میں تبدیل کرتا ہے۔ یہ چیٹ ڈاؤن لوڈ سیاق و سباق کے مینو میں ظاہر ہوتا ہے"
+                    },
+                    "media_file_picker": {
+                        "name": "میڈیا فائل چنندہ",
+                        "description": "آپ کو گیلری سے کوئی بھی ویڈیو/آڈیو فائل لینے کی اجازت دیتا ہے"
+                    },
+                    "story_logger": {
+                        "name": "سٹوری لاگر",
+                        "description": "دوستوں کی کہانیوں کی تاریخ فراہم کرتا ہے"
+                    },
+                    "call_recorder": {
+                        "name": "کال ریکارڈر",
+                        "description": "‬خودکار طور پر آڈیو کالز ریکارڈ کرتا ہے"
+                    },
+                    "account_switcher": {
+                        "name": "اکاؤنٹ سوئچر",
+                        "description": "آپ کو لاگ آؤٹ کیے بغیر اکاؤنٹس کے درمیان سوئچ کرنے کی اجازت دیتا ہے۔\nمینو کو کھولنے کے لیے اپنے Bitmoji پروفائل کے آگے تلاش کے آئیکن پر دیر تک دبائیں۔\nنوٹ: یہ خصوصیت تجرباتی ہے اور مستقبل میں اس میں تبدیلی کا امکان ہے",
+                        "properties": {
+                            "auto_backup_current_account": {
+                                "name": "آٹو بیک اپ کرنٹ اکاؤنٹ",
+                                "description": "لاگ آؤٹ کرنے یا اکاؤنٹس تبدیل کرنے پر خودکار طور پر موجودہ اکاؤنٹ کا بیک اپ لے لیتا ہے"
+                            }
+                        }
+                    },
+                    "better_transcript": {
+                        "name": "بہتر ٹرانسکرپٹ",
+                        "description": "وائس نوٹ کی نقل کو بہتر بناتا ہے",
+                        "properties": {
+                            "force_transcription": {
+                                "name": "وائس نوٹ کی نقل پر زور دیں",
+                                "description": "تمام وائس نوٹوں کو نقل کرنے کی اجازت دیتا ہے"
+                            },
+                            "preferred_transcription_lang": {
+                                "name": "ترجیحی نقل کی زبان",
+                                "description": "وائس نوٹ کی نقل کے لیے ترجیحی زبان (مثلاً EN، ES، FR)"
+                            },
+                            "enhanced_transcript": {
+                                "name": "بہتر ٹرانسکرپٹ",
+                                "description": "ڈیپ ایل کا استعمال کرتے ہوئے صوتی نوٹ کی نقل کو بہتر بناتا ہے۔\nاس خصوصیت کو استعمال کرنے سے پہلے، براہ کرم یقینی بنائیں کہ آپ نے ان کی رازداری کی پالیسی کو پڑھ لیا ہے."
+                            },
+                            "enhanced_transcript_in_notifications": {
+                                "name": "اطلاعات میں بہتر ٹرانسکرپٹ",
+                                "description": "ڈیپ ایل کا استعمال کرتے ہوئے اطلاعات میں صوتی نوٹوں کو نقل کرتا ہے۔ اس کے لیے بہتر اطلاعات میں چیٹ پیش نظارہ کی خصوصیت کو فعال کرنے کی ضرورت ہے"
+                            }
+                        }
+                    },
+                    "cof_experiments": {
+                        "name": "COF تجربات",
+                        "description": "غیر ریلیز شدہ/بیٹا اسنیپ چیٹ خصوصیات کو فعال کرتا ہے"
+                    },
+                    "edit_message": {
+                        "name": "پیغامات میں ترمیم کریں",
+                        "description": "آپ کو بات چیت میں پیغامات میں ترمیم کرنے کی اجازت دیتا ہے"
+                    },
+                    "context_menu_fix": {
+                        "name": "سیاق و سباق کا مینو درست کریں",
+                        "description": "فرینڈ فیڈ مینو کو ٹھیک کرنے کی کوشش کریں کیونکہ ڈیوائس آف لائن ہونے پر اسے صحیح طریقے سے ڈسپلے نہیں کیا جا سکتا"
+                    },
+                    "app_lock": {
+                        "name": "ایپ لاک",
+                        "description": "پاس کوڈ کے بغیر سنیپ چیٹ تک رسائی کو روکتا ہے",
+                        "properties": {
+                            "lock_on_resume": {
+                                "name": "دوبارہ شروع پر لاک کریں",
+                                "description": "ایپ کو دوبارہ کھولنے پر اسے لاک کر دیتا ہے"
+                            }
+                        }
+                    },
+                    "infinite_story_boost": {
+                        "name": "لامحدود کہانی کو فروغ دینا",
+                        "description": "اسٹوری بوسٹ کی حد میں تاخیر کو نظرانداز کریں"
+                    },
+                    "meo_passcode_bypass": {
+                        "name": "میری آنکھیں صرف پاس کوڈ بائی پاس",
+                        "description": "میری آنکھوں کے صرف پاس کوڈ کو نظرانداز کریں۔\nیہ صرف اس صورت میں کام کرے گا جب پاس کوڈ پہلے صحیح طریقے سے درج کیا گیا ہو"
+                    },
+                    "no_friend_score_delay": {
+                        "name": "کوئی فرینڈ سکور میں تاخیر نہیں",
+                        "description": "فرینڈز اسکور دیکھتے وقت تاخیر کو دور کرتا ہے"
+                    },
+                    "best_friend_pinning": {
+                        "name": "بہترین دوست پننگ",
+                        "description": "آپ کو ایک دوست کو اپنے نمبر ایک بہترین دوست کے طور پر پن کرنے کی اجازت دیتا ہے۔ نوٹ: صرف آپ اپنے بہترین دوست کو دیکھ سکتے ہیں"
+                    },
+                    "e2ee": {
+                        "name": "آخر تا آخر خفیہ رکھنا",
+                        "description": "مشترکہ خفیہ کلید کا استعمال کرتے ہوئے آپ کے پیغامات کو AES کے ساتھ خفیہ کرتا ہے۔\nاپنی چابی کو کسی محفوظ جگہ پر محفوظ کرنا یقینی بنائیں!",
+                        "properties": {
+                            "encrypted_message_indicator": {
+                                "name": "انکرپٹڈ میسج انڈیکیٹر",
+                                "description": "خفیہ کردہ پیغامات کے آگے ایک 🔒 ایموجی شامل کرتا ہے"
+                            },
+                            "force_message_encryption": {
+                                "name": "زبردستی پیغام کی خفیہ کاری",
+                                "description": "ان لوگوں کو انکرپٹڈ پیغامات بھیجنے سے روکتا ہے جن کے پاس E2E انکرپشن فعال نہیں ہے صرف اس وقت جب متعدد بات چیت کا انتخاب کیا جاتا ہے"
+                            }
+                        }
+                    },
+                    "add_friend_source_spoof": {
+                        "name": "‮فرینڈ سورس سپوف شامل کریں",
+                        "description": "فرینڈ ریکوئسٹ کے ماخذ کو دھوکہ دیتا ہے"
+                    },
+                    "hidden_snapchat_plus_features": {
+                        "name": "پوشیدہ سنیپ چیٹ پلس خصوصیات",
+                        "description": "غیر ریلیز شدہ/بیٹا Snapchat Plus خصوصیات کو فعال کرتا ہے۔\nپرانے Snapchat ورژن پر کام نہیں کر سکتا"
+                    },
+                    "custom_streaks_expiration_format": {
+                        "name": "کسٹم اسٹریکس کی میعاد ختم ہونے کی شکل",
+                        "description": "Streaks ایکسپائریشن فارمیٹ کو حسب ضرورت بناتا ہے۔\n\nدستیاب متغیرات:\n - %c: لکیریں شمار\n - %e: ہور گلاس ایموجی\n - %d: دن\n - %h: گھنٹے\n - %m: منٹ\n - %s: سیکنڈز\n - %w: باقی وقت"
+                    },
+                    "prevent_forced_logout": {
+                        "name": "جبری لاگ آؤٹ کو روکیں",
+                        "description": "جب آپ کسی دوسرے آلے پر لاگ ان ہوتے ہیں تو Snapchat کو آپ کو لاگ آؤٹ کرنے سے روکتا ہے"
+                    },
+                    "voice_note_auto_play": {
+                        "name": "وائس نوٹ آٹو پلے",
+                        "description": "موجودہ وائس نوٹ ختم ہونے کے بعد خود بخود اگلا صوتی نوٹ چلاتا ہے"
+                    }
+                }
+            },
+            "scripting": {
+                "name": "اسکرپٹنگ",
+                "description": "Luna Snap کو بڑھانے کے لیے حسب ضرورت اسکرپٹ چلائیں",
+                "properties": {
+                    "developer_mode": {
+                        "name": "‭ڈویلپر موڈ",
+                        "description": "Snapchat کے UI پر ڈیبگ کی معلومات دکھاتا ہے"
+                    },
+                    "module_folder": {
+                        "name": "ماڈیول فولڈر",
+                        "description": "وہ فولڈر جہاں اسکرپٹس واقع ہیں"
+                    },
+                    "auto_reload": {
+                        "name": "آٹو دوبارہ لوڈ کریں",
+                        "description": "اسکرپٹس کے تبدیل ہونے پر خودکار طور پر دوبارہ لوڈ ہوجاتا ہے"
+                    },
+                    "integrated_ui": {
+                        "name": "مربوط UI",
+                        "description": "اسکرپٹ کو Snapchat میں حسب ضرورت UI اجزاء شامل کرنے کی اجازت دیتا ہے"
+                    },
+                    "disable_log_anonymization": {
+                        "name": "لاگ گمنامی کو غیر فعال کریں",
+                        "description": "‬لاگز کی گمنامی کو غیر فعال کرتا ہے"
+                    }
+                }
+            },
+            "friend_tracker": {
+                "name": "فرینڈ ٹریکر",
+                "description": "Snapchat پر دوست کی سرگرمی کو ریکارڈ کرتا ہے",
+                "properties": {
+                    "record_messaging_events": {
+                        "name": "پیغام رسانی کے واقعات کو ریکارڈ کریں",
+                        "description": "پیغام رسانی کے واقعات کو ریکارڈ کرتا ہے جیسے سنیپ کھولنا، پیغام پڑھنا وغیرہ."
+                    },
+                    "allow_running_in_background": {
+                        "name": "پس منظر میں چلنے کی اجازت دیں",
+                        "description": "ٹریکر کو پس منظر میں چلنے کی اجازت دیتا ہے۔ نوٹ: اس سے آپ کی بیٹری نمایاں طور پر ختم ہو جائے گی"
+                    },
+                    "auto_purge": {
+                        "name": "آٹو صاف کرنا",
+                        "description": "کیشڈ ایونٹس کو خود بخود حذف کر دیتا ہے جو مقررہ وقت سے زیادہ پرانے ہوتے ہیں"
+                    }
+                }
+            }
+        },
+        "options": {
+            "app_appearance": {
+                "always_light": "ہمیشہ لائیٹ",
+                "always_dark": "ہمیشہ تاریک"
+            },
+            "friend_feed_menu_buttons": {
+                "auto_download": "",
+                "auto_save": "",
+                "unsaveable_messages": "",
+                "auto_open_snaps": "",
+                "stealth": "",
+                "mark_snaps_as_seen": "",
+                "mark_stories_as_seen_locally": "",
+                "conversation_info": "",
+                "e2e_encryption": ""
+            },
+            "path_format": {
+                "create_author_folder": "",
+                "create_source_folder": "",
+                "append_hash": "",
+                "append_source": "",
+                "append_username": "",
+                "append_date_time": ""
+            },
+            "auto_download_sources": {
+                "friend_snaps": "",
+                "friend_stories": "",
+                "public_stories": "",
+                "spotlight": ""
+            },
+            "logging": {
+                "started": "",
+                "success": "",
+                "progress": "",
+                "failure": ""
+            },
+            "notifications": {
+                "chat_screenshot": "",
+                "chat_screen_record": "",
+                "snap_replay": "",
+                "camera_roll_save": "",
+                "chat": "",
+                "chat_reply": "",
+                "snap": "",
+                "typing": "",
+                "stories": "",
+                "speaking": "",
+                "chat_reaction": "",
+                "group_chat_reaction": "",
+                "initiate_audio": "",
+                "abandon_audio": "",
+                "initiate_video": "",
+                "abandon_video": ""
+            },
+            "gallery_media_send_override": {
+                "always_ask": "",
+                "ORIGINAL": "",
+                "NOTE": "",
+                "SNAP": ""
+            },
+            "strip_media_metadata": {
+                "hide_caption_text": "",
+                "hide_snap_filters": "",
+                "hide_extras": "",
+                "remove_audio_note_duration": "",
+                "remove_audio_note_transcript_capability": ""
+            },
+            "hide_ui_components": {
+                "hide_profile_call_buttons": "",
+                "hide_chat_call_buttons": "",
+                "hide_live_location_share_button": "",
+                "hide_stickers_button": "",
+                "hide_voice_record_button": "",
+                "hide_unread_chat_hint": "",
+                "hide_post_to_story_buttons": ""
+            },
+            "hide_story_suggestions": {
+                "hide_suggested_friend_stories": "",
+                "hide_my_stories": ""
+            },
+            "home_tab": {
+                "map": "",
+                "chat": "",
+                "camera": "",
+                "discover": "",
+                "spotlight": ""
+            },
+            "add_friend_source_spoof": {
+                "added_by_username": "",
+                "added_by_mention": "",
+                "added_by_group_chat": "",
+                "added_by_qr_code": "",
+                "added_by_community": "",
+                "added_by_quick_add": ""
+            },
+            "bypass_video_length_restriction": {
+                "single": "",
+                "split": ""
+            },
+            "old_bitmoji_selfie": {
+                "2d": "",
+                "3d": ""
+            },
+            "disable_confirmation_dialogs": {
+                "erase_message": "",
+                "remove_friend": "",
+                "block_friend": "",
+                "ignore_friend": "",
+                "hide_friend": "",
+                "hide_conversation": "",
+                "clear_conversation": ""
+            },
+            "auto_reload": {
+                "snapchat_only": "",
+                "all": ""
+            },
+            "edit_text_override": {
+                "multi_line_chat_input": "",
+                "bypass_text_input_limit": ""
+            },
+            "auto_purge": {
+                "never": "",
+                "1_hour": "",
+                "3_hours": "",
+                "6_hours": "",
+                "12_hours": "",
+                "1_day": "",
+                "3_days": "",
+                "1_week": "",
+                "2_weeks": "",
+                "1_month": "",
+                "3_months": "",
+                "6_months": ""
+            },
+            "disable_story_sections": {
+                "friends": "",
+                "following": "",
+                "discover": ""
+            },
+            "disable_cameras": {
+                "front": "",
+                "back": ""
+            },
+            "disable_permission_requests": {
+                "notifications": "",
+                "read_media_images": "",
+                "read_media_video": "",
+                "camera": "",
+                "microphone": "",
+                "location": "",
+                "read_contacts": "",
+                "nearby_devices": "",
+                "phone_calls": ""
+            },
+            "message_indicators": {
+                "encryption_indicator": "",
+                "platform_indicator": "",
+                "location_indicator": "",
+                "ovf_editor_indicator": "",
+                "director_mode_indicator": ""
+            },
+            "auto_mark_as_read": {
+                "conversation_read": "",
+                "snap_reply": ""
+            },
+            "friend_mutation_notifier": {
+                "remove_friend": "",
+                "birthday_changes": "",
+                "bitmoji_selfie_changes": "",
+                "bitmoji_avatar_changes": "",
+                "bitmoji_background_changes": "",
+                "bitmoji_scene_changes": ""
+            },
+            "custom_theme": {
+                "amoled_dark_mode": "AMOLED ڈارک موڈ",
+                "dark_blue": "ڈارک بلیو",
+                "lemon_meringue": "لیموں میرنگو",
+                "lava_flow": "لاوا فلو",
+                "ocean_fog": "سمندری دھند",
+                "alien_landscape": "ایلین لینڈ سکیپ",
+                "watercolor_wash": "واٹر کلر واش",
+                "zesty_lemon": "زیسٹی لیمن",
+                "woodland_mystery": "ووڈ لینڈ مسٹری",
+                "spring_meadow": "اسپرنگ میڈو",
+                "custom": "حسب ضرورت تھیمز (تھیمز کو منظم کرنے کے لیے فوری ایکشن استعمال کریں)",
+                "material_you_light": "میٹریل یو لائٹ (Android 12+)",
+                "material_you_dark": "مٹیریل یو ڈارک (Android 12+)",
+                "light_blue": "لائیٹ بلیو",
+                "midnight_slate": "مڈ نائٹ سلیٹ",
+                "mint_chocolate": "پودینہ چاکلیٹ",
+                "ginger_snap": "ادرک سنیپ",
+                "creamy_vanilla": "کریمی ونیلا",
+                "spicy_chili": "اسپائسی چلی",
+                "midnight_library": "مڈ نائٹ لائبریری",
+                "earthy_autumn": "زمینی خزاں",
+                "tropical_paradise": "اشنکٹبندیی جنت",
+                "galaxy_glitter": "‮گلیکسی گلیٹر",
+                "industrial_chic": "صنعتی وضع دار",
+                "cherry_bomb": "چیری بم"
+            }
+        }
+    },
+    "friend_menu_option": {
+        "mark_snaps_as_seen": "",
+        "mark_stories_as_seen_locally": "",
+        "preview": "",
+        "stealth_mode": "",
+        "auto_download_blacklist": "",
+        "anti_auto_save": ""
+    },
+    "content_type": {
+        "CHAT": "",
+        "SNAP": "",
+        "EXTERNAL_MEDIA": "",
+        "NOTE": "",
+        "STICKER": "",
+        "SHARE": "",
+        "STATUS": "",
+        "LOCATION": "",
+        "STATUS_SAVE_TO_CAMERA_ROLL": "",
+        "STATUS_CONVERSATION_CAPTURE_SCREENSHOT": "",
+        "STATUS_CONVERSATION_CAPTURE_RECORD": "",
+        "STATUS_CALL_MISSED_VIDEO": "",
+        "STATUS_CALL_MISSED_AUDIO": "",
+        "LIVE_LOCATION_SHARE": "",
+        "CREATIVE_TOOL_ITEM": "",
+        "FAMILY_CENTER_INVITE": "",
+        "FAMILY_CENTER_ACCEPT": "",
+        "FAMILY_CENTER_LEAVE": "",
+        "STATUS_PLUS_GIFT": "",
+        "TINY_SNAP": "",
+        "STATUS_COUNTDOWN": "",
+        "MAP_REACTION": ""
+    },
+    "media_download_source": {
+        "none": "",
+        "pending": "",
+        "chat_media": "",
+        "story": "",
+        "public_story": "",
+        "spotlight": "",
+        "profile_picture": "",
+        "story_logger": "",
+        "message_logger": "",
+        "merged": "",
+        "voice_call": ""
+    },
+    "chat_action_menu": {
+        "preview_button": "",
+        "download_button": "",
+        "delete_logged_message_button": "",
+        "show_chat_edit_history": "",
+        "convert_message": "",
+        "edit_message": ""
+    },
+    "opera_context_menu": {
+        "download": "",
+        "sent_at": "",
+        "created_at": "",
+        "expires_at": "",
+        "media_size": "",
+        "media_duration": "",
+        "show_debug_info": ""
+    },
+    "modal_option": {
+        "profile_info": "",
+        "close": ""
+    },
+    "gallery_media_send_override": {
+        "multiple_media_toast": ""
+    },
+    "mark_as_seen": {
+        "no_unseen_snaps_toast": "",
+        "seen_toast": "",
+        "unseen_toast": "",
+        "already_seen_toast": "",
+        "already_unseen_toast": ""
+    },
+    "conversation_preview": {
+        "streak_expiration": "",
+        "total_messages": "",
+        "title": "",
+        "unknown_user": "",
+        "no_messages": ""
+    },
+    "profile_info": {
+        "title": "",
+        "first_created_username": "",
+        "mutable_username": "",
+        "display_name": "",
+        "added_date": "",
+        "birthday": "",
+        "hidden_birthday": "",
+        "friendship": "",
+        "add_source": "",
+        "snapchat_plus": "",
+        "snapchat_plus_state": {
+            "subscribed": "",
+            "not_subscribed": ""
+        }
+    },
+    "friendship_link_type": {
+        "mutual": "",
+        "outgoing": "",
+        "blocked": "",
+        "deleted": "",
+        "following": "",
+        "suggested": "",
+        "incoming": "",
+        "incoming_follower": ""
+    },
+    "bulk_messaging_action": {
+        "choose_action_title": "",
+        "progress_status": "",
+        "selection_dialog_continue_button": "",
+        "confirmation_dialog": {
+            "title": "",
+            "message": ""
+        },
+        "actions": {
+            "remove_friends": "",
+            "clear_conversations": ""
+        }
+    },
+    "chat_export": {
+        "exporter_dialog": {
+            "select_conversations_title": "",
+            "text_field_selection": "",
+            "text_field_selection_all": "",
+            "export_file_format_title": "",
+            "message_type_filter_title": "",
+            "amount_of_messages_title": "",
+            "download_medias_title": ""
+        },
+        "dialog_negative_button": "",
+        "dialog_positive_button": "",
+        "exported_to": "",
+        "exporting_chats": "",
+        "processing_chats": "",
+        "export_fail": "",
+        "writing_output": "",
+        "finished": "",
+        "no_messages_found": "",
+        "exporting_message": ""
+    },
+    "button": {
+        "ok": "",
+        "positive": "",
+        "negative": "",
+        "cancel": "",
+        "open": "",
+        "download": ""
+    },
+    "better_notifications": {
+        "button": {
+            "reply": "",
+            "download": "",
+            "mark_as_read": ""
+        }
+    },
+    "profile_picture_downloader": {
+        "button": "",
+        "title": "",
+        "avatar_option": "",
+        "background_option": ""
+    },
+    "call_start_confirmation": {
+        "dialog_title": "",
+        "dialog_message": ""
+    },
+    "half_swipe_notifier": {
+        "notification_channel_name": "",
+        "notification_content_dm": "",
+        "notification_content_group": ""
+    },
+    "download_processor": {
+        "attachment_type": {
+            "snap": "",
+            "sticker": "",
+            "gif": "",
+            "external_media": "",
+            "note": "",
+            "original_story": ""
+        },
+        "select_attachments_title": "",
+        "download_started_toast": "",
+        "unsupported_content_type_toast": "",
+        "failed_no_longer_available_toast": "",
+        "no_attachments_toast": "",
+        "already_queued_toast": "",
+        "already_downloaded_toast": "",
+        "download_toast": "",
+        "processing_toast": "",
+        "failed_generic_toast": "",
+        "failed_to_create_preview_toast": "",
+        "failed_processing_toast": "",
+        "failed_gallery_toast": "",
+        "dash_no_chapter": "",
+        "dash_dialog": {
+            "title": "",
+            "download_all": "",
+            "segment_text": ""
+        }
+    },
+    "streaks_reminder": {
+        "notification_title": "",
+        "notification_text": ""
+    },
+    "biometric_auth": {
+        "unlock_button": "",
+        "title": "",
+        "subtitle": ""
+    },
+    "end_to_end_encryption": {
+        "toolbox": {
+            "no_shared_key": "",
+            "shared_key_fingerprint": "",
+            "initiate_exchange_button": ""
+        },
+        "confirmation_dialogs": {
+            "title": "",
+            "confirmation_1": "",
+            "confirmation_2": ""
+        },
+        "unencrypted_conversation_send_failure_toast": "",
+        "native_hooks_send_failure_toast": "",
+        "no_participants_to_encrypt_toast": "",
+        "encryption_failed_toast": "",
+        "accept_public_key_success_toast": "",
+        "accept_secret_key_success_toast": "",
+        "accept_public_key_failure_toast": "",
+        "accept_secret_key_failure_toast": "",
+        "accept_secret_button": "",
+        "accept_public_key_button": "",
+        "outgoing_pk_message": "",
+        "outgoing_secret_message": "",
+        "incoming_pk_message": "",
+        "incoming_secret_message": ""
+    },
+    "auto_open_snaps": {
+        "title": "",
+        "notification_content": ""
+    },
+    "friend_mutation_observer": {
+        "notification_channel_name": "",
+        "friend_removed": "",
+        "birthday_removed": "",
+        "birthday_added": "",
+        "birthday_changed": "",
+        "bitmoji_selfie_changed": "",
+        "bitmoji_avatar_changed": "",
+        "bitmoji_background_changed": "",
+        "bitmoji_scene_changed": ""
+    },
+    "material3_strings": {
+        "date_range_picker_start_headline": "",
+        "date_range_picker_end_headline": "",
+        "date_range_picker_title": "",
+        "date_picker_switch_to_calendar_mode": "",
+        "date_picker_switch_to_input_mode": "",
+        "date_range_picker_scroll_to_previous_month": "",
+        "date_range_picker_scroll_to_next_month": "",
+        "date_picker_today_description": "",
+        "date_range_picker_day_in_range": "",
+        "date_input_invalid_for_pattern": "",
+        "date_input_invalid_year_range": "",
+        "date_input_invalid_not_allowed": "",
+        "date_range_input_invalid_range_input": ""
+    }
+}

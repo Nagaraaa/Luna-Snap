@@ -1,0 +1,1362 @@
+{
+    "setup": {
+        "dialogs": {
+            "select_language": "Выберите язык",
+            "save_folder": "Luna Snap требует разрешения хранилища для загрузки и сохранения медиафайлов из Snapchat.\nВыберите место, куда следует загружать медиафайлы.",
+            "select_save_folder_button": "Выберите папку"
+        },
+        "mappings": {
+            "dialog": "Составление карт, это может занять некоторое время ...",
+            "generate_failure_no_snapchat": "Luna Snap не удалось обнаружить Snapchat, попробуйте переустановить Snapchat.",
+            "generate_failure": "Произошла ошибка при генерации сопоставлений, пожалуйста, попробуйте еще раз."
+        },
+        "permissions": {
+            "notification_access": "Доступ к уведомлениям",
+            "display_over_other_apps": "Отображение поверх других приложений",
+            "dialog": "Для продолжения вам необходимо соответствовать следующим требованиям:",
+            "battery_optimization": "Оптимизация батареи",
+            "request_button": "Запрос"
+        }
+    },
+    "manager": {
+        "sections": {
+            "tasks": {
+                "no_tasks": "Нет задач",
+                "remove_selected_tasks_title": "Вы уверены, что хотите удалить выбранные задачи?",
+                "remove_all_tasks_title": "Вы уверены, что хотите удалить все задачи?",
+                "delete_files_option": "Также удалить файлы",
+                "remove_selected_tasks_confirm": "Удалить {count} задач?",
+                "remove_all_tasks_confirm": "Убрать все задачи?",
+                "merge_files_toast": "Объединение {count} файла",
+                "failed_to_open_file": "Не удалось открыть файл"
+            },
+            "home_logs": {
+                "clear_logs_button": "Очистить логи",
+                "saved_logs_failure_toast": "Не удалось сохранить логи",
+                "no_logs_hint": "Нет доступных логов",
+                "export_logs_button": "Экспорт логов",
+                "saving_logs_toast": "Сохранение логов, это может занять некоторое время...",
+                "saved_logs_success_toast": "Логи успешно сохранены"
+            },
+            "home_settings": {
+                "export_button": "Экспорт",
+                "clear_button": "Очистить",
+                "view_logger_history_button": "Посмотреть логгер историй",
+                "message_logger_title": "Логгер сообщений",
+                "success_toast": "Сделанно!",
+                "message_logger_summary": "{messageCount} сообщений\n{storyCount} историй",
+                "actions_title": "Действия",
+                "debug_title": "Режим отладки"
+            },
+            "home": {
+                "update_title": "Обновить SnapEnchance",
+                "update_content": "Версия {version} доступна!",
+                "update_button": "Скачать",
+                "debug_build_summary_content": "Версия {названиеВерсии} ({кодВерсии})",
+                "debug_build_summary_title": "Вы используете устранение ошибок от Luna Snap",
+                "version_title": "v(названиеВерсии) · создал rhunk",
+                "debug_build_summary_date": "Назначить дату: {дата} ({дни} дней назад)",
+                "quick_actions_title": "Быстрые Действия"
+            },
+            "features": {
+                "disabled": "Отключенно",
+                "export_option": "Экспорт",
+                "import_option": "Импорт",
+                "config_export_success_toast": "Конфигурация успешно экспортирована",
+                "config_import_success_toast": "Конфигурация успешно импортирована",
+                "config_import_failure_toast": "Не удалось импортировать конфигурацию {error}",
+                "saved_config_snackbar": "Конфигурация сохранена",
+                "reset_option": "Сброс",
+                "config_export_failure_toast": "Не удалось экспортировать конфигурацию {ошибка}"
+            },
+            "manage_scope": {
+                "logged_stories_button": "Показать сохранённые истории",
+                "e2ee_title": "Сквозное шифрование",
+                "rules_title": "Правила",
+                "participants_text": "{count} участников",
+                "not_found": "Не найдено",
+                "streaks_length_text": "Длина: {length}",
+                "streaks_expiration_text": "Истекает через {eta}",
+                "streaks_title": "Серия",
+                "streaks_expiration_text_expired": "Истекло",
+                "reminder_button": "Установить напоминание",
+                "delete_scope_confirm_dialog_title": "Вы уверены, что хотите удалить {scope}?"
+            },
+            "social": {
+                "streaks_expiration_short": "{hours} ч",
+                "friends_tab": "Друзья",
+                "groups_tab": "Группы",
+                "empty_hint": "(пусто)"
+            },
+            "logged_stories": {
+                "story_failed_to_load": "Ошибка загрузки",
+                "no_stories": "Истории не найдены",
+                "save_from_cache_button": "Сохранить из кэша"
+            },
+            "messaging_preview": {
+                "bridge_connection_failed": "Не удалось подключиться к Snapchat через службу моста",
+                "bridge_init_failed": "Не удалось инициализировать мост обмена сообщениями",
+                "message_fetch_failed": "Не удалось получить сообщения",
+                "no_message_hint": "Нет сообщений",
+                "save_selection_option": "Сохранить выбранное",
+                "save_all_option": "Сохранить все",
+                "mark_selection_as_seen_option": "Авторами выбранный Snap как просмотренный",
+                "mark_all_as_seen_option": "Отметить все Snap как просмотренные",
+                "delete_selection_option": "Удалить выбранное",
+                "delete_all_option": "Удалить все",
+                "unsave_all_option": "Не сохранять все",
+                "unsave_selection_option": "Отменить выбор"
+            },
+            "logger_history": {
+                "list_friend_format": "Друг {name}",
+                "list_group_format": "Группа {name}",
+                "no_more_messages": "Больше нет сообщений",
+                "chat_attachment": "Вложение {index}",
+                "reverse_order_checkbox": "Обратный порядок",
+                "message_parse_failed": "Не удалось проанализировать сообщение",
+                "unknown_sender": "Неизвестный отправитель",
+                "download_attachment_failed_toast": "Не удалось загрузить вложение",
+                "empty_message": "Пустой чат"
+            },
+            "manage_rule_feature": {
+                "disable_state_option": "Выведенный из строя",
+                "disable_state_subtext": "Друзья/группы не будут изменены",
+                "whitelist_state_option": "Ни одного исключения ...",
+                "whitelist_state_subtext": "Только {число} друзей/групп будет изменено этим правилом"
+            }
+        },
+        "routes": {
+            "home_logs": "Логи",
+            "tasks": "Задания",
+            "features": "Функции",
+            "home": "Дом",
+            "home_settings": "Настройки",
+            "scripts": "Скрипты",
+            "logger_history": "История логов",
+            "messaging_preview": "Предварительный просмотр",
+            "logged_stories": "Сохранённые истории",
+            "manage_scope": "Управление область",
+            "social": "Соц. сети",
+            "better_location": "Улучшенная Локация",
+            "manage_rule_feature": "Изменить настройки",
+            "file_imports": "Импорт файлов",
+            "friend_tracker": "Остлеживание друга",
+            "edit_rule": "Изменить правила",
+            "theming": "Интерфейс",
+            "edit_theme": "Изменть Тему",
+            "manage_repos": "Управлять Хранилищами"
+        },
+        "dialogs": {
+            "scripting_warning": {
+                "title": "Предупреждение",
+                "content": "Luna Snap включает в себя инструмент сценариев, позволяющий выполнять пользовательский код на вашем устройстве. Будьте предельно осторожны и устанавливайте модули только из известных и надежных источников. Неавторизованные или непроверенные модули могут представлять угрозу безопасности вашей системы."
+            },
+            "reset_config": {
+                "title": "Сбросить конфигурацию",
+                "content": "Вы уверены, что хотите сбросить конфигурацию?",
+                "success_toast": "Конфигурация успешно сброшена"
+            },
+            "messaging_action": {
+                "title": "Выберите типы контента для обработки",
+                "select_all_button": "Выбрать все"
+            },
+            "add_friend": {
+                "title": "Добавить друга или группу",
+                "search_hint": "Поиск",
+                "fetch_error": "Не удалось получить данные",
+                "category_groups": "Группы",
+                "category_friends": "Друзья"
+            }
+        }
+    },
+    "scopes": {
+        "friend": "Друг",
+        "group": "Группа"
+    },
+    "material3_strings": {
+        "date_range_input_invalid_range_input": "Неверный диапазон дат",
+        "date_range_picker_start_headline": "От",
+        "date_input_invalid_year_range": "Неверный год",
+        "date_input_invalid_not_allowed": "Недействительная дата",
+        "date_range_picker_end_headline": "К",
+        "date_range_picker_title": "Выберите диапазон дат",
+        "date_picker_switch_to_calendar_mode": "Календарь",
+        "date_picker_switch_to_input_mode": "Вход",
+        "date_picker_today_description": "Сегодня",
+        "date_input_invalid_for_pattern": "Недействительная дата",
+        "date_range_picker_scroll_to_previous_month": "Предыдущий месяц",
+        "date_range_picker_day_in_range": "Выбрано",
+        "date_range_picker_scroll_to_next_month": "В следующем месяце"
+    },
+    "half_swipe_notifier": {
+        "notification_content_dm": "Пользователь {friend} только что наполовину перешел в ваш чат на {duration} сек",
+        "notification_channel_name": "Половина смахивания",
+        "notification_content_group": "Пользователь {friend} только что наполовину перешел в {группу} на {duration} сек"
+    },
+    "conversation_preview": {
+        "total_messages": "Всего отправленных/полученных сообщений: {count}",
+        "title": "Предварительный просмотр",
+        "streak_expiration": "истекает через {day} дней {час} часов {минуту} минут",
+        "unknown_user": "Неизвестный пользователь"
+    },
+    "rules": {
+        "properties": {
+            "stealth": {
+                "name": "Режим скрытности",
+                "description": "Не позволяет никому узнать, что вы открыли их Snap/чаты и разговоры",
+                "options": {
+                    "blacklist": "Исключить из скрытого режима",
+                    "whitelist": "Режим скрытности"
+                }
+            },
+            "pin_conversation": {
+                "name": "Закрепить разговор"
+            },
+            "e2e_encryption": {
+                "name": "Использовать шифрование E2E"
+            },
+            "auto_save": {
+                "name": "Авто сохранение",
+                "description": "Сохраняет сообщения чата при их просмотре",
+                "options": {
+                    "blacklist": "Исключить из автосохранения",
+                    "whitelist": "Автосохранение"
+                }
+            },
+            "unsaveable_messages": {
+                "name": "Несохраняемые сообщения",
+                "description": "Предотвращает сохранение сообщений в чате другими людьми",
+                "options": {
+                    "blacklist": "Исключить из несохраняемых сообщений",
+                    "whitelist": "Несохраняемые сообщения"
+                }
+            },
+            "hide_friend_feed": {
+                "name": "Скрыть из ленты друзей"
+            },
+            "auto_download": {
+                "options": {
+                    "blacklist": "Исключить из автоматической загрузки",
+                    "whitelist": "Автоматическая загрузка"
+                },
+                "description": "Автоматически загружать Snap при их просмотре",
+                "name": "Авто загрузка"
+            },
+            "auto_open_snaps": {
+                "name": "Автоматическое открытие Снапов",
+                "description": "Автоматическое открытие Снапов при их получении",
+                "options": {
+                    "blacklist": "Исключить из автоматического открытия Снапов",
+                    "whitelist": "Автоматическое открытие Снапов"
+                }
+            }
+        },
+        "toasts": {
+            "enabled": "{ruleName} включено",
+            "disabled": "{ruleName} отключено"
+        },
+        "modes": {
+            "blacklist": "Режим черного списка",
+            "whitelist": "Режим белого списка"
+        }
+    },
+    "button": {
+        "ok": "ОК",
+        "open": "Открыть",
+        "positive": "Да",
+        "negative": "Нет",
+        "cancel": "Отмена",
+        "download": "Скачать"
+    },
+    "end_to_end_encryption": {
+        "accept_public_key_button": "Принять открытый ключ",
+        "toolbox": {
+            "no_shared_key": "У вас еще нет общего секрета с этим другом. Нажмите ниже, чтобы начать новый.",
+            "shared_key_fingerprint": "Ваш отпечаток пальца:\n\n{fingerprint}\n\nОбязательно проверьте, совпадает ли он с отпечатком пальца вашего друга!",
+            "initiate_exchange_button": "Инициировать обмен ключами"
+        },
+        "confirmation_dialogs": {
+            "title": "Сквозное шифрование",
+            "confirmation_1": "ВНИМАНИЕ: это приведет к перезаписи существующего ключа. Вы потеряете доступ ко всем зашифрованным сообщениям этого друга. Вы уверены что хотите продолжить?",
+            "confirmation_2": "Вы ДЕЙСТВИТЕЛЬНО уверены, что хотите продолжить? Это ваш последний шанс отступить."
+        },
+        "unencrypted_conversation_send_failure_toast": "Вы не можете отправлять зашифрованный контент одновременно в зашифрованные и незашифрованные беседы!",
+        "no_participants_to_encrypt_toast": "У вас нет друзей в этом разговоре, с которыми можно шифровать сообщения!",
+        "accept_secret_key_success_toast": "Сделанно! Теперь вы можете отправлять и получать зашифрованные сообщения с этим другом.",
+        "accept_public_key_failure_toast": "Не удалось принять открытый ключ",
+        "accept_secret_button": "Принять секрет",
+        "encryption_failed_toast": "Не удалось зашифровать сообщение! Проверьте logcat для получения более подробной информации.",
+        "accept_public_key_success_toast": "Открытый ключ успешно принят!",
+        "outgoing_secret_message": "Ответ на обмен ключами",
+        "incoming_pk_message": "Вы только что получили запрос открытого ключа. Нажмите ниже, чтобы принять его.",
+        "incoming_secret_message": "Ваш друг только что принял ваш открытый ключ. Нажмите ниже, чтобы принять секрет.",
+        "native_hooks_send_failure_toast": "Не удалось отправить! Пожалуйста, включите Native Hooks в настройках.",
+        "accept_secret_key_failure_toast": "Не удалось принять секретный ключ",
+        "outgoing_pk_message": "Запрос на обмен ключами"
+    },
+    "features": {
+        "properties": {
+            "downloader": {
+                "properties": {
+                    "ffmpeg_options": {
+                        "properties": {
+                            "preset": {
+                                "description": "Установите скорость конвертации",
+                                "name": "Предустановка"
+                            },
+                            "custom_audio_codec": {
+                                "description": "Установите собственный аудиокодек (например, AAC)",
+                                "name": "Пользовательский аудиокодек"
+                            },
+                            "threads": {
+                                "description": "Количество потоков, которые нужно использовать",
+                                "name": "Потоки"
+                            },
+                            "video_bitrate": {
+                                "description": "Установите битрейт видео (кбит/с)",
+                                "name": "Битрейт видео"
+                            },
+                            "audio_bitrate": {
+                                "description": "Установите битрейт аудио (кбит/с)",
+                                "name": "Аудио битрейт"
+                            },
+                            "custom_video_codec": {
+                                "name": "Пользовательский видеокодек",
+                                "description": "Установите собственный видеокодек (например, libx264)"
+                            },
+                            "constant_rate_factor": {
+                                "description": "Установите коэффициент постоянной скорости для видеокодера\n От 0 до 51 для libx264",
+                                "name": "Фактор постоянной скорости"
+                            }
+                        },
+                        "description": "Укажите дополнительные параметры FFmpeg",
+                        "name": "Параметры FFmpeg"
+                    },
+                    "force_image_format": {
+                        "name": "Принудительный формат изображения",
+                        "description": "Принудительно сохраняет изображения в указанном формате"
+                    },
+                    "download_profile_pictures": {
+                        "name": "Загрузить изображения профиля",
+                        "description": "Позволяет загружать изображения профиля со страницы профиля"
+                    },
+                    "opera_download_button": {
+                        "name": "Кнопка загрузки оперы",
+                        "description": "Добавляет кнопку загрузки в правом верхнем углу при просмотре снимка.\nДлительное нажатие кнопки активирует загрузку"
+                    },
+                    "auto_download_sources": {
+                        "name": "Источники автоматической загрузки",
+                        "description": "Выберите источники для автоматической загрузки"
+                    },
+                    "download_context_menu": {
+                        "description": "«Позволяет загружать/просматривать сообщения из разговора или истории с помощью контекстного меню.\nДлительное нажатие на кнопки приведет к принудительной загрузке»",
+                        "name": "Загрузить контекстное меню"
+                    },
+                    "save_folder": {
+                        "name": "Сохранить папку",
+                        "description": "Выберите каталог, в который должны быть загружены все медиафайлы"
+                    },
+                    "prevent_self_auto_download": {
+                        "name": "Запретить самостоятельную автоматическую загрузку",
+                        "description": "Предотвращает автоматическую загрузку ваших собственных снимков"
+                    },
+                    "path_format": {
+                        "name": "Формат пути",
+                        "description": "Укажите формат пути к файлу"
+                    },
+                    "allow_duplicate": {
+                        "name": "Разрешить дублирование",
+                        "description": "Позволяет загружать один и тот же носитель несколько раз"
+                    },
+                    "merge_overlays": {
+                        "name": "Объединить наложения",
+                        "description": "Объединяет текст и медиафайл Snap в один файл"
+                    },
+                    "force_voice_note_format": {
+                        "name": "Принудительный формат голосовой заметки",
+                        "description": "Принудительное сохранение голосовых заметок в указанном формате"
+                    },
+                    "custom_path_format": {
+                        "name": "Пользовательский формат пути",
+                        "description": "Укажите собственный формат пути для загруженных медия.\n\n Доступные переменные:\n - %username%\n - %source%\n - %hash% \n- %date_time%"
+                    }
+                },
+                "description": "Скачать Snapchat Media",
+                "name": "Загрузчик"
+            },
+            "user_interface": {
+                "properties": {
+                    "enable_app_appearance": {
+                        "name": "Включить настройки внешнего вида приложения",
+                        "description": "Включает скрытую настройку внешнего вида приложения\nМожет не потребоваться в новых версиях Snapchat"
+                    },
+                    "friend_feed_message_preview": {
+                        "description": "Показывает предварительный просмотр последних сообщений в ленте друзей",
+                        "name": "Предварительный просмотр сообщения в ленте друзей",
+                        "properties": {
+                            "amount": {
+                                "name": "Количество",
+                                "description": "Количество сообщений для предварительного просмотра"
+                            }
+                        }
+                    },
+                    "bootstrap_override": {
+                        "name": "Переопределение Bootstrap",
+                        "properties": {
+                            "home_tab": {
+                                "name": "Главная вкладка",
+                                "description": "Переопределяет вкладку запуска при открытии Snapchat"
+                            },
+                            "app_appearance": {
+                                "name": "Внешний вид приложения",
+                                "description": "Устанавливает постоянный внешний вид приложения"
+                            }
+                        },
+                        "description": "Переопределяет настройки пользовательского интерфейса Bootstrap"
+                    },
+                    "hide_streak_restore": {
+                        "description": "Скрывает кнопку восстановления в ленте друзей",
+                        "name": "Скрыть восстановление знака в ленте друзей"
+                    },
+                    "snap_preview": {
+                        "description": "Отображает небольшой предварительный просмотр рядом с неоткрытыми Snap в чате",
+                        "name": "Предварительный просмотр Snap"
+                    },
+                    "prevent_message_list_auto_scroll": {
+                        "description": "Предотвращает автоматическую прокрутку списка сообщений к нижней части при отправке/получении сообщения",
+                        "name": "Предотвращение автоматической прокрутки списка сообщений"
+                    },
+                    "streak_expiration_info": {
+                        "name": "Показ информации о сроке действия знака",
+                        "description": "Показывает таймер истечения срока действия знака рядом с счетчиком знаков"
+                    },
+                    "hide_story_suggestions": {
+                        "name": "Скрыть предложения историй",
+                        "description": "Удаляет предложения с страницы историй"
+                    },
+                    "hide_ui_components": {
+                        "name": "Скрыть элементы пользовательского интерфейса",
+                        "description": "Выберите, какие элементы пользовательского интерфейса скрыть"
+                    },
+                    "opera_media_quick_info": {
+                        "description": "Показывает полезную информацию о медиафайлах, такую как дата создания, в контекстном меню просмотра оперы",
+                        "name": "Информация о медиафайлах в Опере"
+                    },
+                    "old_bitmoji_selfie": {
+                        "name": "Старые селфи Битмоджи",
+                        "description": "Возвращает селфи с Битмоджи из более старых версий Snapchat"
+                    },
+                    "disable_spotlight": {
+                        "name": "Отключить \"Спотлайт\"",
+                        "description": "Отключает страницу \"Спотлайт\""
+                    },
+                    "vertical_story_viewer": {
+                        "name": "Вертикальный просмотр историй",
+                        "description": "Включает вертикальный просмотр историй для всех историй"
+                    },
+                    "message_indicators": {
+                        "name": "Индикаторы сообщений",
+                        "description": "Добавляет специфические значки индикаторов к сообщениям\nПримечание: индикаторы могут быть не на 100% точными"
+                    },
+                    "edit_text_override": {
+                        "name": "Переопределение текста редактирования",
+                        "description": "Переопределяет поведение текстового поля"
+                    },
+                    "friend_feed_menu_buttons": {
+                        "description": "Выберите, какие кнопки показывать в меню ленты друзей",
+                        "name": "Кнопки меню ленты друзей"
+                    },
+                    "map_friend_nametags": {
+                        "name": "Улучшенные теги имен друзей на карте Snap",
+                        "description": "Улучшает теги имен друзей на карте Snapmap"
+                    },
+                    "enable_friend_feed_menu_bar": {
+                        "name": "Панель меню ленты друзей",
+                        "description": "Включает новую панель меню ленты друзей"
+                    },
+                    "stealth_mode_indicator": {
+                        "name": "Индикатор режима невидимки",
+                        "description": "Добавляет эмодзи 👻 рядом с беседами в режиме невидимки"
+                    },
+                    "hide_friend_feed_entry": {
+                        "name": "Скрыть запись о друге в ленте друзей",
+                        "description": "Скрывает определенного друга из ленты друзей\nИспользуйте вкладку «Социальное» для управления этой функцией"
+                    }
+                },
+                "description": "Измените внешний вид Snapchat",
+                "name": "Пользовательский интерфейс"
+            },
+            "experimental": {
+                "properties": {
+                    "story_logger": {
+                        "name": "Журнал истории",
+                        "description": "Предоставляет историю историй друзей"
+                    },
+                    "meo_passcode_bypass": {
+                        "description": "Обход пароля \"Только мои глаза\"\nЭто сработает только в том случае, если пароль был введен правильно ранее",
+                        "name": "Обход пароля «Только мои глаза»"
+                    },
+                    "native_hooks": {
+                        "properties": {
+                            "disable_bitmoji": {
+                                "description": "Отключает Bitmoji профиля друзей",
+                                "name": "Отключить Bitmoji"
+                            },
+                            "composer_hooks": {
+                                "name": "Крюки композитора",
+                                "description": "Встраивает код в кросс-платформенный UI-фреймворк Composer (только для архитектуры arm64)",
+                                "properties": {
+                                    "bypass_camera_roll_limit": {
+                                        "name": "Обход ограничения на количество фотографий в галерее",
+                                        "description": "Увеличивает максимальное количество медиафайлов, которые можно отправить из галереи"
+                                    },
+                                    "composer_logs": {
+                                        "name": "Логи Composer",
+                                        "description": "Перенаправляет журналы консоли Composer в Luna Snap"
+                                    },
+                                    "composer_console": {
+                                        "name": "Консоль Composer",
+                                        "description": "Позволяет выполнять JavaScript-код в Composer"
+                                    }
+                                }
+                            }
+                        },
+                        "name": "Native Hooks",
+                        "description": "Небезопасные функции, которые встраиваются в нативный код Snapchat"
+                    },
+                    "spoof": {
+                        "description": "Подделывает различную информацию о вас",
+                        "properties": {
+                            "play_store_installer_package_name": {
+                                "name": "Имя пакета установщика Play Store",
+                                "description": "Переопределяет имя пакета установщика на com.android.vending"
+                            },
+                            "fingerprint": {
+                                "name": "Отпечаток устройства",
+                                "description": "Подделывает отпечаток вашего устройства"
+                            },
+                            "randomize_persistent_device_token": {
+                                "description": "Генерирует случайный токен устройства после каждого входа в систему",
+                                "name": "Случайный постоянный токен устройства"
+                            },
+                            "android_id": {
+                                "name": "Идентификатор Android",
+                                "description": "Подделывает ваш идентификатор Android на указанное значение"
+                            },
+                            "remove_vpn_transport_flag": {
+                                "description": "Предотвращает обнаружение VPN Snapchat",
+                                "name": "Удалить флаг транспорта VPN"
+                            },
+                            "remove_mock_location_flag": {
+                                "description": "Предотвращает обнаружение фиктивного местоположения Snapchat",
+                                "name": "Удалить флаг мокрого местоположения"
+                            }
+                        },
+                        "name": "Подделка"
+                    },
+                    "edit_message": {
+                        "description": "Позволяет редактировать сообщения в разговорах",
+                        "name": "Редактирование сообщений"
+                    },
+                    "e2ee": {
+                        "name": "End-to-end шифрование",
+                        "description": "Шифрует ваши сообщения с помощью AES с использованием общего секретного ключа\nОбязательно сохраните свой ключ в надежном месте!",
+                        "properties": {
+                            "encrypted_message_indicator": {
+                                "name": "Индикатор зашифрованного сообщения",
+                                "description": "Добавляет 🔒 эмодзи к зашифрованным сообщениям"
+                            },
+                            "force_message_encryption": {
+                                "name": "Принудительное шифрование сообщений",
+                                "description": "Предотвращает отправку зашифрованных сообщений людям, у которых отключено конечно-конечное шифрование, только когда выбраны несколько бесед"
+                            }
+                        }
+                    },
+                    "media_file_picker": {
+                        "name": "Выбор медиафайла",
+                        "description": "Позволяет выбирать любой видео/аудиофайл из галереи"
+                    },
+                    "call_recorder": {
+                        "name": "Запись вызова",
+                        "description": "Автоматически записывает аудиовызовы"
+                    },
+                    "account_switcher": {
+                        "name": "Переключатель аккаунтов",
+                        "description": "Позволяет переключаться между аккаунтами без выхода из системы\nДолгое нажатие на значок поиска рядом с вашим профилем Bitmoji для открытия меню\nПримечание: эта функция является экспериментальной и, вероятно, будет изменена в будущем",
+                        "properties": {
+                            "auto_backup_current_account": {
+                                "name": "Автоматическое резервное копирование текущего аккаунта",
+                                "description": "Автоматически создает резервную копию текущего аккаунта при выходе из системы или переключении аккаунтов"
+                            }
+                        }
+                    },
+                    "infinite_story_boost": {
+                        "name": "Бесконечное ускорение истории",
+                        "description": "Обходит ограничение задержки ускорения истории"
+                    },
+                    "no_friend_score_delay": {
+                        "name": "Отключить задержку оценки друзей",
+                        "description": "Убирает задержку при просмотре оценки друзей"
+                    },
+                    "convert_message_locally": {
+                        "description": "Локально преобразует снепы во внешние медиафайлы для чата. Это появляется в контекстном меню загрузки чата",
+                        "name": "Преобразование сообщения локально"
+                    },
+                    "add_friend_source_spoof": {
+                        "name": "Подделка источника запроса на добавление в друзья",
+                        "description": "Маскировка источника запроса на добавление в друзья"
+                    },
+                    "prevent_forced_logout": {
+                        "name": "Предотвращение принудительного выхода из системы",
+                        "description": "Предотвращает выход из системы Snapchat при входе на другом устройстве"
+                    },
+                    "hidden_snapchat_plus_features": {
+                        "description": "Включает нереализованные/бета-версии функций Snapchat Plus\nМожет не работать в старых версиях Snapchat",
+                        "name": "Скрытые функции Snapchat Plus"
+                    },
+                    "app_lock": {
+                        "description": "Запрещает доступ к Snapchat без пароля",
+                        "properties": {
+                            "lock_on_resume": {
+                                "description": "Блокирует приложение при его повторном открытии",
+                                "name": "Заблокировать при продолжении"
+                            }
+                        },
+                        "name": "Блокировка приложения"
+                    },
+                    "custom_streaks_expiration_format": {
+                        "name": "Пользовательский формат истечения Streaks",
+                        "description": "Настройка формата истечения Стриков\n\nДоступные переменные:\n- %c: Количество Стриков\n- %e: Эмодзи песочных часов\n- %d: Дни\n- %h: Часы\n- %m: Минуты\n- %s: Секунды\n- %w: Оставшееся время"
+                    }
+                },
+                "name": "Экспериментальные",
+                "description": "Экспериментальные функции"
+            },
+            "messaging": {
+                "properties": {
+                    "call_start_confirmation": {
+                        "name": "Подтверждение начала звонка",
+                        "description": "Показывает диалоговое окно подтверждения при начале звонка"
+                    },
+                    "bypass_screenshot_detection": {
+                        "name": "Обход обнаружения снимка экрана",
+                        "description": "Предотвращает обнаружение Snapchat, когда вы делаете снимок экрана"
+                    },
+                    "unlimited_snap_view_time": {
+                        "description": "Удаляет ограничение времени просмотра Snap",
+                        "name": "Неограниченное время просмотра Snap"
+                    },
+                    "anonymous_story_viewing": {
+                        "description": "Предотвращает, чтобы кто-либо узнал, что вы просматривали их историю",
+                        "name": "Анонимный просмотр историй"
+                    },
+                    "prevent_story_rewatch_indicator": {
+                        "name": "Предотвращение индикатора повторного просмотра истории",
+                        "description": "Предотвращает, чтобы кто-либо узнал, что вы пересматривали их историю"
+                    },
+                    "hide_bitmoji_presence": {
+                        "name": "Скрыть присутствие Битмоджи",
+                        "description": "Предотвращает появление вашего Битмоджи во время чата"
+                    },
+                    "disable_replay_in_ff": {
+                        "description": "Отключает возможность повтора с долгим нажатием в ленте друзей",
+                        "name": "Отключить повтор в FF"
+                    },
+                    "half_swipe_notifier": {
+                        "name": "Уведомитель о половинчатом смахивании",
+                        "properties": {
+                            "min_duration": {
+                                "description": "Минимальная длительность половинчатого смахивания (в секундах)",
+                                "name": "Минимальная длительность"
+                            },
+                            "max_duration": {
+                                "name": "Максимальная длительность",
+                                "description": "Максимальная длительность половинчатого смахивания (в секундах)"
+                            }
+                        },
+                        "description": "Уведомляет вас, когда кто-то половинчато смахивает в беседу"
+                    },
+                    "notification_blacklist": {
+                        "name": "Выберите уведомления, которые следует заблокировать",
+                        "description": "Журнал сообщений"
+                    },
+                    "message_logger": {
+                        "name": "Предотвращает удаление сообщений",
+                        "properties": {
+                            "keep_my_own_messages": {
+                                "description": "Автоочистка",
+                                "name": "Предотвращает удаление ваших собственных сообщений"
+                            },
+                            "auto_purge": {
+                                "description": "Фильтр сообщений",
+                                "name": "Автоматически удаляет кэшированные сообщения, которые старше указанного времени"
+                            },
+                            "message_filter": {
+                                "name": "Выберите, какие сообщения должны быть зарегистрированы (пусто для всех сообщений)",
+                                "description": "Автосохранение сообщений"
+                            }
+                        },
+                        "description": "Сохранение собственных сообщений"
+                    },
+                    "bypass_message_retention_policy": {
+                        "description": "Обход ограничений на действия с сообщениями",
+                        "name": "Предотвращает удаление сообщений после их просмотра"
+                    },
+                    "remove_groups_locked_status": {
+                        "description": "Глобальные",
+                        "name": "Позволяет просматривать информацию о группе после исключения"
+                    },
+                    "prevent_message_sending": {
+                        "description": "Мгновенное удаление",
+                        "name": "Предотвращает отправку определенных типов сообщений"
+                    },
+                    "hide_peek_a_peek": {
+                        "name": "Скрыть Peek-a-Peek",
+                        "description": "Предотвращает отправку уведомления, когда вы половинчато смахиваете в чате"
+                    },
+                    "hide_typing_notifications": {
+                        "name": "Скрыть уведомления о наборе текста",
+                        "description": "Предотвращает, чтобы кто-либо узнал, что вы набираете сообщение"
+                    },
+                    "loop_media_playback": {
+                        "name": "Повторное воспроизведение медиафайлов",
+                        "description": "Повторное воспроизведение медиафайлов при просмотре Snap / Историй"
+                    },
+                    "better_notifications": {
+                        "description": "Черный список уведомлений",
+                        "name": "Добавляет больше информации в полученные уведомления"
+                    },
+                    "strip_media_metadata": {
+                        "name": "Удаляет метаданные медиафайлов перед отправкой как сообщение",
+                        "description": "Обход политики хранения сообщений"
+                    },
+                    "bypass_message_action_restrictions": {
+                        "name": "Позволяет реагировать на снеп без его открытия или сохранять сообщение, которое нельзя сохранить",
+                        "description": "Удалить статус заблокированной группы"
+                    },
+                    "auto_save_messages_in_conversations": {
+                        "name": "Автоматически сохраняет каждое сообщение в разговорах",
+                        "description": "Переопределение отправки медиафайлов из галереи"
+                    },
+                    "gallery_media_send_override": {
+                        "name": "Маскировка источника медиафайлов при отправке из галереи",
+                        "description": "Удаление метаданных медиафайлов"
+                    },
+                    "auto_mark_as_read": {
+                        "description": "Автоматически помечает сообщения/снапы как прочитанные даже при включенном режиме невидимости",
+                        "name": "Автоматическая отметка как прочитанное"
+                    },
+                    "friend_mutation_notifier": {
+                        "description": "Уведомляет вас, когда что-то меняется в профиле друга",
+                        "name": "Уведомление о мутации друга"
+                    }
+                },
+                "description": "Изменяет ваш способ взаимодействия с друзьями",
+                "name": "Общение"
+            },
+            "streaks_reminder": {
+                "properties": {
+                    "interval": {
+                        "description": "Интервал между каждым напоминанием (часы)",
+                        "name": "Интервал"
+                    },
+                    "remaining_hours": {
+                        "name": "Оставшееся время",
+                        "description": "Оставшееся время до показа уведомления (часы)"
+                    },
+                    "group_notifications": {
+                        "name": "Уведомления о группе",
+                        "description": "Группирует уведомления в одно"
+                    }
+                },
+                "name": "Напоминания о серии",
+                "description": "Периодически уведомляет вас о ваших сериях"
+            },
+            "global": {
+                "properties": {
+                    "hide_active_music": {
+                        "name": "Скрыть активную музыку",
+                        "description": "Предотвращает Snapchat от знания о том, что вы слушаете музыку\nЭто позволит вам делать снимки с помощью кнопок управления громкостью во время прослушивания музыки"
+                    },
+                    "better_location": {
+                        "name": "Улучшает местоположение Snapchat",
+                        "properties": {
+                            "coordinates": {
+                                "description": "Установите координаты поддельного местоположения",
+                                "name": "Координаты"
+                            },
+                            "always_update_location": {
+                                "name": "Всегда обновлять местоположение",
+                                "description": "Принудительное обновление местоположения даже при отсутствии данных GPS"
+                            },
+                            "suspend_location_updates": {
+                                "name": "Приостановить обновление местоположения",
+                                "description": "Добавляет кнопку в настройки карты для приостановки обновления местоположения"
+                            },
+                            "spoof_location": {
+                                "name": "Маскирует ваше местоположение до указанного места",
+                                "description": "Имитирует ваше местоположение до указанного места"
+                            },
+                            "spoof_headphones": {
+                                "name": "Поддельные наушники",
+                                "description": "Подделывает статус прослушивания музыки на карте"
+                            },
+                            "spoof_battery_level": {
+                                "name": "Поддельный уровень заряда батареи",
+                                "description": "Подделывает уровень заряда батареи вашего устройства на карте\nЗначение должно быть от 0 до 100"
+                            }
+                        },
+                        "description": "Маскировка местоположения"
+                    },
+                    "disable_metrics": {
+                        "description": "Блокирует отправку определенных аналитических данных в Snapchat",
+                        "name": "Отключить метрики"
+                    },
+                    "disable_memories_snap_feed": {
+                        "name": "Отключить ленту моментов",
+                        "description": "Предотвращает отображение последних моментов при свайпе вверх в камере"
+                    },
+                    "spotlight_comments_username": {
+                        "name": "Имя пользователя в комментариях",
+                        "description": "Показывает имя автора в комментариях к 'Spotlight'"
+                    },
+                    "disable_google_play_dialogs": {
+                        "description": "Предотвращает отображение диалогов о доступности Google Play Services",
+                        "name": "Отключить диалоги Google Play Services"
+                    },
+                    "disable_snap_splitting": {
+                        "name": "Отключить разделение снепов",
+                        "description": "Предотвращает разделение снепов на несколько частей\nОтправленные вами изображения будут превращаться в видео"
+                    },
+                    "snapchat_plus": {
+                        "description": "Активирует функции Snapchat Plus\nНекоторые функции на стороне сервера могут не работать",
+                        "name": "Snapchat Plus"
+                    },
+                    "disable_confirmation_dialogs": {
+                        "name": "Отключить диалоги подтверждения",
+                        "description": "Автоматически подтверждает выбранные действия"
+                    },
+                    "auto_updater": {
+                        "name": "Автоматическое обновление",
+                        "description": "Автоматически проверяет наличие новых обновлений"
+                    },
+                    "disable_story_sections": {
+                        "description": "Удаляет разделы на странице историй\nМожет потребоваться обновление для корректной работы",
+                        "name": "Отключить разделы историй"
+                    },
+                    "block_ads": {
+                        "name": "Блокировать рекламу",
+                        "description": "Предотвращает отображение рекламы"
+                    },
+                    "disable_permission_requests": {
+                        "name": "Отключить запросы разрешений",
+                        "description": "Предотвращает запрос разрешений в Snapchat"
+                    },
+                    "bypass_video_length_restriction": {
+                        "name": "Обход ограничений длины видео",
+                        "description": "Одиночный: отправляет одно видео\nРазделенный: разделяет видео после редактирования"
+                    },
+                    "video_playback_rate_slider": {
+                        "name": "Ползунок скорости воспроизведения видео",
+                        "description": "Добавляет ползунок в контекстное меню оперы для изменения скорости воспроизведения видео\nПримечание: изменения применяются только к последующим видео"
+                    },
+                    "default_volume_controls": {
+                        "name": "Стандартные элементы управления громкостью",
+                        "description": "Принудительно заставляет Snapchat использовать стандартные элементы управления громкостью системы"
+                    },
+                    "default_video_playback_rate": {
+                        "description": "Устанавливает стандартную скорость воспроизведения видео\nЗначение должно быть от 0.1 до 4.0",
+                        "name": "Стандартная скорость воспроизведения видео"
+                    }
+                },
+                "name": "Настройки глобального Snapchat",
+                "description": "Лучшее местоположение"
+            },
+            "camera": {
+                "properties": {
+                    "force_camera_source_encoding": {
+                        "name": "Принудительное кодирование источника камеры",
+                        "description": "Принудительно кодирует источник камеры"
+                    },
+                    "black_photos": {
+                        "description": "Заменяет захваченные фотографии черным фоном\nВидео не затрагиваются",
+                        "name": "Черные фотографии"
+                    },
+                    "immersive_camera_preview": {
+                        "name": "Иммерсивный предпросмотр",
+                        "description": "Предотвращает обрезку предпросмотра камеры Snapchat\nЭто может вызвать мерцание камеры на некоторых устройствах"
+                    },
+                    "override_front_resolution": {
+                        "name": "Переопределение разрешения для передней камеры",
+                        "description": "Переопределяет разрешение камеры для передней камеры"
+                    },
+                    "custom_resolution": {
+                        "description": "Устанавливает пользовательское разрешение камеры, ширина x высота (например, 1920x1080).\nПользовательское разрешение должно поддерживаться вашим устройством",
+                        "name": "Пользовательское разрешение"
+                    },
+                    "back_custom_frame_rate": {
+                        "description": "Переопределяет частоту кадров задней камеры",
+                        "name": "Пользовательский кадровый режим для задней камеры"
+                    },
+                    "disable_cameras": {
+                        "name": "Отключить камеры",
+                        "description": "Предотвращает использование Snapchat выбранными камерами"
+                    },
+                    "override_back_resolution": {
+                        "name": "Переопределение разрешения для задней камеры",
+                        "description": "Переопределяет разрешение камеры для задней камеры"
+                    },
+                    "front_custom_frame_rate": {
+                        "name": "Пользовательский кадровый режим для передней камеры",
+                        "description": "Переопределяет частоту кадров передней камеры"
+                    },
+                    "hevc_recording": {
+                        "name": "Запись в формате HEVC",
+                        "description": "Использует кодек HEVC (H.265) для записи видео"
+                    }
+                },
+                "name": "Камера",
+                "description": "Настройте правильные параметры для идеального снимка"
+            },
+            "rules": {
+                "name": "Правила",
+                "description": "Управление автоматическими функциями для отдельных пользователей"
+            },
+            "scripting": {
+                "properties": {
+                    "module_folder": {
+                        "name": "Папка модуля",
+                        "description": "Папка, в которой находятся скрипты"
+                    },
+                    "disable_log_anonymization": {
+                        "description": "Отключает анонимизацию журналов",
+                        "name": "Отключение анонимизации журнала"
+                    },
+                    "developer_mode": {
+                        "name": "Режим разработчика",
+                        "description": "Отображает отладочную информацию на пользовательском интерфейсе Snapchat"
+                    },
+                    "integrated_ui": {
+                        "name": "Интегрированный пользовательский интерфейс",
+                        "description": "Позволяет скриптам добавлять пользовательские компоненты интерфейса в Snapchat"
+                    },
+                    "auto_reload": {
+                        "name": "Автоматическая перезагрузка",
+                        "description": "Автоматически перезагружает скрипты при их изменении"
+                    }
+                },
+                "name": "Скриптинг",
+                "description": "Запуск пользовательских скриптов для расширения Luna Snap"
+            }
+        },
+        "notices": {
+            "unstable": "⚠ Нестабильный",
+            "ban_risk": "⚠ Эта функция может стать причиной бана",
+            "internal_behavior": "⚠ Это может нарушить внутреннее поведение Snapchat",
+            "require_native_hooks": "⚠ Для корректной работы этой функции требуются экспериментальные Native Hooks"
+        },
+        "options": {
+            "home_tab": {
+                "chat": "Чат",
+                "discover": "Открытие",
+                "spotlight": "Spotlight",
+                "map": "Карта",
+                "camera": "Камера"
+            },
+            "auto_purge": {
+                "never": "Никогда",
+                "3_days": "3 Дня",
+                "1_month": "1 Месяц",
+                "1_hour": "1 Час",
+                "3_hours": "3 Часа",
+                "6_hours": "6 Часов",
+                "12_hours": "12 Часов",
+                "1_week": "1 Неделя",
+                "2_weeks": "2 Недели",
+                "3_months": "3 Месяца",
+                "6_months": "6 Месяцев",
+                "1_day": "1 День"
+            },
+            "path_format": {
+                "append_hash": "Добавить уникальный хеш к имени файла",
+                "append_source": "Добавить источник медиафайла к имени файла",
+                "create_author_folder": "Создать папку для каждого автора",
+                "create_source_folder": "Создать папку для каждого типа источника медиафайла",
+                "append_username": "Добавить имя пользователя к имени файла",
+                "append_date_time": "Добавить дату и время к имени файла"
+            },
+            "notifications": {
+                "chat": "Чат",
+                "chat_reply": "Ответ в чате",
+                "initiate_audio": "Входящий аудиовызов",
+                "chat_screenshot": "Снимок экрана",
+                "chat_screen_record": "Запись экрана",
+                "snap_replay": "Повтор Snap",
+                "camera_roll_save": "Сохранить в камеру",
+                "typing": "Печать",
+                "stories": "Истории",
+                "initiate_video": "Входящий видеовызов",
+                "abandon_video": "Пропущенный видеовызов",
+                "snap": "Snap",
+                "abandon_audio": "Пропущенный аудиовызов",
+                "chat_reaction": "Реакция в ЛС",
+                "group_chat_reaction": "Реакция в группе"
+            },
+            "add_friend_source_spoof": {
+                "added_by_mention": "По упоминанию",
+                "added_by_username": "По имени пользователя",
+                "added_by_group_chat": "В групповом чате",
+                "added_by_qr_code": "По QR-коду",
+                "added_by_community": "По сообществу"
+            },
+            "disable_confirmation_dialogs": {
+                "hide_friend": "Скрыть друга",
+                "hide_conversation": "Скрыть беседу",
+                "clear_conversation": "Очистить беседу из Ленты друзей",
+                "ignore_friend": "Игнорировать друга",
+                "remove_friend": "Удалить друга",
+                "block_friend": "Заблокировать друга",
+                "erase_message": "Удалить сообщение"
+            },
+            "disable_cameras": {
+                "front": "Передняя камера",
+                "back": "Задняя камера"
+            },
+            "disable_permission_requests": {
+                "nearby_devices": "Устройства поблизости",
+                "phone_calls": "Телефонные вызовы",
+                "notifications": "Уведомления",
+                "read_media_video": "Чтение медиа-видео",
+                "camera": "Камера",
+                "microphone": "Микрофон",
+                "read_media_images": "Чтение медиа-изображений",
+                "location": "Местоположение",
+                "read_contacts": "Чтение контактов"
+            },
+            "friend_feed_menu_buttons": {
+                "stealth": "👻 Режим невидимки",
+                "auto_download": "⬇️ Автозагрузка",
+                "auto_save": "💬 Автосохранение сообщений",
+                "unsaveable_messages": "⬇️ Непроходимые сообщения",
+                "mark_stories_as_seen_locally": "👀 Отметить истории как просмотренные локально",
+                "conversation_info": "👤 Информация о беседе",
+                "e2e_encryption": "🔒 Использовать конечно-конечное шифрование",
+                "mark_snaps_as_seen": "👀 Отметить снапы как просмотренные",
+                "auto_open_snaps": "📷 Автоматическое открытие Снапов"
+            },
+            "gallery_media_send_override": {
+                "ORIGINAL": "Оригинал",
+                "NOTE": "Аудио-заметка",
+                "SNAP": "Snap"
+            },
+            "hide_ui_components": {
+                "hide_unread_chat_hint": "Убрать подсказку о непрочитанных сообщениях",
+                "hide_profile_call_buttons": "Убрать кнопки звонка в профиле",
+                "hide_chat_call_buttons": "Убрать кнопки звонка в чате",
+                "hide_live_location_share_button": "Убрать кнопку обмена местоположением в реальном времени",
+                "hide_stickers_button": "Убрать кнопку стикеров",
+                "hide_voice_record_button": "Убрать кнопку голосовой записи"
+            },
+            "app_appearance": {
+                "always_light": "Всегда светлый",
+                "always_dark": "Всегда темный"
+            },
+            "auto_download_sources": {
+                "friend_stories": "Истории друзей",
+                "public_stories": "Публичные истории",
+                "spotlight": "Spotlight",
+                "friend_snaps": "Snap друзей"
+            },
+            "logging": {
+                "started": "Начало",
+                "success": "Успех",
+                "progress": "Прогресс",
+                "failure": "Ошибка"
+            },
+            "auto_reload": {
+                "all": "Все (Snapchat + Luna Snap)",
+                "snapchat_only": "Только Snapchat"
+            },
+            "edit_text_override": {
+                "multi_line_chat_input": "Многострочный ввод в чат",
+                "bypass_text_input_limit": "Обход ограничения на количество вводимого текста"
+            },
+            "message_indicators": {
+                "encryption_indicator": "Добавляет значок 🔒 рядом с сообщениями, отправленными только вам",
+                "platform_indicator": "Добавляет значок платформы, с которой было отправлено медиа (например, Android, iOS, веб)",
+                "location_indicator": "Добавляет значок 📍 к снэпам, если было включено местоположение при отправке",
+                "ovf_editor_indicator": "Указывает, был ли снэп отправлен с использованием редактора OVF",
+                "director_mode_indicator": "Добавляет значок ✏️ к снэпам, если они были отправлены с использованием режима режиссера, который можно использовать для отправки изображений из галереи в качестве снэпов"
+            },
+            "strip_media_metadata": {
+                "hide_caption_text": "Скрыть текст подписи",
+                "hide_extras": "Скрыть дополнительные элементы",
+                "hide_snap_filters": "Скрыть фильтры Snap",
+                "remove_audio_note_duration": "Убрать длительность аудиозаметки",
+                "remove_audio_note_transcript_capability": "Убрать возможность транскрибации аудиозаметки"
+            },
+            "hide_story_suggestions": {
+                "hide_suggested_friend_stories": "Скрыть предложенные истории друзей",
+                "hide_my_stories": "Скрыть Мои истории"
+            },
+            "disable_story_sections": {
+                "following": "Подписан на",
+                "discover": "Исследовать",
+                "friends": "Друзья"
+            },
+            "bypass_video_length_restriction": {
+                "single": "Одиночные медиафайлы",
+                "split": "Разделение медиафайлов"
+            },
+            "old_bitmoji_selfie": {
+                "2d": "2D Битмоджи",
+                "3d": "3D Битмоджи"
+            },
+            "auto_mark_as_read": {
+                "conversation_read": "Пометить беседу как прочитанную при отправке сообщения",
+                "snap_reply": "Отмечать снэпы как прочитанные при ответе на них"
+            },
+            "friend_mutation_notifier": {
+                "bitmoji_selfie_changes": "Уведомление о изменении кем-то своего битмоджи-селфи",
+                "remove_friend": "Уведомление о том, что кто-то удалил вас из друзей",
+                "birthday_changes": "Уведомление о изменении дня рождения кого-то",
+                "bitmoji_avatar_changes": "Уведомление о изменении кем-то своего аватара Битмоджи",
+                "bitmoji_scene_changes": "Уведомление о изменении кем-то своего сценария Bitmoji",
+                "bitmoji_background_changes": "Уведомление о изменении кем-то своего фонового изображения в Bitmoji"
+            }
+        }
+    },
+    "chat_export": {
+        "exporter_dialog": {
+            "message_type_filter_title": "Фильтровать сообщения по типу",
+            "text_field_selection_all": "Все",
+            "export_file_format_title": "Формат файла экспорта",
+            "select_conversations_title": "Выберите разговоры",
+            "text_field_selection": "{amount} выбрано",
+            "amount_of_messages_title": "Количество сообщений (оставьте поле пустым для всех)",
+            "download_medias_title": "Скачать медиафайлы"
+        },
+        "processing_chats": "Обработка цепочек: {amount}...",
+        "export_fail": "Не удалось экспортировать разговор {conversation}",
+        "writing_output": "Запись вывода...",
+        "finished": "Сделанно! Теперь вы можете закрыть это диалоговое окно.",
+        "no_messages_found": "Сообщений не найдено!",
+        "exporting_message": "Экспорт {conversation}...",
+        "dialog_negative_button": "Отмена",
+        "dialog_positive_button": "Экспорт",
+        "exporting_chats": "Экспорт чатов...",
+        "exported_to": "Экспортировано в {path}"
+    },
+    "call_start_confirmation": {
+        "dialog_title": "Начать звонок",
+        "dialog_message": "Вы уверены, что хотите начать звонок?"
+    },
+    "actions": {
+        "export_memories": {
+            "name": "Экспорт воспоминаний",
+            "description": "Экспортирует воспоминания в ZIP-файл"
+        },
+        "change_language": {
+            "description": "Изменяет язык Luna Snap",
+            "name": "Изменение языка"
+        },
+        "clean_snapchat_cache": {
+            "name": "Очистить кеш Snapchat",
+            "description": "Очищает кэш Snapchat"
+        },
+        "manage_friend_list": {
+            "name": "Управление списком друзей",
+            "description": "Импортируйте/экспортируйте список друзей при резервном копировании"
+        },
+        "export_chat_messages": {
+            "name": "Экспорт сообщений чата",
+            "description": "Экспортирует сообщения разговора в файл JSON/HTML/TXT"
+        },
+        "regen_mappings": {
+            "name": "Восстановить сопоставления",
+            "description": "Восстановить сопоставления вручную"
+        },
+        "bulk_messaging_action": {
+            "name": "Массовая рассылка сообщений",
+            "description": "Выполняет такие операции, как удаление друзей или массовое удаление бесед"
+        }
+    },
+    "download_processor": {
+        "dash_no_chapter": "Глава не найдена",
+        "attachment_type": {
+            "snap": "Snap",
+            "original_story": "Оригинальная история",
+            "sticker": "наклейка",
+            "external_media": "Внешняя медиа",
+            "note": "Примечание"
+        },
+        "no_attachments_toast": "Вложений не найдено!",
+        "already_queued_toast": "СМИ уже в очереди!",
+        "already_downloaded_toast": "Медиа уже загружено!",
+        "download_toast": "Загрузка {path}...",
+        "processing_toast": "Обработка {path}...",
+        "failed_generic_toast": "Не удалось скачать",
+        "failed_to_create_preview_toast": "Не удалось создать предварительный просмотр",
+        "failed_gallery_toast": "Не удалось сохранить в галерею {error}",
+        "unsupported_content_type_toast": "Неподдерживаемый тип контента!",
+        "failed_no_longer_available_toast": "Медиа больше не доступны",
+        "failed_processing_toast": "Не удалось обработать {error}",
+        "select_attachments_title": "Выберите вложения для загрузки",
+        "download_started_toast": "Загрузка началась",
+        "dash_dialog": {
+            "title": "Скачать тире медиа",
+            "download_all": "Скачать все",
+            "segment_text": "Сегмент {from} – {to}"
+        }
+    },
+    "profile_info": {
+        "display_name": "Отображаемое имя",
+        "added_date": "Дата добавления",
+        "birthday": "День рождения: {месяц} {день}",
+        "hidden_birthday": "День рождения: Скрытый",
+        "snapchat_plus_state": {
+            "subscribed": "Подписан",
+            "not_subscribed": "Не подписан"
+        },
+        "friendship": "Дружба",
+        "add_source": "Добавить источник",
+        "snapchat_plus": "Снапчат Плюс",
+        "first_created_username": "Первое созданное имя пользователя",
+        "mutable_username": "Изменяемое имя пользователя",
+        "title": "Информация о профиле"
+    },
+    "friendship_link_type": {
+        "following": "Следующий",
+        "suggested": "Предложенный",
+        "incoming": "Входящий",
+        "incoming_follower": "Входящий подписчик",
+        "mutual": "Взаимный",
+        "outgoing": "Исходящий",
+        "blocked": "Заблокировано",
+        "deleted": "Удалено"
+    },
+    "bulk_messaging_action": {
+        "choose_action_title": "Выберите действие",
+        "progress_status": "Обработка {index} из {total}",
+        "confirmation_dialog": {
+            "message": "Это повлияет на всех выбранных друзей. Это действие не может быть отменено.",
+            "title": "Вы уверены?"
+        },
+        "actions": {
+            "clear_conversations": "Очистить разговоры",
+            "remove_friends": "Удалить друзей"
+        },
+        "selection_dialog_continue_button": "Продолжать"
+    },
+    "better_notifications": {
+        "button": {
+            "download": "Скачать",
+            "reply": "Ответить",
+            "mark_as_read": "Пометить, как прочитанное"
+        }
+    },
+    "profile_picture_downloader": {
+        "button": "Загрузить изображение профиля",
+        "background_option": "Фон",
+        "title": "Загружает изображение профиля",
+        "avatar_option": "Аватар"
+    },
+    "mark_as_seen": {
+        "seen_toast": "Отмечено как замеченное!",
+        "unseen_toast": "Помечено как невидимое!",
+        "already_seen_toast": "Уже отмечено как просмотренное!",
+        "already_unseen_toast": "Уже отмечено как невидимое!",
+        "no_unseen_snaps_toast": "Нет непросмотренных Snap!"
+    },
+    "streaks_reminder": {
+        "notification_text": "Вы потеряете свою серию с {friend} через {hoursLeft} ч",
+        "notification_title": "Полосы"
+    },
+    "content_type": {
+        "STICKER": "Стикер",
+        "NOTE": "Голосове сообщение",
+        "STATUS": "Статус",
+        "LOCATION": "локация",
+        "EXTERNAL_MEDIA": "Внешние носитель",
+        "STATUS_SAVE_TO_CAMERA_ROLL": "Сохранено в Галерею",
+        "STATUS_CONVERSATION_CAPTURE_SCREENSHOT": "Снимок экрана",
+        "STATUS_CONVERSATION_CAPTURE_RECORD": "Запись экрана",
+        "STATUS_CALL_MISSED_VIDEO": "Пропущенный видеовызов",
+        "CREATIVE_TOOL_ITEM": "Креативный элемент",
+        "FAMILY_CENTER_INVITE": "Приглашение в Центр семьи",
+        "FAMILY_CENTER_LEAVE": "Покинуть Центр семьи",
+        "STATUS_COUNTDOWN": "Обратный отсчёт",
+        "FAMILY_CENTER_ACCEPT": "Принятие приглашения в Центр семьи",
+        "STATUS_PLUS_GIFT": "Статус Plus подарок",
+        "TINY_SNAP": "Маленький Snap",
+        "MAP_REACTION": "Реакция на карту",
+        "LIVE_LOCATION_SHARE": "Поделиться местоположением в реальном времени",
+        "STATUS_CALL_MISSED_AUDIO": "Пропущенный аудиовызов",
+        "CHAT": "Чат",
+        "SNAP": "Snap"
+    },
+    "media_download_source": {
+        "pending": "В ожидании",
+        "merged": "Объединённый",
+        "chat_media": "Медиа в чате",
+        "story": "История",
+        "none": "Ничего",
+        "public_story": "Публичная история",
+        "story_logger": "Журнал историй",
+        "message_logger": "Журнал сообщений",
+        "voice_call": "Голосовой вызов",
+        "profile_picture": "Аватар",
+        "spotlight": "Spotlight"
+    },
+    "opera_context_menu": {
+        "media_size": "Размер медиа: {size}",
+        "download": "Скачать медиа",
+        "sent_at": "Отправлено {date}",
+        "created_at": "Создано {date}",
+        "expires_at": "Истекает {date}",
+        "media_duration": "Продолжительность медиа: {duration} мс",
+        "show_debug_info": "Показать отладочную информацию"
+    },
+    "friend_menu_option": {
+        "mark_stories_as_seen_locally": "Отметить истории как просмотренные локально",
+        "preview": "Предварительный просмотр",
+        "mark_snaps_as_seen": "Отметить снэпы как просмотренные",
+        "stealth_mode": "Режим невидимки",
+        "auto_download_blacklist": "Черный список автозагрузки",
+        "anti_auto_save": "Анти-автосохранение"
+    },
+    "chat_action_menu": {
+        "preview_button": "Предпросмотр",
+        "download_button": "Скачать",
+        "delete_logged_message_button": "Удалить созраненные сообщения",
+        "convert_message": "Преобразовать сообщение",
+        "edit_message": "Редактировать сообщение"
+    },
+    "gallery_media_send_override": {
+        "multiple_media_toast": "Вы можете отправить только одно медиа за раз"
+    },
+    "modal_option": {
+        "close": "Закрыть",
+        "profile_info": "Информация о профиле"
+    },
+    "biometric_auth": {
+        "title": "Разблокировать Snapchat",
+        "subtitle": "Пожалуйста, авторизуйтесь, чтобы разблокировать Snapchat",
+        "unlock_button": "Разблокировать"
+    },
+    "auto_open_snaps": {
+        "title": "Автоматическое открытие Снапов",
+        "notification_content": "Открыто {count} Снапов"
+    },
+    "friend_mutation_observer": {
+        "birthday_changed": "{username} изменил свой день рождения с {oldBirthday} на {newBirthday}",
+        "bitmoji_avatar_changed": "{username} изменил свой аватар Bitmoji",
+        "bitmoji_scene_changed": "{username} изменил свою сцену Bitmoji",
+        "bitmoji_selfie_changed": "{username} изменил свою битмоджи-селфи",
+        "notification_channel_name": "Наблюдатель за изменениями в друзьях",
+        "friend_removed": "{username} удалил вас из друзей",
+        "birthday_removed": "{username} удалил свой день рождения ({birthday})",
+        "birthday_added": "{username} добавил свой день рождения ({birthday})",
+        "bitmoji_background_changed": "{username} изменил свой фон Bitmoji"
+    }
+}
