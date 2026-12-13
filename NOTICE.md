@@ -1,19 +1,33 @@
-# Provenance de Luna Snap 0.1.0
+# Crédits et licences
 
-**Sources adaptées le 13 décembre 2026 pour Luna Snap par Nagaraaa.**
+Luna Snap 0.1.0 est un fork indépendant de [SE Extended](https://github.com/bocajthomas/SE-Extended), issu de [SnapEnhance](https://github.com/rhunk/SnapEnhance). Le projet n’est pas affilié à Snap Inc.
 
-Les auteurs de SnapEnhance, de SE Extended et des contributions ultérieures conservent leurs droits sur les éléments repris. La référence du fork est [Hellman6669/SE-Extended, révision 692e17bea37a8040496dfdb7a4c293fc427cf28e](https://github.com/Hellman6669/SE-Extended/tree/692e17bea37a8040496dfdb7a4c293fc427cf28e). Ce dépôt contient une copie indépendante des sources retenues. Il ne reprend pas les clés, les procédures de publication, les captures, la police embarquée ou les binaires de reconditionnement de l'amont.
+Le 13 décembre 2026, Nagaraaa a adapté les sources de [Hellman6669/SE-Extended du 12 avril 2025](https://github.com/Hellman6669/SE-Extended/tree/692e17bea37a8040496dfdb7a4c293fc427cf28e). Les auteurs et contributeurs d’origine conservent leurs droits sur les éléments repris.
 
-## Changements par composant
+## Modifications de Luna Snap
 
-| Composant | Changements de cette édition |
+| Composant | Changements |
 | --- | --- |
-| Application | Nouvel identifiant, icône, accueil, palette, libellés, approbation des scripts et restrictions de partage. |
-| Core | Sélections contrôlées avant confirmation, retrait de services et fonctions sensibles, arrêt du chargement de code natif distant, écoute média limitée à la boucle locale. |
-| Common | Filtrage des options non prises en charge, validation des en-têtes de script et mise à jour des interfaces partagées. |
-| Manager | Remplacement du gestionnaire d'installation par une vérification hors ligne via Android apksig. |
-| Construction | Android Gradle Plugin 8.7.3, Kotlin et compilateur Compose 2.1.21, SDK 35, versions fixées dans le catalogue et tests JVM locaux. |
+| Application | Nouvel identifiant Android, icône, accueil et thèmes. Partage de fichiers restreint et autorisation des scripts par empreinte. |
+| Core | Contrôle des sélections avant confirmation et traitement des médias sur la boucle locale. |
+| Common | Filtrage des options et validation des en-têtes de scripts. |
+| Manager | Vérification hors ligne des certificats avec Android apksig, en remplacement de l’installation d’APK. |
+| Compilation | Android Gradle Plugin 8.7.3, Kotlin et compilateur Compose 2.1.21, SDK 35 et tests JVM. |
 
-Le [catalogue](gradle/libs.versions.toml) répertorie les dépendances. Le projet utilise la [distribution communautaire de FFmpegKit](https://github.com/ffmpegkit-maintained/ffmpeg) à la place du [projet d'origine arrêté](https://github.com/arthenica/ffmpeg-kit). L'API Xposed est une dépendance de compilation. L'archive du wrapper Gradle est conservée pour amorcer la compilation et correspond à [l'empreinte officielle](https://gradle.org/release-checksums/).
+### Différences avec SE Extended
 
-Les fichiers issus d'Android Open Source Project conservent leur licence. Les mentions d'origine de l'utilitaire de décompression JavaScript restent dans son en-tête. Les dépendances tierces restent soumises à leurs licences respectives. Aucune distribution d'APK n'accompagne ce dépôt.
+Luna Snap ne reprend pas les réglages ni les données d’une installation précédente. Le moteur natif, son chargement distant et Composer ont été retirés. Certaines options liées à ce moteur restent visibles mais inactives.
+
+Cette édition exclut le reconditionnement d’APK, le transfert de comptes, le suivi d’activité des contacts, l’enregistrement d’appels et le contournement du verrou privé.
+
+Les clés, les procédures de publication, les captures, la police embarquée et les binaires de reconditionnement du projet d’origine restent hors du dépôt.
+
+## Licences
+
+- Luna Snap est distribué sous [GPL v3](LICENSE).
+- Les fichiers Android Open Source Project conservent leur [licence d’origine](LICENSE.google-aosp).
+- [rawinflate.js](core/src/main/assets/web/rawinflate.js) conserve les mentions de Masanao Izumo dans son en-tête.
+
+Les bibliothèques du [catalogue Gradle](gradle/libs.versions.toml) conservent leurs licences respectives. Le projet utilise la [version communautaire de FFmpegKit](https://github.com/ffmpegkit-maintained/ffmpeg) depuis l’arrêt du [projet d’origine](https://github.com/arthenica/ffmpeg-kit). L’API Xposed intervient à la compilation.
+
+Le [wrapper Gradle](gradle/wrapper/gradle-wrapper.properties) vérifie le téléchargement à partir de l’[empreinte officielle](https://gradle.org/release-checksums/).

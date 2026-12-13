@@ -1,19 +1,37 @@
-# Sécurité de Luna Snap
+# Sécurité
+
+## Signaler une faille
+
+Utilise le signalement privé de GitHub s’il est disponible dans l’onglet **Security**. Indique la version de Luna Snap, le composant touché, l’impact et les étapes pour reproduire le problème avec des données fictives.
+
+Évite les tickets publics pour les failles. Ne joins ni clés, ni données personnelles, ni journaux complets, ni APK.
+
+## Compte Snapchat
+
+[Snapchat classe les émulateurs, SnapEnhance et SE Extended parmi les outils non autorisés](https://help.snapchat.com/hc/fr-fr/articles/7012343686932-Puis-je-utiliser-des-applications-et-modules-tiers-avec-Snapchat). Un compte peut être bloqué, même s’il sert uniquement aux tests.
+
+## Sélection d’amis
+
+Si un filtre masque un ami sélectionné, Luna Snap bloque la confirmation. Modifier la sélection annule la confirmation précédente.
 
 ## Scripts locaux
 
-Un script est du code exécutable. N'autorise qu'un fichier que tu as lu et dont tu connais la provenance. Les permissions déclarées dans l'en-tête sont informatives. Elles ne constituent pas une sandbox.
+**Un script peut accéder aux données de l’application et au réseau.** Les permissions de son en-tête sont indicatives. Lis le code avant de l’autoriser.
 
-La lecture des métadonnées n'évalue pas le JavaScript. Le choix du fichier local et l'approbation de son empreinte sont distincts. Les scripts sont limités à 1 Mio. Le chargement relit le fichier en mémoire, vérifie son empreinte puis transmet les mêmes octets au moteur. Un changement du fichier invalide le prochain chargement. Cela ne peut pas annuler les effets d'un code déjà exécuté.
+Luna Snap lit l’en-tête sans exécuter le script. À chaque chargement, elle vérifie l’empreinte SHA-256 du fichier avant de transmettre le contenu vérifié à [Rhino 1.7.15.1](https://github.com/mozilla/rhino/security/advisories/GHSA-3w8q-xq97-5j7x).
 
-L'import de JavaScript par URL et la mise à jour automatique de code natif ont été écartés. Le moteur JavaScript est [Rhino 1.7.15.1](https://github.com/mozilla/rhino/security/advisories/GHSA-3w8q-xq97-5j7x). Ce correctif ciblé ne garantit pas l'absence d'autres défauts dans les dépendances.
+- Seuls les fichiers locaux de 1 Mio maximum sont acceptés.
+- Si le contenu change, tu dois autoriser à nouveau le script.
+- Révoquer l’accès ne peut pas annuler les effets d’un script déjà exécuté.
 
 ## Fichiers et réseau
 
-La sauvegarde Android est désactivée. Le partage de prévisualisations passe par un sous-dossier privé du cache et une autorisation temporaire de lecture. L'application interdit le trafic HTTP en clair vers l'extérieur dans sa configuration réseau Android. L'unique exception déclarée concerne la boucle locale IPv4 pour le traitement des médias. Le processus d'une application hôte peut avoir ses propres règles réseau.
+La sauvegarde Android est désactivée. Les aperçus partagés proviennent d’un dossier privé du cache, avec un accès temporaire en lecture.
 
-Le gestionnaire séparé ne demande ni Internet, ni installation, ni suppression de paquets. Une signature mathématiquement valide ne prouve pas l'identité de l'éditeur. Compare l'empreinte du certificat à une référence indépendante. La première version du gestionnaire accepte un seul signataire et un fichier de 256 Mio maximum.
+La [configuration réseau](app/src/main/res/xml/luna_network.xml) bloque le HTTP en clair, sauf vers `127.0.0.1` pour le traitement des médias. L’application hôte applique ses propres règles.
 
-## Signaler un problème
+## Luna Snap Manager
 
-Ne publie ni données personnelles, ni journaux complets, ni clés, ni fichiers d'installation. Utilise le canal privé de signalement de sécurité du dépôt s'il est disponible. Un rapport utile précise la version, le composant et l'impact observé en utilisant des données fictives.
+Le gestionnaire vérifie hors ligne les APK de 256 Mio maximum avec un seul signataire. Il ne demande aucun accès à Internet et ne peut ni installer ni désinstaller d’application.
+
+Compare l’empreinte SHA-256 du certificat à celle publiée par l’éditeur. Une signature valide ne suffit pas à identifier l’auteur du fichier.
