@@ -107,6 +107,7 @@ class SnapEnhance {
                 hookMainActivity("onPause") {
                     appContext.bridgeClient.closeOverlay()
                     appContext.isMainActivityPaused = true
+                    appContext.inAppOverlay.dock.refresh()
                 }
 
                 hookMainActivity("onNewIntent") { param ->
@@ -118,6 +119,7 @@ class SnapEnhance {
                         appContext.isMainActivityPaused = false
                         }) {
                         appContext.reloadConfig()
+                        appContext.inAppOverlay.dock.refresh()
                         appContext.executeAsync {
                             syncRemote()
                         }
@@ -195,6 +197,7 @@ class SnapEnhance {
                 override fun onConfigChanged() {
                     appContext.log.verbose("onConfigChanged")
                     appContext.reloadConfig()
+                    appContext.runOnUiThread { appContext.inAppOverlay.dock.refresh() }
                 }
 
                 override fun onRestartRequired() {

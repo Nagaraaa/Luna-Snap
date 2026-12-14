@@ -46,9 +46,12 @@ private fun ModeArt(value: String) {
 @Composable
 fun SendMenu(
     text: (String) -> String, mode: String, duration: Float, onMode: (String) -> Unit,
-    onDuration: (Float) -> Unit, onCancel: () -> Unit, onSend: () -> Unit
+    onDuration: (Float) -> Unit, onCancel: () -> Unit, onSend: () -> Unit,
+    rememberChoice: Boolean? = null, onRemember: (Boolean) -> Unit = {},
+    editing: Boolean = false, preview: (@Composable () -> Unit)? = null
 ) {
-    LunaPanel(text("luna_menu.send")) {
+    LunaPanel(text(if (editing) "luna_menu.choice" else "luna_menu.send")) {
+        preview?.invoke()
         Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("ORIGINAL", "SNAP", "NOTE").forEach { value ->
                 val selected = mode == value || (value == "SNAP" && isSnap(mode))
@@ -96,12 +99,40 @@ fun SendMenu(
                             .padding(horizontal = 11.dp, vertical = 4.dp), color = Night.lilac,
                             fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
                     }
+                    if (!saveable) {
+                        Row(Modifier.fillMaxWidth().padding(top = 5.dp).selectableGroup(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf(3, 5, 10, 11).forEach { seconds ->
+                                val selected = durationMillis(duration) == durationMillis(seconds.toFloat())
+                                val title = if (seconds == 11) "∞" else "$seconds s"
+                                val labelText = if (seconds == 11) text("send_override_dialog.unlimited_duration") else title
+                                Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(13.dp))
+                                    .background(if (selected) Night.lilac else Night.ink.copy(.72f))
+                                    .selectable(selected, role = Role.RadioButton) { onDuration(seconds.toFloat()) }
+                                    .semantics { contentDescription = labelText }, contentAlignment = Alignment.Center) {
+                                    Text(title, Modifier.clearAndSetSemantics {}, fontSize = if (seconds == 11) 21.sp else 14.sp,
+                                        fontWeight = FontWeight.SemiBold, color = if (selected) Night.ink else Night.snow)
+                                }
+                            }
+                        }
+                    }
                     Slider(value = duration, onValueChange = onDuration, enabled = !saveable,
                         valueRange = -2f..11f, modifier = Modifier.fillMaxWidth().semantics {
                             contentDescription = label
                             stateDescription = shown
                         })
                 }
+            }
+        }
+        if (rememberChoice != null) {
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                .toggleable(rememberChoice, role = Role.Switch, onValueChange = onRemember)
+                .padding(start = 11.dp, end = 5.dp).heightIn(min = 48.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(if (rememberChoice) Icons.Rounded.Star else Icons.Rounded.StarOutline, null,
+                    Modifier.size(21.dp), tint = if (rememberChoice) Night.mint else Night.muted)
+                Text(text("luna_menu.save_choice"), Modifier.weight(1f), color = Night.snow, fontSize = 14.sp)
+                Switch(checked = rememberChoice, onCheckedChange = null)
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -111,8 +142,8 @@ fun SendMenu(
                 Text(text("button.cancel"), color = Night.snow, fontSize = 15.sp)
             }
             Button(onClick = onSend, modifier = Modifier.weight(1.31f).heightIn(min = 50.dp), contentPadding = pad) {
-                Icon(Icons.AutoMirrored.Rounded.Send, null, Modifier.size(18.dp))
-                Text(text("button.send"), Modifier.padding(start = 8.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Icon(if (editing) Icons.Rounded.Check else Icons.AutoMirrored.Rounded.Send, null, Modifier.size(18.dp))
+                Text(text(if (editing) "luna_menu.apply" else "button.send"), Modifier.padding(start = 8.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

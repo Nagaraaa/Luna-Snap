@@ -47,6 +47,7 @@ class DisableConfirmationDialogs : Feature("Disable Confirmation Dialogs") {
                 if (event.parent.children().count { it::class.java.name.endsWith("SnapButtonView") } != 0) return@subscribe
 
                 questions.forEach { (key, value) ->
+                    if (context.config.global.protectFriends.get() && key in setOf("remove_friend", "block_friend")) return@forEach
                     if (!disableConfirmationDialogs.contains(key)) return@forEach
 
                     if (value?.matcher(dialogTitle)?.matches() == true) {

@@ -87,8 +87,10 @@ class BulkMessagingAction : AbstractAction() {
     private val betterLocation by lazy { context.feature(BetterLocation::class) }
 
     private fun removeAction(
+        guard: AccountGuard,
         ctx: Context,
         ids: List<String>,
+        friendship: Boolean = false,
         delay: Pair<Long, Long>,
         action: suspend (id: String, setDialogMessage: (String) -> Unit) -> Unit = { _, _ -> }
     ) = context.coroutineScope.launch {
@@ -109,7 +111,8 @@ class BulkMessagingAction : AbstractAction() {
                 .show()
         }
 
-        ids.forEachIndexed { index, id ->
+        for ((index, id) in ids.withIndex()) {
+            if (!context.authorize(guard, friendship)) break
             launch(Dispatchers.Main) {
                 dialog.setTitle(
                     translation.format("progress_status", "index" to (index + 1).toString(), "total" to ids.size.toString())
@@ -200,7 +203,7 @@ class BulkMessagingAction : AbstractAction() {
 
     @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
     @Composable
-    private fun BulkMessagingDialog() {
+    private fun BulkMessagingDialog(guard: AccountGuard) {
         val coroutineScope = rememberCoroutineScope()
         var sortBy by remember { mutableStateOf(SortBy.USERNAME) }
         var filter by remember { mutableStateOf(Filter.REMOVED_ME) }
@@ -514,8 +517,8 @@ class BulkMessagingAction : AbstractAction() {
                     onConfirm = {
                         // Compare again on the UI thread immediately before dispatch.
                         pending = null
-                        if (review() == approved) action()
-                        else context.shortToast("Sélection modifiée. Vérifie les noms.")
+                        if (review() != approved) context.shortToast("Sélection modifiée. Vérifie les noms.")
+                        else if (context.authorize(guard)) action()
                         action = {}
                     },
                     onCancel = { pending = null; action = {} }
@@ -532,7 +535,7 @@ class BulkMessagingAction : AbstractAction() {
                         }, onError = { error ->
                             context.shortToast("Failed to fetch conversations: $error")
                         }, onSuccess = { conversations ->
-                            removeAction(ctx, conversations.map { it.second }.distinct(), delay = 10L to 40L) { conversationId, setDialogMessage ->
+                            removeAction(guard, ctx, conversations.map { it.second }.distinct(), delay = 10L to 40L) { conversationId, setDialogMessage ->
                                 cleanConversation(
                                     conversationId, setDialogMessage
                                 )
@@ -541,23 +544,26 @@ class BulkMessagingAction : AbstractAction() {
                             }
                         })
                     },
-                    { "Remove " + selectedFriends.size + " friends" } to {
-                        removeAction(ctx, selectedFriends.toList().also {
+                    { "Remove " + selectedFriends.size + " friends" } to remove@{
+                        if (!context.authorize(guard, friendship = true)) return@remove
+                        removeAction(guard, ctx, selectedFriends.toList().also {
                             selectedFriends.clear()
-                        }, delay = 500L to 1200L) { userId, _ -> removeFriend(userId) }.invokeOnCompletion {
+                        }, friendship = true, delay = 500L to 1200L) { userId, _ -> removeFriend(userId) }.invokeOnCompletion {
                             coroutineScope.launch { refreshList() }
                         }
                     },
-                    { "Clean " + selectedFriends.size + " conversations and remove " + selectedFriends.size + " friends" } to {
+                    { "Clean " + selectedFriends.size + " conversations and remove " + selectedFriends.size + " friends" } to combined@{
+                        if (!context.authorize(guard, friendship = true)) return@combined
                         context.feature(Messaging::class).conversationManager?.getOneOnOneConversationIds(selectedFriends.toList().also {
                             selectedFriends.clear()
                         }, onError = { error ->
                             context.shortToast("Failed to fetch conversations: $error")
                         }, onSuccess = { conversations ->
-                            removeAction(ctx, conversations.map { it.second }.distinct(), delay = 500L to 1200L) { conversationId, setDialogMessage ->
+                            removeAction(guard, ctx, conversations.map { it.second }.distinct(), friendship = true, delay = 500L to 1200L) { conversationId, setDialogMessage ->
                                 cleanConversation(
                                     conversationId, setDialogMessage
                                 )
+                                if (!context.authorize(guard, friendship = true)) return@removeAction
                                 removeFriend(conversations.firstOrNull { it.second == conversationId }?.first ?: return@removeAction)
                             }.invokeOnCompletion {
                                 coroutineScope.launch { refreshList() }
@@ -612,8 +618,10 @@ class BulkMessagingAction : AbstractAction() {
 
     override fun run() {
         context.coroutineScope.launch(Dispatchers.Main) {
-            createComposeAlertDialog(context.mainActivity!!) {
-                BulkMessagingDialog()
+            val guard = AccountGuard(context.activeAccount())
+            if (!context.authorize(guard)) return@launch
+            createComposeAlertDialog(context.mainActivity ?: return@launch) {
+                BulkMessagingDialog(guard)
             }.apply {
                 setCanceledOnTouchOutside(false)
                 show()

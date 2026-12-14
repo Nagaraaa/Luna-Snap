@@ -1,6 +1,9 @@
 package me.rhunk.snapenhance.core.features.impl.experiments
 
 import android.app.Activity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Canvas
@@ -40,6 +43,8 @@ import kotlin.random.Random
 
 class AppLock : Feature("AppLock") {
     private var isUnlockRequested = false
+    internal var menusLocked by mutableStateOf(false)
+        private set
 
     private val rootContentView get() = context.mainActivity!!.findViewById<FrameLayout>(android.R.id.content)
     private val requestCode = Random.nextInt(100, 65535)
@@ -61,6 +66,7 @@ class AppLock : Feature("AppLock") {
     }
 
     private fun lock(prompt: Boolean = true) {
+        menusLocked = true
         isUnlockRequested = true
         hideRootView()
 
@@ -110,6 +116,7 @@ class AppLock : Feature("AppLock") {
     }
 
     private fun unlock() {
+        menusLocked = false
         rootContentView.apply {
             removeForegroundDrawable("locked_overlay")
             children().forEach { it.visibility = View.VISIBLE }

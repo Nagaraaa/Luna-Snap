@@ -40,6 +40,11 @@ fun ConfigContainer.readSettings(json: JsonObject, version: Long?, importing: Bo
                 continue
             }
             val decoded = key.decode(raw, property.defaultValues.orEmpty())
+            if (importing && key.name == "protect_friends" && decoded == false) {
+                // A portable profile must not unlock local friend actions.
+                adjusted++
+                continue
+            }
             if (importing && key.name == "disable_confirmation_dialogs" && decoded is List<*>) {
                 val safe = decoded.filterIsInstance<String>().filterNot { it in protectedPrompts }.toMutableList()
                 if (safe.size != decoded.size) adjusted++

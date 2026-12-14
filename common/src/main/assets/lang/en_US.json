@@ -553,6 +553,10 @@
                         "name": "Custom Friend Feed Label",
                         "description": "Changes the page label on the friend feed"
                     },
+                    "luna_dock": {
+                        "name": "Luna Dock",
+                        "description": "Floating shortcuts in Snapchat."
+                    },
                     "friend_feed_menu_buttons": {
                         "name": "Friend Feed Menu Buttons",
                         "description": "Select which buttons to show in the Friend Feed Menu"
@@ -826,6 +830,10 @@
                                 "description": "Sets a custom image upload format\nSelect a lossless format (like PNG) for the best quality"
                             }
                         }
+                    },
+                    "protect_friends": {
+                        "name": "Protect friends",
+                        "description": "Block friend changes through Luna. Keep removal and blocking prompts."
                     },
                     "disable_confirmation_dialogs": {
                         "name": "Disable Confirmation Dialogs",
@@ -1790,6 +1798,26 @@
         "sigColorStoryRingDiscoverTabThumbnailStoryRing": "Story Ring Discover Tab Thumbnail Story Ring Color"
     },
     "luna_menu": {
+        "dock": "Luna Dock",
+        "shortcuts": "Shortcuts",
+        "hide": "Hide for this session",
+        "gallery": "Gallery",
+        "features": "Features",
+        "diagnostic": "Diagnostics",
+        "profiles": "Profiles",
+        "pin": "Pin",
+        "unpin": "Unpin",
+        "save_choice": "Remember for this chat",
+        "choice": "Chat preset",
+        "apply": "Apply",
+        "recipient": "This chat",
+        "recipients": "destinations",
+        "locked": "Friend changes locked in Luna",
+        "changed": "Account or destination changed. Action cancelled.",
+        "edit_dock": "Customize",
+        "done": "Done",
+        "media": "Media preview",
+        "preset_error": "Preset not saved",
         "send": "Send as",
         "ORIGINAL": "Chat",
         "SNAP": "Snap",

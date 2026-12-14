@@ -1,12 +1,20 @@
 package me.rhunk.snapenhance.core.features.impl.messaging
 
-import me.rhunk.snapenhance.core.ui.menu.luna.SendMenu
+import me.rhunk.snapenhance.core.ui.menu.luna.GalleryMenuState
+import me.rhunk.snapenhance.core.action.impl.activeAccount
+import me.rhunk.snapenhance.core.ui.menu.luna.Audience
+import me.rhunk.snapenhance.core.ui.menu.luna.MenuStorage
+import me.rhunk.snapenhance.core.ui.menu.luna.SendDecision
+import me.rhunk.snapenhance.core.ui.menu.luna.SendPreview
+import me.rhunk.snapenhance.core.ui.menu.luna.SendReview
+import me.rhunk.snapenhance.core.ui.menu.luna.menusLocked
+import androidx.compose.runtime.SideEffect
+import me.rhunk.snapenhance.core.ui.menu.luna.previewUri
 import me.rhunk.snapenhance.core.ui.menu.luna.selectedDuration
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.runtime.*
 import me.rhunk.snapenhance.common.data.ContentType
-import me.rhunk.snapenhance.common.ui.createComposeAlertDialog
+import me.rhunk.snapenhance.common.ui.createChoiceDialog
 import me.rhunk.snapenhance.common.util.protobuf.ProtoEditor
 import me.rhunk.snapenhance.common.util.protobuf.ProtoReader
 import me.rhunk.snapenhance.common.util.protobuf.ProtoWriter
@@ -21,17 +29,15 @@ import java.util.Locale
 
 
 class SendOverride : Feature("Send Override") {
-    private var selectedType by mutableStateOf("SNAP")
-    private var customDuration by mutableFloatStateOf(10f)
-
     override fun init() {
         val stripMediaMetadata = context.config.messaging.stripMediaMetadata.get()
         var postSavePolicy: Int? = null
 
-        val configOverrideType = context.config.messaging.galleryMediaSendOverride.getNullable()
-        if (configOverrideType == null && stripMediaMetadata.isEmpty()) return
+        // Register once. Settings reloads replace the root without rebuilding the features.
+        val menu = GalleryMenuState { context.config }
 
         context.event.subscribe(MediaUploadEvent::class) { event ->
+            if (!menu.needsUploadListener(stripMediaMetadata.isNotEmpty())) return@subscribe
             ProtoReader(event.localMessageContent.content!!).followPath(11, 5)?.let { snapDocPlayback ->
                 event.onMediaUploaded { result ->
                     result.messageContent.content = ProtoEditor(result.messageContent.content!!).apply {
@@ -110,9 +116,8 @@ class SendOverride : Feature("Send Override") {
             }
         }
 
-        if (configOverrideType == null) return
-
         context.event.subscribe(NativeUnaryCallEvent::class) { event ->
+            if (postSavePolicy == null || menu.mode() == null) return@subscribe
             if (event.uri != "/messagingcoreservice.MessagingCoreService/CreateContentMessage") return@subscribe
             postSavePolicy?.let { savePolicy ->
                 context.log.verbose("postSavePolicy=$savePolicy")
@@ -134,6 +139,7 @@ class SendOverride : Feature("Send Override") {
 
         context.event.subscribe(SendMessageWithContentEvent::class) { event ->
             postSavePolicy = null
+            val configOverrideType = menu.mode() ?: return@subscribe
             if (event.destinations.stories?.isNotEmpty() == true && event.destinations.conversations?.isEmpty() == true) return@subscribe
             val localMessageContent = event.messageContent
             //prevent story replies
@@ -217,30 +223,71 @@ class SendOverride : Feature("Send Override") {
                 return true
             }
 
-            if (configOverrideType != "always_ask") {
+            if (configOverrideType != GalleryMenuState.ASK) {
                 if (sendMedia(configOverrideType, 10)) {
                     event.invokeOriginal()
                 }
                 return@subscribe
             }
 
+            fun audience() = runCatching {
+                val targets = event.destinations
+                Audience(context.activeAccount(), targets.conversations.orEmpty().map { it.toString() },
+                    targets.stories.orEmpty().size, targets.mPhoneNumbers.orEmpty().size)
+            }.getOrNull()
+            val recipients = audience()
+            val decision = SendDecision(recipients)
             context.runOnUiThread {
-                createComposeAlertDialog(context.mainActivity!!) { alertDialog ->
-                    SendMenu(
-                        text = context.translation::get,
-                        mode = selectedType,
-                        duration = customDuration,
-                        onMode = { selectedType = it },
-                        onDuration = { customDuration = it },
-                        onCancel = { alertDialog.dismiss() },
-                        onSend = {
-                            alertDialog.dismiss()
-                            if (sendMedia(selectedType, selectedDuration(selectedType, customDuration))) {
-                                event.invokeOriginal()
+                val activity = context.mainActivity
+                if (activity == null || activity.isFinishing || activity.isDestroyed) {
+                    context.log.warn("Gallery dialog unavailable: no active window")
+                    context.shortToast(if (context.getConfigLocale().startsWith("fr"))
+                        "Envoi annulé · Menu indisponible" else "Send cancelled · Menu unavailable")
+                    return@runOnUiThread
+                }
+                val storage = runCatching { MenuStorage(activity) }.getOrNull()
+                val key = recipients?.key
+                val initial = storage?.read(key)
+                val thumbnail = runCatching { previewUri(localMessageContent.localMediaReferences) }.getOrNull()
+                createChoiceDialog(activity) { alertDialog ->
+                    if (context.menusLocked()) {
+                        SideEffect { decision.cancel(); alertDialog.dismiss() }
+                        return@createChoiceDialog
+                    }
+                    SendReview(
+                        text = context.translation::get, initial = initial,
+                        canRemember = storage != null && key != null,
+                        preview = {
+                            SendPreview(context.translation::get, recipients?.count ?: 0, thumbnail) {
+                                recipients?.chat?.let { chat ->
+                                    context.database.getFeedEntryByConversationId(chat)?.let { entry ->
+                                        entry.feedDisplayName ?: entry.friendDisplayName ?: entry.friendDisplayUsername
+                                    }
+                                }
+                            }
+                        },
+                        onCancel = { decision.cancel(); alertDialog.dismiss() },
+                        confirm = { choice, keep ->
+                            if (context.menusLocked() || !decision.confirm(audience()) || context.mainActivity !== activity ||
+                                activity.isFinishing || activity.isDestroyed || menu.mode() != GalleryMenuState.ASK) {
+                                alertDialog.dismiss()
+                                context.shortToast(context.translation["luna_menu.changed"])
+                            } else {
+                                alertDialog.dismiss()
+                                if (sendMedia(choice.mode, selectedDuration(choice.mode, choice.duration))) {
+                                    event.invokeOriginal()
+                                    if (keep || initial != null) {
+                                        runCatching { storage?.save(key, choice.takeIf { keep }) }
+                                            .onFailure { context.shortToast(context.translation["luna_menu.preset_error"]) }
+                                    }
+                                }
                             }
                         }
                     )
-                }.show()
+                }.apply {
+                    setOnCancelListener { decision.cancel() }
+                    show()
+                }
             }
         }
     }

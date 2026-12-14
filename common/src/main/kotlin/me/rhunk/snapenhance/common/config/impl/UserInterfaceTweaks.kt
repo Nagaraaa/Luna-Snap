@@ -26,6 +26,7 @@ class UserInterfaceTweaks : ConfigContainer() {
     ).apply {
         set(mutableListOf("conversation_info"))
     }
+    val lunaDock = boolean("luna_dock") { requireRestart() }
     val autoCloseFriendFeedMenu = boolean("auto_close_friend_feed_menu")
     val customTheme = unique("custom_theme",
         "custom",

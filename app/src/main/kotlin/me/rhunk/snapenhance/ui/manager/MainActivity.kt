@@ -7,6 +7,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import me.rhunk.snapenhance.core.ui.menu.luna.DockLink
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
@@ -22,32 +25,31 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import me.rhunk.snapenhance.RemoteSideContext
+import me.rhunk.snapenhance.common.config.impl.RootConfig
 import me.rhunk.snapenhance.SharedContextHolder
 import me.rhunk.snapenhance.common.ui.AppMaterialTheme
+
+internal class ManagerBindings(private val root: RootConfig, private val locale: String) {
+    fun matches(current: RootConfig, language: String) = root === current && locale == language
+}
 
 class MainActivity : ComponentActivity() {
     private lateinit var navController: NavHostController
     private lateinit var managerContext: RemoteSideContext
-    private lateinit var displayedLocale: String
+    private lateinit var bindings: ManagerBindings
 
     override fun onResume() {
         super.onResume()
         managerContext.activity = this
-        // Setup shares the context. Rebuild routes that cached translated labels in the old locale.
-        if (displayedLocale != managerContext.translation.userLocale) recreate()
+        // Setup may replace the whole settings tree, even when the language stays the same.
+        if (!bindings.matches(managerContext.config.root, managerContext.translation.userLocale)) recreate()
     }
+
+    private var requestedRoute by mutableStateOf<String?>(null)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (::navController.isInitialized.not()) return
-        intent.getStringExtra("route")?.let { route ->
-            navController.popBackStack()
-            navController.navigate(route) {
-                popUpTo(navController.graph.findStartDestination().id){
-                    inclusive = true
-                }
-            }
-        }
+        DockLink.acceptedRoute(intent.getStringExtra("route"))?.let { requestedRoute = it }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,7 +60,8 @@ class MainActivity : ComponentActivity() {
             if (!config.needsRecovery) checkForRequirements()
         }
 
-        displayedLocale = managerContext.translation.userLocale
+        bindings = ManagerBindings(managerContext.config.root, managerContext.translation.userLocale)
+        if (savedInstanceState == null) requestedRoute = DockLink.acceptedRoute(intent.getStringExtra("route"))
         val routes = Routes(managerContext)
         routes.getRoutes().forEach { it.init() }
 
@@ -69,11 +72,6 @@ class MainActivity : ComponentActivity() {
                     it.navController = navController
                 })
             }
-            val startDestination = remember {
-                if (managerContext.config.needsRecovery) routes.home.routeInfo.id
-                else intent.getStringExtra("route") ?: routes.home.routeInfo.id
-            }
-
             LunaMaterial(managerContext) {
                 Scaffold(
                     modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(
@@ -84,10 +82,20 @@ class MainActivity : ComponentActivity() {
                     bottomBar = { navigation.BottomBar() },
                     floatingActionButton = { navigation.FloatingActionButton() }
                 ) { innerPadding ->
-                    navigation.Content(innerPadding, startDestination)
-                    androidx.compose.runtime.LaunchedEffect(navController) {
-                        if (managerContext.config.needsRecovery && navController.currentDestination?.route != routes.maintenance.routeInfo.id) {
-                            routes.maintenance.navigate()
+                    // Gallery, profiles and diagnostics are children of home, not graph roots.
+                    navigation.Content(innerPadding, routes.home.routeInfo.id)
+                    androidx.compose.runtime.LaunchedEffect(navController, requestedRoute) {
+                        val target = requestedRoute
+                        requestedRoute = null
+                        if (managerContext.config.needsRecovery) {
+                            if (navController.currentDestination?.route != routes.maintenance.routeInfo.id) {
+                                routes.maintenance.navigate()
+                            }
+                        } else if (target != null && target != navController.currentDestination?.route) {
+                            navController.navigate(target) {
+                                popUpTo(navController.graph.findStartDestination().id)
+                                launchSingleTop = true
+                            }
                         }
                     }
                 }

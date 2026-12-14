@@ -166,7 +166,7 @@ class AlertDialogs(
 
     @Composable
     @Suppress("UNCHECKED_CAST")
-    fun UniqueSelectionDialog(property: PropertyPair<*>) {
+    fun UniqueSelectionDialog(property: PropertyPair<*>, onSelected: () -> Unit) {
         val keys = (property.value.defaultValues as List<String>).toMutableList().apply {
             add(0, "null")
         }
@@ -179,11 +179,8 @@ class AlertDialogs(
             keys.forEachIndexed { index, item ->
                 fun select() {
                     selectedValue = item
-                    property.value.setAny(if (index == 0) {
-                        null
-                    } else {
-                        item
-                    })
+                    property.value.setAny(if (index == 0) null else item)
+                    onSelected()
                 }
 
                 Row(

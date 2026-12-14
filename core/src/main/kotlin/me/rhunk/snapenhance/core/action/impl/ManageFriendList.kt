@@ -95,7 +95,7 @@ class ManageFriendList : AbstractAction() {
     private val userIdToSnapchatter = mutableMapOf<String, Snapchatter>()
 
     @Composable
-    private fun ManagerDialog() {
+    private fun ManagerDialog(guard: AccountGuard) {
         val pendingFriendRequests = remember { mutableStateMapOf<String, Job>() }
         var fetchedFriends by remember { mutableStateOf<List<String>?>(null) } // list of uuids
         val coroutineScope = rememberCoroutineScope()
@@ -222,6 +222,7 @@ class ManageFriendList : AbstractAction() {
                                 Button(
                                     enabled = friendLinkType != FriendLinkType.MUTUAL,
                                     onClick = {
+                                        if (!context.authorize(guard, friendship = true)) return@Button
                                         val prevLinkType = fetchLocalLinkType()
                                         if (prevLinkType == FriendLinkType.MUTUAL || pendingFriendRequests[userId]?.isActive == true) return@Button
                                         addFriend(userId)
@@ -257,8 +258,10 @@ class ManageFriendList : AbstractAction() {
 
     override fun run() {
         context.coroutineScope.launch(Dispatchers.Main) {
-            createComposeAlertDialog(context.mainActivity!!) {
-                ManagerDialog()
+            val guard = AccountGuard(context.activeAccount())
+            if (!context.authorize(guard)) return@launch
+            createComposeAlertDialog(context.mainActivity ?: return@launch) {
+                ManagerDialog(guard)
             }.apply {
                 setCanceledOnTouchOutside(false)
                 show()

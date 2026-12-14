@@ -12,6 +12,23 @@ class SettingsImportTest {
     private fun applyJson(raw: String, version: Long? = 223722) =
         config.readSettings(JsonParser.parseString(raw).asJsonObject, version, importing = true)
 
+    @Test fun dockIsOptInAndOlderSettingsKeepTheGuard() {
+        assertFalse(config.userInterface.lunaDock.get())
+        assertTrue(config.global.protectFriends.get())
+        assertEquals(0, applyJson("""{"user_interface":{"properties":{"luna_dock":true}}}"""))
+        assertTrue(config.userInterface.lunaDock.get())
+        assertTrue(config.global.protectFriends.get())
+    }
+
+    @Test fun importedSettingsCannotUnlockFriendChanges() {
+        val json = """{"global":{"properties":{"protect_friends":false}}}"""
+        assertEquals(1, applyJson(json))
+        assertTrue(config.global.protectFriends.get())
+        // An explicit choice in this installation survives a normal settings reload.
+        assertEquals(0, config.readSettings(JsonParser.parseString(json).asJsonObject, 223722))
+        assertFalse(config.global.protectFriends.get())
+    }
+
     @Test fun validSettingsRoundTripWithoutLoss() {
         val defaults = config.toJson()
         val copy = RootConfig()

@@ -450,6 +450,10 @@
                         "name": "Désactive la section Spotlight",
                         "description": "Désactive la page Spotlight"
                     },
+                    "luna_dock": {
+                        "name": "Luna Dock",
+                        "description": "Raccourcis flottants dans Snapchat."
+                    },
                     "friend_feed_menu_buttons": {
                         "name": "Boutons dans le chat d'amis",
                         "description": "Sélectionner les boutons à afficher dans la barre de menu du fil d'amis"
@@ -731,6 +735,10 @@
                     "disable_snap_splitting": {
                         "name": "Désactiver le fractionnement des Snaps",
                         "description": "Empêche les Snaps d'être divisés en plusieurs parties\nLes images que vous envoyez seront transformées en vidéos"
+                    },
+                    "protect_friends": {
+                        "name": "Protéger mes amis",
+                        "description": "Bloque les ajouts et retraits via Luna. Conserve les confirmations de retrait et de blocage."
                     },
                     "disable_confirmation_dialogs": {
                         "name": "Désactiver les fenêtres de confirmation",
@@ -1759,6 +1767,26 @@
         "statusBarForeground": "Couleur de premier plan de la barre d'état"
     },
     "luna_menu": {
+        "dock": "Luna Dock",
+        "shortcuts": "Raccourcis",
+        "hide": "Masquer pour cette session",
+        "gallery": "Galerie",
+        "features": "Fonctions",
+        "diagnostic": "Diagnostic",
+        "profiles": "Profils",
+        "pin": "Épingler",
+        "unpin": "Détacher",
+        "save_choice": "Retenir pour ce chat",
+        "choice": "Réglage du chat",
+        "apply": "Valider",
+        "recipient": "Ce chat",
+        "recipients": "destinations",
+        "locked": "Ajouts et retraits verrouillés dans Luna",
+        "changed": "Compte ou destination modifiés. Action annulée.",
+        "edit_dock": "Personnaliser",
+        "done": "Terminé",
+        "media": "Aperçu du média",
+        "preset_error": "Réglage non enregistré",
         "send": "Mode d’envoi",
         "ORIGINAL": "Chat",
         "SNAP": "Snap",

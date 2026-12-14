@@ -32,7 +32,7 @@ import me.rhunk.snapenhance.common.util.ktx.getTypeArguments
 import me.rhunk.snapenhance.core.event.events.impl.ActivityResultEvent
 import me.rhunk.snapenhance.core.event.events.impl.AddViewEvent
 import me.rhunk.snapenhance.core.features.Feature
-import me.rhunk.snapenhance.common.ui.createComposeAlertDialog
+import me.rhunk.snapenhance.common.ui.createChoiceDialog
 import me.rhunk.snapenhance.core.util.dataBuilder
 import me.rhunk.snapenhance.core.util.hook.HookStage
 import me.rhunk.snapenhance.core.util.hook.hook
@@ -181,7 +181,7 @@ class MediaFilePicker : Feature("Media File Picker") {
                     return@subscribe
                 }
 
-                createComposeAlertDialog(context.mainActivity!!) { dialog ->
+                createChoiceDialog(context.mainActivity!!) { dialog ->
                     VideoMenu(
                         text = context.translation::get,
                         onCancel = { dialog.dismiss() },

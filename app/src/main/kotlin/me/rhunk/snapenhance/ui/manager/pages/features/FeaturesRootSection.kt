@@ -313,7 +313,11 @@ class FeaturesRootSection : Routes.Route() {
                 registerDialogOnClickCallback()
 
                 dialogComposable = {
-                    alertDialogs.UniqueSelectionDialog(property)
+                    alertDialogs.UniqueSelectionDialog(property) {
+                        showDialog = false
+                        editRevision++
+                        saveConfig(flush = true)
+                    }
                 }
 
                 Text(

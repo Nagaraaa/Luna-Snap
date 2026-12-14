@@ -1,6 +1,7 @@
 package me.rhunk.snapenhance.core.ui
 
 import android.app.Activity
+import me.rhunk.snapenhance.core.ui.menu.luna.DockHost
 import android.view.View
 import android.widget.FrameLayout
 import androidx.compose.animation.core.Animatable
@@ -125,12 +126,13 @@ class InAppOverlay(
         var visible by mutableStateOf(false)
     }
 
+    internal val dock = DockHost(context)
     private val toasts = mutableStateListOf<Toast>()
     private val customComposables = mutableStateListOf<CustomComposable>()
 
     @OptIn(ExperimentalFoundationApi::class)
     @Composable
-    private fun OverlayContent() {
+    private fun OverlayContent(activity: Activity) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -192,6 +194,7 @@ class InAppOverlay(
                 }
             }
 
+            dock.Render(activity)
             customComposables.forEach {
                 it()
             }
@@ -206,7 +209,7 @@ class InAppOverlay(
             if (root.findViewWithTag<View>(overlayTag) != null) return@runOnUiThread
             root.addView(createComposeView(activity) {
                 AppMaterialTheme(isDarkTheme = remember { activity.isDarkTheme() }) {
-                    OverlayContent()
+                    OverlayContent(activity)
                 }
             }.apply {
                 tag = overlayTag
@@ -216,6 +219,7 @@ class InAppOverlay(
     }
 
     fun onActivityCreate(activity: Activity) {
+        dock.refresh()
         injectOverlay(activity)
     }
 

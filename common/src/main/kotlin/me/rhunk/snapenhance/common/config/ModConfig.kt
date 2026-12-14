@@ -36,7 +36,7 @@ class ModConfig(
 
     /* Used to notify the bridge client about config changes */
     var configStateListener: ConfigStateListener? = null
-    lateinit var root: RootConfig
+    @Volatile lateinit var root: RootConfig
         private set
 
     val snapchatVersion by lazy {

@@ -89,13 +89,14 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
     @Composable
     fun Refresh() {
         IconButton(onClick = { reload++ }) {
-            Icon(Icons.Rounded.Refresh, words("Actualiser la version", "Refresh version"))
+            Icon(Icons.Rounded.Refresh, words("Actualiser le diagnostic", "Refresh diagnostics"))
         }
     }
 
     @Composable
     fun Content() {
         val installed = context.detectSnapchat(reload)
+        val checks = context.localChecks(reload)
         val locale = context.translation.loadedLocale
         var simulated by rememberSaveable { mutableStateOf<Long?>(null) }
         var choose by remember { mutableStateOf(false) }
@@ -133,7 +134,10 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
                     contentPadding = PaddingValues(18.dp, 8.dp, 18.dp, 28.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item {
-                        Overview(installed, simulated, data) { choose = true }
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Overview(installed, simulated, data) { choose = true }
+                            if (checks != null && simulated == null) AuditCard(checks, data, ::words)
+                        }
                     }
                     item {
                         Filters(data, filter, query, { filter = it }, { query = it })
@@ -337,8 +341,11 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
                             "The setting remains available.")
                     })
                 }
-                if (row.notices.isNotEmpty()) HorizontalDivider()
+                val legacy = LegacyCheck.forPath(row.path)
+                if (legacy != null || row.notices.isNotEmpty()) HorizontalDivider()
+                if (legacy != null) Text(legacy.explanation(::words), color = Luna.gold)
                 row.notices.forEach { notice ->
+                    if (notice == FeatureNotice.REQUIRE_NATIVE_HOOKS && legacy != null) return@forEach
                     val warning = when (notice) {
                         FeatureNotice.UNSTABLE -> row.unstableGroup?.let {
                             words("Catégorie instable · $it", "The “$it” category is marked unstable.")

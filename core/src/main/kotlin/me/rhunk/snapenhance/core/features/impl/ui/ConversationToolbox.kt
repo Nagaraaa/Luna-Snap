@@ -121,7 +121,10 @@ class ConversationToolbox : Feature("Conversation Toolbox") {
         }
     }
 
-    private fun openToolbox() {
+    internal fun hasTools(conversationId: String): Boolean =
+        composableList.any { runCatching { it.filter(conversationId) }.getOrDefault(false) }
+
+    internal fun openToolbox() {
         val openedConversationId = context.feature(Messaging::class).openedConversationUUID?.toString() ?: run {
             context.shortToast(context.translation["luna_menu.open_chat"])
             return

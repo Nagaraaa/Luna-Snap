@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.compositionContext
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.*
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
@@ -73,7 +75,24 @@ fun createComposeView(
     }
 }
 
-fun createComposeAlertDialog(context: Context, builder: AlertDialog.Builder.() -> Unit = {}, content: @Composable (alertDialog: AlertDialog) -> Unit): AlertDialog {
+fun createComposeAlertDialog(
+    context: Context,
+    builder: AlertDialog.Builder.() -> Unit = {},
+    content: @Composable (alertDialog: AlertDialog) -> Unit
+): AlertDialog = composeDialog(context, builder, choicesOnly = false, content = content)
+
+/** Button-only menus must not open the IME or inherit it from the chat composer. */
+fun createChoiceDialog(
+    context: Context,
+    content: @Composable (alertDialog: AlertDialog) -> Unit
+): AlertDialog = composeDialog(context, {}, choicesOnly = true, content = content)
+
+private fun composeDialog(
+    context: Context,
+    builder: AlertDialog.Builder.() -> Unit,
+    choicesOnly: Boolean,
+    content: @Composable (alertDialog: AlertDialog) -> Unit
+): AlertDialog {
     lateinit var alertDialog: AlertDialog
 
     return AlertDialog.Builder(context)
@@ -94,7 +113,17 @@ fun createComposeAlertDialog(context: Context, builder: AlertDialog.Builder.() -
                     alertDialog.window?.apply {
                         setBackgroundDrawableResource(android.R.color.transparent)
                         clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM)
-                        setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+                        if (choicesOnly) {
+                            // Wait until this window is attached. Never hide the keyboard of a later dialog.
+                            val window = this
+                            v.post {
+                                if (v.isAttachedToWindow && alertDialog.isShowing && v.hasWindowFocus()) {
+                                    WindowCompat.getInsetsController(window, v)?.hide(WindowInsetsCompat.Type.ime())
+                                }
+                            }
+                        } else {
+                            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+                        }
                     }
                 }
                 override fun onViewDetachedFromWindow(v: View) {}
@@ -102,6 +131,7 @@ fun createComposeAlertDialog(context: Context, builder: AlertDialog.Builder.() -
         })
         .create().apply {
             alertDialog = this
+            if (choicesOnly) window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         }
 }
 
