@@ -44,17 +44,17 @@ class HomeRootSection : Routes.Route() {
     }
 
     @Composable
-    private fun HomeLink(icon: ImageVector, tint: Color, label: String, detail: String, action: () -> Unit) {
-        val scheme = MaterialTheme.colorScheme
-        Row(Modifier.fillMaxWidth().padding(top=12.dp).clip(Luna.shape).background(scheme.surface)
-            .border(1.dp, scheme.outlineVariant, Luna.shape)
-            .clickable(role=Role.Button, onClick=action)
-            .padding(horizontal=14.dp, vertical=12.dp), verticalAlignment=Alignment.CenterVertically) {
+    private fun HomeLink(icon: ImageVector, tint: Color, label: String, detail: String? = null, badge: String? = null, action: () -> Unit) {
+        val tick = selectionTick()
+        Row(Modifier.fillMaxWidth()
+            .clickable(role=Role.Button) { tick(); action() }
+            .padding(horizontal=14.dp, vertical=8.dp), verticalAlignment=Alignment.CenterVertically) {
             LunaBadge(icon, tint)
             Column(Modifier.weight(1f).padding(horizontal=12.dp)) {
                 Text(label, fontWeight=FontWeight.SemiBold)
-                Text(detail, color=Luna.muted, fontSize=13.sp, lineHeight=18.sp)
+                if (detail != null) Text(detail, color=Luna.gold, fontSize=13.sp, lineHeight=18.sp)
             }
+            if (badge != null) Text(badge, Modifier.padding(end = 7.dp), fontSize = 13.sp, color = Luna.muted)
             Icon(Icons.Rounded.ChevronRight, null, tint=Luna.muted)
         }
     }
@@ -128,16 +128,24 @@ class HomeRootSection : Routes.Route() {
                     }
                 }
                 val paused by context.maintenance.paused.collectAsState()
-                HomeLink(Icons.Rounded.HealthAndSafety, if (paused) Luna.gold else Luna.sky,
-                    words("Maintenance", "Maintenance"), when {
-                        context.config.needsRecovery -> words("Réglages à restaurer", "Restore your settings")
-                        paused -> words("Scripts en pause", "Scripts paused")
-                        else -> words("Stockage, sauvegardes et erreurs", "Storage, backups and errors")
-                    }) { routes.maintenance.navigate() }
-                HomeLink(Icons.Rounded.Layers, scheme.primary, words("Profils", "Profiles"),
-                    words("Sauvegardes et retour arrière", "Saved settings and undo")) { routes.profiles.navigate() }
-                HomeLink(Icons.Rounded.MonitorHeart, Luna.mint, words("Diagnostic", "Diagnostics"),
-                    words("Compatibilité avec Snapchat", "Snapchat compatibility")) { routes.diagnostic.navigate() }
+                Column(Modifier.fillMaxWidth().padding(top = 14.dp).clip(Luna.shape)
+                    .background(scheme.surface).border(1.dp, scheme.outlineVariant, Luna.shape)) {
+                    HomeLink(Icons.Rounded.HealthAndSafety, if (paused || context.config.needsRecovery ||
+                        context.config.backupFailed) Luna.gold else Luna.mint,
+                        "Maintenance", when {
+                            context.config.needsRecovery -> words("Réglages à restaurer", "Restore your settings")
+                            context.config.backupFailed -> words("Échec de la sauvegarde", "Backup failed")
+                            paused -> words("Scripts en pause", "Scripts paused")
+                            else -> null
+                        }) { routes.maintenance.navigate() }
+                    HorizontalDivider(Modifier.padding(start = 68.dp, end = 16.dp), color = scheme.outlineVariant)
+                    HomeLink(Icons.Rounded.Layers, scheme.primary, words("Profils", "Profiles")) { routes.profiles.navigate() }
+                    HorizontalDivider(Modifier.padding(start = 68.dp, end = 16.dp), color = scheme.outlineVariant)
+                    HomeLink(Icons.Rounded.MonitorHeart, Luna.sky, words("Diagnostic", "Diagnostics")) { routes.diagnostic.navigate() }
+                    HorizontalDivider(Modifier.padding(start = 68.dp, end = 16.dp), color = scheme.outlineVariant)
+                    HomeLink(Icons.Rounded.SystemUpdate, Luna.rose, words("Mises à jour", "Updates"),
+                        badge = "v" + BuildConfig.VERSION_NAME) { routes.updates.navigate() }
+                }
                 Row(Modifier.fillMaxWidth().padding(top=13.dp,bottom=3.dp).heightIn(min=48.dp),
                     verticalAlignment=Alignment.CenterVertically) {
                     Text(words("Raccourcis","Shortcuts"),Modifier.weight(1f),
@@ -158,8 +166,6 @@ class HomeRootSection : Routes.Route() {
                         Column(Modifier.weight(1f).padding(horizontal=13.dp)) {
                             Text(words("Ajouter un raccourci","Add a shortcut"),fontSize=16.sp,
                                 fontWeight=FontWeight.SemiBold,lineHeight=21.sp)
-                            Text(words("Épingle tes actions préférées ici.","Pin your favourite actions here."),
-                                color=Luna.muted,fontSize=13.sp,lineHeight=18.sp)
                         }
                         Icon(Icons.Rounded.ChevronRight,null,tint=Luna.muted)
                     }
@@ -180,7 +186,6 @@ class HomeRootSection : Routes.Route() {
                     verticalAlignment=Alignment.CenterVertically) {
                     Text(words("Mon appareil","My device"),Modifier.weight(1f),fontSize=20.sp,
                         fontWeight=FontWeight.Bold,letterSpacing=(-.4).sp)
-                    Text("Luna Snap  " + BuildConfig.VERSION_NAME, fontSize=12.sp, color=Luna.muted)
                 }
                 Row(Modifier.fillMaxWidth().clip(Luna.shape).background(scheme.surface)
                     .border(1.dp,scheme.outlineVariant,Luna.shape)

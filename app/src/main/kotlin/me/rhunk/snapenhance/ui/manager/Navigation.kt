@@ -19,6 +19,10 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.*
@@ -90,6 +94,8 @@ class Navigation(
 
         val scheme = MaterialTheme.colorScheme
         val shape = RoundedCornerShape(28.dp)
+        val tick = selectionTick()
+        val ms = if (LocalSky.current.animate) 190 else 0
         Row(
             Modifier.fillMaxWidth().navigationBarsPadding().padding(start=12.dp,end=12.dp,top=7.dp,bottom=9.dp)
                 .clip(shape).background(scheme.surface).border(1.dp,scheme.outlineVariant,shape)
@@ -98,10 +104,10 @@ class Navigation(
         ) {
             primaryRoutes.forEach { route ->
                 val selected = currentRoute == route || currentRoute?.parentRoute == route
-                val scale by animateFloatAsState(if(selected) 1.08f else 1f, tween(210),label="Tab size")
-                val active by animateColorAsState(if(selected) scheme.primary else Luna.muted, tween(200),label="Tint")
+                val scale by animateFloatAsState(if(selected) 1.08f else 1f, tween(ms),label="Tab size")
+                val active by animateColorAsState(if(selected) scheme.primary else Luna.muted, tween(ms),label="Tint")
                 val fill by animateColorAsState(if(selected) scheme.primary.copy(.13f) else Color.Transparent,
-                    tween(240),label="Tab highlight")
+                    tween(ms),label="Tab highlight")
                 val name = if (route == routes.features) route.words("Fonctions","Features")
                     else context.translation["manager.routes.${route.routeInfo.key.substringBefore("/")}"]
                 val icon = when (route) {
@@ -112,6 +118,7 @@ class Navigation(
                 }
                 Column(Modifier.weight(1f).clip(RoundedCornerShape(22.dp))
                     .background(fill).selectable(selected, role=Role.Tab) {
+                        if (currentRoute != route || route.routeInfo.childIds.contains(routes.currentDestination)) tick()
                         // Return directly to the landscape even if a nested home screen was saved.
                         if (route == routes.home) {
                             if (currentRoute != routes.home && !navController.popBackStack("main_home", false)) {
@@ -127,7 +134,7 @@ class Navigation(
                                     popUpTo(route.routeInfo.id) { inclusive=true }
                                 }
                             }
-                        } else route.navigateReset()
+                        } else if (!selected) route.navigateReset()
                     }.padding(vertical=9.dp),
                     horizontalAlignment=Alignment.CenterHorizontally
                 ) {
@@ -150,12 +157,26 @@ class Navigation(
 
     @Composable
     fun Content(paddingValues: PaddingValues, startDestination: String) {
+        val motion = LocalSky.current.animate
         NavHost(
             navController = navController,
             startDestination = startDestination,
             Modifier.padding(paddingValues),
-            enterTransition = { fadeIn(tween(205)) + slideInVertically(tween(230)) { it / 42 } },
-            exitTransition = { fadeOut(tween(100)) }
+            enterTransition = {
+                if (!motion) EnterTransition.None
+                else if (targetState.destination.route?.startsWith("main_") == true)
+                    fadeIn(tween(170)) + slideInVertically(tween(205)) { it / 55 }
+                else fadeIn(tween(180)) + slideInHorizontally(tween(220)) { it / 12 }
+            },
+            exitTransition = { if (motion) fadeOut(tween(95)) else ExitTransition.None },
+            popEnterTransition = {
+                if (motion) fadeIn(tween(160)) + slideInHorizontally(tween(200)) { -it / 16 }
+                else EnterTransition.None
+            },
+            popExitTransition = {
+                if (motion) fadeOut(tween(120)) + slideOutHorizontally(tween(175)) { it / 12 }
+                else ExitTransition.None
+            }
         ) {
             routes.getRoutes().filter { it.parentRoute == null }.forEach { route ->
                 val children = routes.getRoutes().filter { it.parentRoute == route }

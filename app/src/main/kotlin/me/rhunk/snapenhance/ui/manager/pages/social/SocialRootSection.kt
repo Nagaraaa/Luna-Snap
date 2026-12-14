@@ -190,6 +190,8 @@ class SocialRootSection : Routes.Route() {
         }
         val coroutineScope = rememberCoroutineScope()
         val pagerState = rememberPagerState { titles.size }
+        val tick = me.rhunk.snapenhance.ui.manager.selectionTick()
+        val animate = me.rhunk.snapenhance.ui.manager.LocalSky.current.animate
         var addFriendDialog by remember { mutableStateOf(null as AddFriendDialog?) }
 
         if (addFriendDialog != null) {
@@ -259,8 +261,9 @@ class SocialRootSection : Routes.Route() {
                         Tab(
                             selected = pagerState.currentPage == index,
                             onClick = {
+                                if (pagerState.currentPage != index) tick()
                                 coroutineScope.launch {
-                                    pagerState.animateScrollToPage(index)
+                                    if (animate) pagerState.animateScrollToPage(index) else pagerState.scrollToPage(index)
                                 }
                             },
                             text = {

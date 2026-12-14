@@ -101,9 +101,10 @@ internal fun LunaMaterial(context: RemoteSideContext, content: @Composable () ->
     val skies = remember(context) { SkyPreferences(context.sharedPreferences) }
     CompositionLocalProvider(LocalSky provides skies) {
         val sky = skies.sky
-        val accent by animateColorAsState(sky.accent, tween(360), label="Luna accent")
-        val background by animateColorAsState(sky.canvas, tween(360), label="Nightfall")
-        val surface by animateColorAsState(sky.surface, tween(360), label="Luna surface")
+        val duration = if (skies.animate) 310 else 0
+        val accent by animateColorAsState(sky.accent, tween(duration), label="Luna accent")
+        val background by animateColorAsState(sky.canvas, tween(duration), label="Nightfall")
+        val surface by animateColorAsState(sky.surface, tween(duration), label="Luna surface")
         AppMaterialTheme {
             val palette = MaterialTheme.colorScheme.copy(
                 background=background, surface=surface, surfaceVariant=lerp(surface,accent,.09f),

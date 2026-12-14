@@ -31,20 +31,27 @@ import kotlinx.coroutines.flow.drop
 internal fun LunaHeader(french: Boolean, onFiles: () -> Unit, onSettings: () -> Unit) {
     val settings = LocalSky.current
     val sky = settings.sky
+    val tick = selectionTick()
     var showPicker by remember { mutableStateOf(false) }
     val pager = rememberPagerState(initialPage = sky.ordinal) { Sky.entries.size }
     // A choice made in Themes takes precedence over a restored scroll position.
     LaunchedEffect(pager) {
         pager.scrollToPage(settings.sky.ordinal)
-        snapshotFlow { pager.settledPage }.drop(1).collect { settings.choose(Sky.entries[it]) }
+        snapshotFlow { pager.settledPage }.drop(1).collect {
+            if (settings.sky.ordinal != it) {
+                settings.choose(Sky.entries[it])
+                tick()
+            }
+        }
     }
     LaunchedEffect(sky) {
         if (pager.settledPage != sky.ordinal && !pager.isScrollInProgress) pager.scrollToPage(sky.ordinal)
     }
     if (showPicker) {
-        ModalBottomSheet(onDismissRequest = { showPicker=false }, containerColor=sky.surface) {
+        ModalBottomSheet(onDismissRequest = { showPicker=false }, containerColor=sky.surface,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=22.dp)) {
-                Text(if(french) "Ambiance de Luna Snap" else "Luna Snap appearance",
+                Text(if(french) "Apparence et gestes" else "Appearance and gestures",
                     fontSize=23.sp, fontWeight=FontWeight.Bold,letterSpacing=(-.6).sp)
                 Spacer(Modifier.height(20.dp))
                 SkyChooser(french)
@@ -99,7 +106,7 @@ internal fun LunaHeader(french: Boolean, onFiles: () -> Unit, onSettings: () -> 
             Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
                 Sky.entries.forEach { option ->
                     val active = option.ordinal == pager.currentPage
-                    val width by animateDpAsState(if(active) 22.dp else 6.dp,tween(220),label="Sky index")
+                    val width by animateDpAsState(if(active) 22.dp else 6.dp,tween(if (settings.animate) 210 else 0),label="Sky index")
                     Box(Modifier.size(width,6.dp).background(
                         if(active) option.accent else Color.White.copy(.48f),CircleShape))
                 }

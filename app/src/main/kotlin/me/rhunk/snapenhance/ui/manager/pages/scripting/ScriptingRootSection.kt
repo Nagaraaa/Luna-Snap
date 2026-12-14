@@ -83,6 +83,8 @@ class ScriptingRootSection : Routes.Route() {
     override val content: @Composable (NavBackStackEntry) -> Unit = {
         val manager = context.scriptManager
         val sky = LocalSky.current.sky
+        val tick = selectionTick()
+        val duration = if (LocalSky.current.animate) 165 else 0
         val scope = rememberCoroutineScope()
         val events by manager.console.events.collectAsState()
         val paused by context.maintenance.paused.collectAsState()
@@ -180,8 +182,11 @@ class ScriptingRootSection : Routes.Route() {
                         .forEachIndexed { index, label ->
                             val current = console == (index == 1)
                             val tint = if (index == 1 && events.isNotEmpty()) Luna.rose else sky.accent
-                            Surface(onClick = { console = index == 1 }, shape = CircleShape,
-                                color = if (current) tint.copy(.16f) else sky.surface, modifier = Modifier.weight(1f)) {
+                            val fill by androidx.compose.animation.animateColorAsState(
+                                if (current) tint.copy(.16f) else sky.surface,
+                                androidx.compose.animation.core.tween(duration), label = "Script tab")
+                            Surface(onClick = { if (!current) { tick(); console = index == 1 } }, shape = CircleShape,
+                                color = fill, modifier = Modifier.weight(1f)) {
                                 Row(Modifier.heightIn(min = 45.dp).padding(horizontal = 5.dp), verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.Center) {
                                     Icon(if (index == 1) Icons.Rounded.Terminal else Icons.Rounded.FolderCopy,
@@ -214,8 +219,6 @@ class ScriptingRootSection : Routes.Route() {
                                     sky.canvas.copy(.98f), sky.canvas.copy(.76f), sky.canvas.copy(.15f)))))
                                 Column(Modifier.padding(18.dp)) {
                                     Text(words("Atelier JavaScript", "JavaScript studio"), fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                                    Text(words("Brouillons privés sur cet appareil", "Private drafts on this device"),
-                                        fontSize = 13.sp, color = Luna.muted)
                                     Button(enabled = !busy, modifier = Modifier.padding(top = 12.dp), onClick = {
                                         val name = suggested("luna.js")
                                         editor.document = EditingScript(name, starter(name), null, false)
@@ -243,9 +246,8 @@ class ScriptingRootSection : Routes.Route() {
                             }
                             if (!draft && !loading && group.isEmpty()) item {
                                 LunaEmpty(Icons.Rounded.DataObject, sky.accent,
-                                    if (folder == null) words("Ajouter des scripts", "Add scripts") else words("Dossier vide", "Empty folder"),
-                                    words("Choisis un dossier de fichiers .js. Tu pourras vérifier le code avant de l’autoriser.",
-                                        "Choose a folder containing .js files. Review each script before allowing it."))
+                                    if (folder == null) words("Ajouter des scripts", "Add scripts") else words("Aucun fichier .js", "No .js files"),
+                                    if (folder == null) words("Choisis le dossier de tes scripts.", "Choose a script folder") else null)
                             }
                             items(group, key = { "$draft/${it.path}" }) { file ->
                                 ScriptCard(file, busy, { open(file) }, { review(file) }, { change(file, false) },
@@ -420,8 +422,7 @@ class ScriptingRootSection : Routes.Route() {
                 }
             }
             if (events.isEmpty()) item {
-                LunaEmpty(Icons.Rounded.Terminal, Luna.mint, words("Aucune erreur", "No errors"),
-                    words("Les erreurs de vérification et de chargement apparaîtront ici.", "Check and load errors will appear here."))
+                LunaEmpty(Icons.Rounded.Terminal, Luna.mint, words("Aucune erreur", "No errors"))
             }
             items(events) { event ->
                 Surface(shape = Luna.shape, color = LocalSky.current.sky.surface,

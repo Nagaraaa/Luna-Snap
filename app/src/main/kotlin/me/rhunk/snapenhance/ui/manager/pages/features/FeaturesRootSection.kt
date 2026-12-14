@@ -2,8 +2,6 @@ package me.rhunk.snapenhance.ui.manager.pages.features
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +35,8 @@ import me.rhunk.snapenhance.maintenance.Incident
 import me.rhunk.snapenhance.common.config.*
 import me.rhunk.snapenhance.common.ui.rememberAsyncMutableStateList
 import me.rhunk.snapenhance.ui.manager.words
+import me.rhunk.snapenhance.ui.manager.selectionTick
+import me.rhunk.snapenhance.ui.manager.FavoriteStar
 import me.rhunk.snapenhance.ui.manager.MainActivity
 import me.rhunk.snapenhance.ui.manager.Routes
 import me.rhunk.snapenhance.ui.manager.Luna
@@ -142,11 +142,7 @@ class FeaturesRootSection : Routes.Route() {
     override val customComposables: NavGraphBuilder.() -> Unit = {
         routeInfo.childIds.addAll(listOf(FEATURE_CONTAINER_ROUTE, SEARCH_FEATURE_ROUTE, QUICK_SEARCH_ROUTE))
 
-        composable(FEATURE_CONTAINER_ROUTE, enterTransition = {
-            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(100))
-        }, exitTransition = {
-            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(300))
-        }) { backStackEntry ->
+        composable(FEATURE_CONTAINER_ROUTE) { backStackEntry ->
             backStackEntry.arguments?.getString("name")?.let { containerName ->
                 allContainers[containerName]?.let {
                     LunaPage(nested=true) { Container(it.value.get() as ConfigContainer) }
@@ -417,6 +413,7 @@ class FeaturesRootSection : Routes.Route() {
     internal fun PropertyCard(property: PropertyPair<*>, section: String? = null) {
         val feature = index.byKey.getValue(property.key)
         val pinned = feature.path in favorites
+        val tick = selectionTick()
         var clickCallback by remember { mutableStateOf<ClickCallback?>(null) }
         val noticeColorMap = mapOf(
             FeatureNotice.UNSTABLE.key to Color(0xFFFFFB87),
@@ -470,7 +467,7 @@ class FeaturesRootSection : Routes.Route() {
                         fontSize = 16.sp, lineHeight = 21.sp,
                         fontWeight = FontWeight.SemiBold
                     )
-                    Text(
+                    if (!feature.isRoot || !feature.isGroup) Text(
                         text = context.translation[property.key.propertyDescription()],
                         modifier = Modifier.padding(top=3.dp), color=Luna.muted,
                         fontSize = 13.sp,
@@ -513,11 +510,9 @@ class FeaturesRootSection : Routes.Route() {
                 ) {
                     if (feature.canPin) {
                         val label = context.translation[property.key.propertyName()]
-                        IconToggleButton(checked = pinned, onCheckedChange = { toggleFavorite(feature.path) }) {
-                            Icon(if (pinned) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                                if (pinned) words("Retirer des favoris · $label", "Unpin · $label")
-                                else words("Ajouter aux favoris · $label", "Pin · $label"),
-                                tint = if (pinned) Luna.gold else Luna.muted.copy(.8f), modifier = Modifier.size(22.dp))
+                        IconToggleButton(checked = pinned, onCheckedChange = { tick(); toggleFavorite(feature.path) }) {
+                            FavoriteStar(pinned, if (pinned) words("Retirer des favoris · $label", "Unpin · $label")
+                                else words("Ajouter aux favoris · $label", "Pin · $label"))
                         }
                     }
                     if (isComponentDisabled) {

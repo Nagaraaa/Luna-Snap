@@ -79,8 +79,8 @@
                 "no_tasks": "No tasks",
                 "failed_to_open_file": "Failed to open file",
                 "merge_files_toast": "Merging {count} files",
-                "remove_selected_tasks_title": "Are you sure you want to remove selected tasks?",
-                "remove_all_tasks_title": "Are you sure you want to remove all tasks?",
+                "remove_selected_tasks_title": "This cannot be undone.",
+                "remove_all_tasks_title": "Active tasks will stop and task history will be cleared. Completed files will be kept.",
                 "delete_files_option": "Also delete files",
                 "remove_selected_tasks_confirm": "Remove {count} tasks?",
                 "remove_all_tasks_confirm": "Remove all tasks?"
@@ -203,17 +203,17 @@
                 "category_friends": "Friends"
             },
             "scripting_warning": {
-                "title": "Warning",
-                "content": "Luna Snap includes a scripting tool, allowing the execution of user-defined code on your device. Use extreme caution and only install modules from known, reliable sources. Unauthorized or unverified modules may pose security risks to your system."
+                "title": "Before running a script",
+                "content": "Scripts can read your data and access the network. Only approve scripts after checking their code and source."
             },
             "reset_config": {
-                "title": "Reset config",
-                "content": "Are you sure you want to reset the config?",
-                "success_toast": "Config reset successfully"
+                "title": "Reset settings?",
+                "content": "Default values will replace your current settings.",
+                "success_toast": "Settings reset"
             },
             "export_config": {
-                "title": "Export Sensitive Data?",
-                "content": "Do you want to export the config with sensitive data? (Such as location coordinates, etc.)"
+                "title": "Include sensitive data?",
+                "content": "The file may include GPS coordinates and folder paths. Choose No if you plan to share it."
             },
             "messaging_action": {
                 "title": "Choose content types to process",

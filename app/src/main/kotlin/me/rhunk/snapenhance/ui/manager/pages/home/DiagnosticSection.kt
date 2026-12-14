@@ -139,15 +139,14 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
                         Filters(data, filter, query, { filter = it }, { query = it })
                     }
                     if (rows.isEmpty()) item {
-                        LunaEmpty(Icons.Rounded.Search, Luna.lilac, words("Aucun résultat", "No results"),
-                            words("Essaie un autre filtre ou un autre mot.", "Try another filter or search term."))
+                        LunaEmpty(Icons.Rounded.Search, Luna.lilac, words("Aucun résultat", "No results"))
                     }
                     items(rows, key = { it.path }) { row ->
                         FeatureRow(row) { detail = row.path }
                     }
                     item {
-                        Text(words("Ces indications viennent des règles de Luna. Seul un essai peut confirmer le fonctionnement dans Snapchat.",
-                            "These results use Luna’s rules. Actual behavior in Snapchat requires testing."),
+                        Text(words("Compatibilité à confirmer dans Snapchat.",
+                            "Compatibility needs testing in Snapchat."),
                             color = Luna.muted, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(vertical = 6.dp))
                     }
                 }
@@ -222,11 +221,11 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
             simulated != null -> words("Aucun réglage ne sera modifié.", "Settings stay unchanged.")
             installed.changed ->
                 words("Version modifiée. Relance Luna pour actualiser les réglages.", "Version changed. Restart Luna to refresh settings.")
-            code == null -> words("Tu peux tester un code de version sans installer Snapchat.", "Try a version code without installing Snapchat.")
+            code == null -> null
             else -> words("Les règles concernent $total réglages sur ${data.entries.size}.",
                 "Version rules cover $total of ${data.entries.size} settings.")
         }
-        Text(hint, Modifier.padding(top = 3.dp), color = Luna.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        if (hint != null) Text(hint, Modifier.padding(top = 3.dp), color = Luna.muted, fontSize = 13.sp, lineHeight = 18.sp)
     }
 
     @Composable
@@ -320,8 +319,8 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
                 Text(statusText(row), color = statusColor(row.status), fontWeight = FontWeight.Bold)
                 val rule = row.rule
                 if (rule == null) {
-                    Text(words("Luna ne précise aucune version pour ce réglage. Sa compatibilité reste à vérifier.",
-                        "Luna lists no version for this setting. Compatibility is unverified."))
+                    Text(words("Compatibilité inconnue.",
+                        "Compatibility unknown."))
                 } else {
                     rule.minVersion?.let { (name, bound) ->
                         Text(words("Après $name (code > $bound)", "After $name (code > $bound)"))
@@ -330,20 +329,20 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
                         Text(words("Avant $name (code < $bound)", "Before $name (code < $bound)"))
                     }
                     Text(when {
-                        row.status == VersionStatus.IN_RANGE -> words("La version respecte la règle. Le fonctionnement reste à vérifier.",
-                            "The version meets the rule. Actual behavior is unverified.")
+                        row.status == VersionStatus.IN_RANGE -> words("Fonctionnement à vérifier.",
+                            "Actual behavior is unverified.")
                         rule.isDisabled -> words("Luna verrouille ce réglage hors de cette plage ou si la version est inconnue.",
                             "Luna locks this setting outside the range or when the version is unknown.")
-                        else -> words("Cette règle est indicative. Elle laisse le réglage accessible.",
-                            "This rule is advisory. The setting stays available.")
+                        else -> words("Le réglage reste accessible.",
+                            "The setting remains available.")
                     })
                 }
                 if (row.notices.isNotEmpty()) HorizontalDivider()
                 row.notices.forEach { notice ->
                     val warning = when (notice) {
                         FeatureNotice.UNSTABLE -> row.unstableGroup?.let {
-                            words("La catégorie « $it » est signalée comme instable.", "The “$it” category is marked unstable.")
-                        } ?: words("Ce réglage est signalé comme instable.", "This setting is marked unstable.")
+                            words("Catégorie instable · $it", "The “$it” category is marked unstable.")
+                        } ?: words("Réglage instable.", "This setting is marked unstable.")
                         else -> context.translation["features.notices.${notice.key}"]
                     }
                     Text(warning, color = Luna.gold)
@@ -360,8 +359,6 @@ private class DiagnosticPanel(private val context: RemoteSideContext) {
         AlertDialog(onDismissRequest = cancel, title = { Text(words("Simuler une version", "Simulate a version")) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(words("Entre le code numérique de Snapchat ou choisis l’exemple.",
-                        "Enter Snapchat’s numeric version code or select the example."))
                     OutlinedTextField(value = input, onValueChange = { input = it }, singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(top = 12.dp), isError = invalid,
                         label = { Text(words("Code de version", "Version code")) },

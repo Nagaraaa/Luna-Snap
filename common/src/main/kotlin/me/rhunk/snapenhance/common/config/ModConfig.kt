@@ -88,6 +88,16 @@ class ModConfig(
         backupFailed = runCatching { store.archive.remember(bytes) }.isFailure
     }
 
+    /** Retry only the private backup. Do not write to the live settings file. */
+    @Synchronized
+    fun retryBackup() {
+        check(!needsRecovery && profiles != null && fileWrapper.exists())
+        val bytes = fileWrapper.readBytes()
+        requireNotNull(gson.fromJson(bytes.decodeToString(throwOnInvalidSequence = true), JsonObject::class.java))
+        rememberBackup(bytes)
+        check(!backupFailed)
+    }
+
     /** The caller must confirm the snapshot. Never silently replace unreadable settings. */
     @Synchronized
     fun restore(backup: ConfigBackup?) {

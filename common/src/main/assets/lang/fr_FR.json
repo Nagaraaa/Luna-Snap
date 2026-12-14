@@ -20,9 +20,9 @@
     },
     "manager": {
         "routes": {
-            "features": "Fonctionnalités",
+            "features": "Fonctions",
             "home": "Accueil",
-            "home_settings": "Paramètres",
+            "home_settings": "Réglages",
             "home_logs": "Journaux",
             "social": "Social",
             "scripts": "Scripts",
@@ -65,8 +65,8 @@
             "tasks": {
                 "no_tasks": "Aucune tâche",
                 "merge_files_toast": "Fusion de {count} fichiers",
-                "remove_selected_tasks_title": "Êtes-vous sûr de vouloir supprimer les tâches sélectionnées ?",
-                "remove_all_tasks_title": "Êtes-vous sûr de vouloir supprimer toutes les tâches ?",
+                "remove_selected_tasks_title": "Cette action est irréversible.",
+                "remove_all_tasks_title": "Les tâches en cours seront arrêtées et l’historique sera effacé. Les fichiers terminés seront conservés.",
                 "delete_files_option": "Supprimer également les fichiers",
                 "remove_selected_tasks_confirm": "Supprimer {count} tâches ?",
                 "remove_all_tasks_confirm": "Supprimer toutes les tâches ?",
@@ -197,25 +197,25 @@
                 "category_friends": "Amis"
             },
             "scripting_warning": {
-                "content": "Luna Snap inclut un outil de développement de scripts, permettant l'exécution d'un code défini par l'utilisateur sur votre appareil. Soyez extrêmement prudent et n'installez que des modules provenant de sources connues et fiables. Les modules non autorisés ou non vérifiés peuvent présenter des risques pour la sécurité de votre système.",
-                "title": "Attention"
+                "content": "Un script peut lire tes données et accéder au réseau. N’autorise que les scripts dont tu as vérifié le code et la provenance.",
+                "title": "Avant de lancer un script"
             },
             "messaging_action": {
                 "title": "Choisissez les types de contenu à traiter",
                 "select_all_button": "Tout sélectionner"
             },
             "reset_config": {
-                "title": "Réinitialiser la configuration",
-                "content": "Êtes-vous sûr de vouloir réinitialiser la configuration ?",
-                "success_toast": "La configuration a été réinitialisée avec succès"
+                "title": "Réinitialiser les réglages ?",
+                "content": "Les valeurs par défaut remplaceront tes réglages actuels.",
+                "success_toast": "Réglages réinitialisés"
             },
             "file_imports": {
                 "no_files_settings_hint": "Aucun fichier trouvé. Assurez-vous d'avoir importé les fichiers requis dans la section Importations de fichiers",
                 "settings_select_file_hint": "Sélectionnez un fichier importé"
             },
             "export_config": {
-                "title": "Exporter des données sensibles ?",
-                "content": "Voulez-vous exporter la configuration avec des données sensibles ? (Comme les coordonnées de localisation, etc.)"
+                "title": "Inclure les données sensibles ?",
+                "content": "Le fichier peut contenir tes coordonnées GPS et les chemins de tes dossiers. Choisis « Non » si tu comptes le partager."
             }
         }
     },

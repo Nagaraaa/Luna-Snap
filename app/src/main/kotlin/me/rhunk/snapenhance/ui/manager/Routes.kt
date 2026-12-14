@@ -17,6 +17,7 @@ import me.rhunk.snapenhance.ui.manager.pages.LoggerHistoryRoot
 import me.rhunk.snapenhance.ui.manager.pages.TasksRootSection
 import me.rhunk.snapenhance.ui.manager.pages.features.FeaturesRootSection
 import me.rhunk.snapenhance.ui.manager.pages.home.MaintenanceSection
+import me.rhunk.snapenhance.ui.manager.pages.home.UpdatesSection
 import me.rhunk.snapenhance.ui.manager.pages.home.DiagnosticSection
 import me.rhunk.snapenhance.ui.manager.pages.home.HomeLogs
 import me.rhunk.snapenhance.ui.manager.pages.home.HomeRootSection
@@ -57,6 +58,7 @@ class Routes(
     val manageRuleFeature = route(RouteInfo("manage_rule_feature/?rule_type={rule_type}"), ManageRuleFeature()).parent(features)
 
     val home = route(RouteInfo("home", icon = Icons.Rounded.Home, primary = true), HomeRootSection())
+    val updates = route(RouteInfo("updates"), UpdatesSection()).parent(home)
     val maintenance = route(RouteInfo("maintenance"), MaintenanceSection()).parent(home)
     val diagnostic = route(RouteInfo("diagnostic"), DiagnosticSection()).parent(home)
     val profiles = route(RouteInfo("profiles"), ProfilesSection()).parent(home)

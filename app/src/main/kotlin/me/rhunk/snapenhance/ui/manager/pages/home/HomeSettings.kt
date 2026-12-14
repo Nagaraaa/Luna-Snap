@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import me.rhunk.snapenhance.ui.manager.Luna
 import me.rhunk.snapenhance.ui.manager.LunaBadge
+import me.rhunk.snapenhance.ui.manager.words
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -104,16 +105,25 @@ class HomeSettings : Routes.Route() {
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
             .clip(Luna.shape).background(MaterialTheme.colorScheme.surface).border(1.dp,MaterialTheme.colorScheme.outlineVariant,Luna.shape)
-            .clickable { takeAction() }.padding(14.dp),
+            .clickable { takeAction() }.padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically) {
             LunaBadge(icon,Luna.color(key))
             Column(Modifier.weight(1f).padding(horizontal=12.dp)) {
-                val disclaimer = key == "disclaimer_statement" && context.translation.loadedLocale.language == "fr"
-                val title = if (disclaimer) "Avertissement" else context.translation["actions.$key.name"]
-                Text(title,fontSize=16.sp,fontWeight=FontWeight.SemiBold,lineHeight=21.sp)
-                val hint = if (disclaimer) "Relire les risques liés au module" else
-                    context.translation.getOrNull("actions.$key.description")
-                hint?.let { Text(it,Modifier.padding(top=3.dp),color=Luna.muted,fontSize=13.sp,lineHeight=17.sp) }
+                val title = if (context.translation.loadedLocale.language !in setOf("fr", "en")) {
+                    context.translation["actions.$key.name"]
+                } else when (key) {
+                    "export_chat_messages" -> words("Exporter les messages", "Export messages")
+                    "export_memories" -> words("Exporter les souvenirs", "Export Memories")
+                    "bulk_messaging_action" -> words("Actions groupées", "Bulk actions")
+                    "manage_friend_list" -> words("Gérer mes amis", "Manage friends")
+                    "disclaimer_statement" -> words("Risques du module", "Module risks")
+                    else -> context.translation["actions.$key.name"]
+                }
+                Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 21.sp)
+                if (key == "bulk_messaging_action") {
+                    Text(words("Suppression d’amis ou de conversations", "Remove friends or conversations"),
+                        Modifier.padding(top = 3.dp), color = Luna.muted, fontSize = 13.sp, lineHeight = 17.sp)
+                }
             }
             Icon(Icons.Rounded.NorthEast,null,Modifier.size(18.dp),tint=Luna.muted)
         }

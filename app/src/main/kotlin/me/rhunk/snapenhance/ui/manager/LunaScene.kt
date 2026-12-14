@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -60,6 +61,14 @@ internal class SkyPreferences(private val prefs: SharedPreferences) {
         private set
     var animate by mutableStateOf(prefs.getBoolean("luna_starlight", true))
         private set
+
+    var haptics by mutableStateOf(prefs.getBoolean("luna_haptics", true))
+        private set
+
+    fun feedback(enabled: Boolean) {
+        haptics = enabled
+        prefs.edit().putBoolean("luna_haptics", enabled).apply()
+    }
 
     fun choose(newSky: Sky) {
         if (sky == newSky) return
@@ -164,12 +173,14 @@ internal fun SkyLights(sky: Sky, modifier: Modifier) {
 internal fun SkyChooser(french: Boolean, onPicked: (Sky) -> Unit = {}) {
     val settings = LocalSky.current
     val chosen = settings.sky
+    val tick = selectionTick()
     val shape = RoundedCornerShape(18.dp)
     Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Sky.entries.forEach { option ->
             val selected = option == chosen
             val label = option.title(french)
             Column(Modifier.weight(1f).clip(shape).selectable(selected, role=Role.RadioButton) {
+                if (!selected) tick()
                 settings.choose(option)
                 onPicked(option)
             }, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -191,11 +202,19 @@ internal fun SkyChooser(french: Boolean, onPicked: (Sky) -> Unit = {}) {
         }
     }
     Row(Modifier.fillMaxWidth().heightIn(min=56.dp).clip(Luna.shape)
-        .toggleable(settings.animate,role=Role.Switch,onValueChange=settings::motion)
+        .toggleable(settings.animate,role=Role.Switch) { settings.motion(it); tick() }
         .padding(horizontal=5.dp), verticalAlignment=Alignment.CenterVertically) {
         Icon(Icons.Rounded.AutoAwesome,null,Modifier.size(20.dp),tint=chosen.accent)
-        Text(if (french) "Animer le paysage" else "Animate the landscape",
+        Text(if (french) "Animations et transitions" else "Animations and transitions",
             Modifier.weight(1f).padding(horizontal=12.dp),fontWeight=FontWeight.Medium,fontSize=15.sp)
         Switch(checked=settings.animate,onCheckedChange=null)
+    }
+    Row(Modifier.fillMaxWidth().heightIn(min=56.dp).clip(Luna.shape)
+        .toggleable(settings.haptics, role=Role.Switch) { settings.feedback(it); if (it) tick() }
+        .padding(horizontal=5.dp), verticalAlignment=Alignment.CenterVertically) {
+        Icon(Icons.Rounded.Vibration, null, Modifier.size(20.dp), tint=chosen.accent)
+        Text(if (french) "Retours haptiques" else "Haptic feedback",
+            Modifier.weight(1f).padding(horizontal=12.dp),fontWeight=FontWeight.Medium,fontSize=15.sp)
+        Switch(checked=settings.haptics,onCheckedChange=null)
     }
 }

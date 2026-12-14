@@ -19,11 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -60,6 +57,8 @@ internal fun FeaturesRootSection.FeatureBrowser(startSearching: Boolean = false)
     val search = remember(context.translation.loadedLocale) { FeatureSearch(index, context.translation::getOrNull) }
     val term = searchTerm(query)
     val journal = tab == FeatureTab.HISTORY
+    val tick = selectionTick()
+    val duration = if (LocalSky.current.animate) 165 else 0
     val list = rememberLazyListState()
     val pinned = favorites
     val version = context.config.snapchatVersion
@@ -93,9 +92,13 @@ internal fun FeaturesRootSection.FeatureBrowser(startSearching: Boolean = false)
                     }
                     val selected = option == tab
                     val tint = if (option == FeatureTab.PINNED) Luna.gold else scheme.primary
-                    Row(Modifier.widthIn(min = tabWidth).clip(CircleShape).background(if (selected) tint.copy(.19f) else Color.Transparent)
+                    val background by androidx.compose.animation.animateColorAsState(
+                        if (selected) tint.copy(.19f) else Color.Transparent,
+                        androidx.compose.animation.core.tween(duration), label = "Feature tab")
+                    Row(Modifier.widthIn(min = tabWidth).clip(CircleShape).background(background)
                         .selectable(selected, role = Role.Tab) {
                             if (tab != option) {
+                                tick()
                                 manager.clearFocus()
                                 tab = option
                                 query = ""
@@ -166,10 +169,8 @@ internal fun FeaturesRootSection.FeatureBrowser(startSearching: Boolean = false)
                 if (visible.isEmpty()) item {
                     if (tab == FeatureTab.PINNED && pinned.isEmpty()) {
                         LunaEmpty(Icons.Rounded.Star, Luna.gold, words("Aucun favori", "No favorites"),
-                            words("Touche une étoile dans Explorer pour retrouver la fonction ici.",
-                                "Tap a star in Browse to pin a feature here."))
-                    } else LunaEmpty(Icons.Rounded.Search, scheme.primary, words("Aucun résultat", "No results"),
-                        words("Essaie un autre filtre ou un autre mot.", "Try another filter or search term."))
+                            words("Touche une étoile pour épingler une fonction.", "Tap a star to pin a feature."))
+                    } else LunaEmpty(Icons.Rounded.Search, scheme.primary, words("Aucun résultat", "No results"))
                 }
                 items(visible, key = { it.path }) { item ->
                     PropertyCard(item.property, item.parents.joinToString(" › ") { context.translation[it.propertyName()] })
@@ -230,20 +231,6 @@ private fun FeaturesRootSection.ChangeLog(search: FeatureSearch, term: String) {
     LaunchedEffect(term, revision) { state.scrollToItem(0) }
     LazyColumn(Modifier.fillMaxSize(), state = state, contentPadding = PaddingValues(16.dp, 9.dp, 16.dp, 32.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (term.isEmpty()) item {
-            Box(Modifier.fillMaxWidth().clip(Luna.shape).background(sky.surface)) {
-                Image(painterResource(sky.art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-                Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
-                    listOf(Color(0xF40C1024), Color(0xBD0C1024), Color(0x430C1024)))))
-                Column(Modifier.fillMaxWidth().padding(17.dp)) {
-                    Text(words("Modifications récentes", "Recent changes"), fontSize = 19.sp, fontWeight = FontWeight.Bold,
-                        color = Color.White)
-                    Text(words("Les 100 derniers changements restent sur cet appareil.",
-                        "The last 100 changes stay on this device."), modifier = Modifier.fillMaxWidth(.8f).padding(top = 4.dp),
-                        fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFFDEDCF5))
-                }
-            }
-        }
         if (readFailed || unavailable) item {
             Text(words("Historique incomplet. Vérifie le stockage disponible.", "History is incomplete. Check available storage."),
                 color = Luna.gold)

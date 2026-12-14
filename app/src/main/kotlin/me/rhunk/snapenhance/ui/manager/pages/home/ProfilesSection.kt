@@ -166,27 +166,22 @@ class ProfilesSection : Routes.Route() {
             }
             if (shelf != null && !error) {
                 val previous = shelf.undo
-                item {
+                if (previous != null) item {
                     Row(Modifier.fillMaxWidth().clip(Luna.shape).background(colors.surface)
                         .border(1.dp, colors.outlineVariant, Luna.shape)
-                        .clickable(enabled = previous != null && !busy, role = Role.Button) { previous?.let { review(it) } }
+                        .clickable(enabled = !busy, role = Role.Button) { review(previous) }
                         .padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
                         LunaBadge(Icons.Rounded.History, Luna.mint)
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                            Text(words("Retour arrière", "Undo changes"), fontWeight = FontWeight.SemiBold)
-                            Text(previous?.let { date(it.time) } ?: words("Disponible après un changement", "Available after a change"),
+                            Text(words("Annuler la dernière modification", "Undo last change"), fontWeight = FontWeight.SemiBold)
+                            Text(date(previous.time),
                                 color = Luna.muted, fontSize = 13.sp, lineHeight = 18.sp)
                         }
-                        if (previous != null) Icon(Icons.Rounded.ChevronRight, null, tint = Luna.muted)
+                        Icon(Icons.Rounded.ChevronRight, null, tint = Luna.muted)
                     }
                 }
-                item {
-                    Text(words("Mes profils", "My profiles"), Modifier.padding(top = 8.dp),
-                        fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                }
                 if (shelf.items.isEmpty()) item {
-                    Text(words("Enregistre tes réglages actuels pour les retrouver ici.",
-                        "Save your current settings to find them here."), color = Luna.muted)
+                    LunaEmpty(Icons.Rounded.Layers, sky.accent, words("Aucun profil", "No profiles"))
                 }
                 items(shelf.items, key = { it.id }) { profile ->
                     var menu by remember { mutableStateOf(false) }
@@ -217,11 +212,6 @@ class ProfilesSection : Routes.Route() {
                             }
                         }
                     }
-                }
-                item {
-                    Text(words("Les profils conservent les réglages d’affichage, de caméra, de lecture, de formats et de rappels. La langue, les dossiers, les comptes et les scripts restent séparés.",
-                        "Profiles save display, camera, playback, format and reminder preferences. Language, folders, accounts and scripts stay separate."),
-                        Modifier.padding(top = 8.dp), color = Luna.muted, fontSize = 13.sp, lineHeight = 19.sp)
                 }
             }
         }
@@ -284,8 +274,6 @@ class ProfilesSection : Routes.Route() {
                                     color = colors.primary, fontSize = 14.sp)
                             }
                         }
-                        if (plan.changes.isNotEmpty()) Text(words("Tu pourras annuler ce changement avec Retour arrière.",
-                            "Use Undo changes to return to your current settings."), color = Luna.muted, fontSize = 13.sp)
                     }
                 },
                 confirmButton = {

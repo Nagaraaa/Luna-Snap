@@ -246,7 +246,7 @@ class ThemingRoot: Routes.Route() {
     @Composable
     private fun ThemeTools() {
         Column(Modifier.fillMaxWidth().padding(horizontal=11.dp,vertical=8.dp)) {
-            Text(words("Ambiance de Luna Snap","Luna Snap appearance"),fontSize=20.sp,
+            Text(words("Apparence et gestes","Appearance and gestures"),fontSize=20.sp,
                 fontWeight=FontWeight.Bold,letterSpacing=(-.4).sp)
             Spacer(Modifier.height(15.dp))
             SkyChooser(context.translation.loadedLocale.language=="fr")
@@ -338,7 +338,7 @@ class ThemingRoot: Routes.Route() {
                         ) {
                             Text(text = theme.name, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 20.sp)
                             theme.author?.takeIf { it.isNotBlank() }?.let {
-                                Text(text = "by $it", lineHeight = 15.sp, fontWeight = FontWeight.Light, fontSize = 12.sp)
+                                Text(text = words("Par $it", "By $it"), lineHeight = 15.sp, fontWeight = FontWeight.Light, fontSize = 12.sp)
                             }
                         }
 
@@ -408,6 +408,8 @@ class ThemingRoot: Routes.Route() {
         val coroutineScope = rememberCoroutineScope()
         val titles = listOf(words("Mes thèmes","Installed themes"), words("Catalogue","Catalog"))
         val pagerState = rememberPagerState { titles.size }
+        val tick = me.rhunk.snapenhance.ui.manager.selectionTick()
+        val animate = me.rhunk.snapenhance.ui.manager.LocalSky.current.animate
         currentPage = pagerState.currentPage
 
         Column {
@@ -423,8 +425,9 @@ class ThemingRoot: Routes.Route() {
                     Tab(
                         selected = pagerState.currentPage == index,
                         onClick = {
+                            if (pagerState.currentPage != index) tick()
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
+                                if (animate) pagerState.animateScrollToPage(index) else pagerState.scrollToPage(index)
                             }
                         },
                         text = {
