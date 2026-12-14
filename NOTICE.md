@@ -8,7 +8,7 @@ Le 13 décembre 2026, Nagaraaa a adapté les sources de [Hellman6669/SE-Extended
 
 | Composant | Changements |
 | --- | --- |
-| Application | Nouvel identifiant Android, icône, accueil et thèmes. Partage de fichiers restreint et autorisation des scripts par empreinte. |
+| Application | Interface Horizons, profils, diagnostic, maintenance et éditeur de scripts. Autorisation par empreinte et contrôle des copies de médias. |
 | Core | Contrôle des sélections avant confirmation et traitement des médias sur la boucle locale. |
 | Common | Filtrage des options et validation des en-têtes de scripts. |
 | Manager | Vérification hors ligne des certificats avec Android apksig, en remplacement de l’installation d’APK. |

@@ -24,6 +24,12 @@ Luna Snap lit l’en-tête sans exécuter le script. À chaque chargement, elle 
 - Si le contenu change, tu dois autoriser à nouveau le script.
 - Révoquer l’accès ne peut pas annuler les effets d’un script déjà exécuté.
 
+## Récupération
+
+Dans **Accueil → Maintenance**, tu peux suspendre les scripts et revenir à une configuration précédente. Après un plantage détecté par Luna, les scripts restent en pause jusqu’à ta confirmation.
+
+Les trois dernières configurations distinctes restent dans le stockage privé de Luna. Elles peuvent contenir des chemins de dossiers et des réglages sensibles. La restauration remplace les réglages actuels et suspend les scripts. Le journal de maintenance conserve au maximum 32 événements datés, sans contenu de message ni code.
+
 ## Fichiers et réseau
 
 La sauvegarde Android est désactivée. Les aperçus partagés proviennent d’un dossier privé du cache, avec un accès temporaire en lecture.

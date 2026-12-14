@@ -28,11 +28,11 @@ Sous Linux et macOS, remplace `.\gradlew.bat` par `./gradlew`.
 ## Tests et analyse statique
 
 ```powershell
-.\gradlew.bat :app:testArmv8DebugUnitTest :core:testDebugUnitTest :manager:testDebugUnitTest
+.\gradlew.bat :app:testArmv8DebugUnitTest :core:testDebugUnitTest :manager:testDebugUnitTest :common:testDebugUnitTest :mapper:testDebugUnitTest
 .\gradlew.bat :app:lintArmv8Debug :core:lintDebug :common:lintDebug :mapper:lintDebug :manager:lintDebug
 ```
 
-Ces contrôles s’exécutent sur le PC. Ils couvrent les scripts, la sélection d’amis et les empreintes des certificats. Les interactions avec Snapchat demandent des tests distincts.
+Les tests locaux couvrent notamment les profils, les scripts, les sauvegardes et la copie des médias. Ils ne valident pas la compatibilité avec Snapchat.
 
 ## Modules
 

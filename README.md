@@ -8,28 +8,27 @@
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/accueil.png"><img src="docs/screenshots/accueil.png" width="31%" alt="Accueil de Luna Snap sous une aurore boréale, avec la recherche et les raccourcis"></a>&nbsp;
-  <a href="docs/screenshots/fonctions.png"><img src="docs/screenshots/fonctions.png" width="31%" alt="Fonctions classées par catégorie, dont la messagerie et la caméra"></a>&nbsp;
-  <a href="docs/screenshots/paysages.png"><img src="docs/screenshots/paysages.png" width="31%" alt="Choix du paysage Clair de lune et réglage des animations"></a>
-  <br>
-  <sub>Horizons · Interface en développement</sub>
+  <a href="docs/screenshots/accueil.png"><img src="docs/screenshots/accueil.png" width="31%" alt="Accueil de Luna Snap"></a>&nbsp;
+  <a href="docs/screenshots/fonctions.png"><img src="docs/screenshots/fonctions.png" width="31%" alt="Recherche, filtres et favoris"></a>&nbsp;
+  <a href="docs/screenshots/maintenance.png"><img src="docs/screenshots/maintenance.png" width="31%" alt="Stockage, récupération et sauvegardes"></a>
 </p>
 
-## 🌙 Fonctionnalités
+## 🌙 Dans Luna Snap
 
-- Choisis tes **raccourcis** sur l’accueil et recherche un réglage par son nom.
-- Vérifie la **liste des amis** avant de confirmer une action groupée.
-- Gère tes **scripts locaux**. Chaque modification demande ton accord.
-- Contrôle la **signature d’un APK** hors ligne avec Luna Snap Manager.
+- **Fonctions** · Recherche, favoris et historique des réglages.
+- **Profils** · Compare les changements avant de les appliquer.
+- **Scripts** · Éditeur JavaScript, console et autorisation par version.
+- **Maintenance** · Trois sauvegardes locales et un mode de récupération sans scripts.
 
-> ⚠️ **Version 0.1.0 expérimentale.** Compatibilité avec Snapchat non vérifiée. [Risque de blocage du compte](https://help.snapchat.com/hc/fr-fr/articles/7012343686932-Puis-je-utiliser-des-applications-et-modules-tiers-avec-Snapchat)
+> ⚠️ Version expérimentale. Compatibilité avec Snapchat non vérifiée. [Risque de blocage du compte](https://help.snapchat.com/hc/fr-fr/articles/7012343686932-Puis-je-utiliser-des-applications-et-modules-tiers-avec-Snapchat)
 
 ## 🛠️ Compilation
 
 JDK 21 · SDK Android 35 · [Guide de compilation et tests](docs/BUILD.md)
 
 ```sh
-./gradlew :app:assembleArmv8Debug :manager:assembleDebug
+./gradlew :app:assembleArmv8Debug
+./gradlew :manager:assembleDebug
 ```
 
-[Signaler une faille](SECURITY.md) · [Crédits et licences](NOTICE.md)
+[Sécurité](SECURITY.md) · [Crédits et licences](NOTICE.md)
