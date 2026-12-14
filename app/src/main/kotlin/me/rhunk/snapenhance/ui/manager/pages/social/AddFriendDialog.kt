@@ -127,7 +127,7 @@ class AddFriendDialog(
                     .padding(end = 10.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Done),
                 leadingIcon = {
-                    Icon(Icons.Rounded.Search, contentDescription = "Search")
+                    Icon(Icons.Rounded.Search, contentDescription = context.translation["manager.dialogs.add_friend.search_hint"])
                 }
             )
         }

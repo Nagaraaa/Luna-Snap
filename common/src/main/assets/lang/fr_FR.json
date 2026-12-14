@@ -50,7 +50,11 @@
                 "config_import_success_toast": "Configuration importée avec succès",
                 "config_import_failure_toast": "Échec de l'importation de la configuration {error}",
                 "saved_config_snackbar": "Configuration enregistrée",
-                "config_export_failure_toast": "Échec de l'exportation de la configuration {error}"
+                "config_export_failure_toast": "Échec de l'exportation de la configuration {error}",
+                "older_required": "Nécessite Snapchat {version} ou une version antérieure.",
+                "newer_required": "Nécessite Snapchat {version} ou une version plus récente.",
+                "unknown_version": "Version de Snapchat inconnue. Ce réglage est indisponible.",
+                "import_adjusted": "Import terminé. Réglages ignorés ou ajustés : {count}."
             },
             "social": {
                 "streaks_expiration_short": "{hours}h",
@@ -89,7 +93,8 @@
                 "streaks_expiration_text": "Expire dans {eta}",
                 "streaks_expiration_text_expired": "Expiré",
                 "reminder_button": "Définir un rappel",
-                "delete_scope_confirm_dialog_title": "Êtes-vous sûr de vouloir supprimer ce {scope} ?"
+                "delete_scope_confirm_dialog_title": "Êtes-vous sûr de vouloir supprimer ce {scope} ?",
+                "notes_placeholder": "Ajouter une note"
             },
             "home_logs": {
                 "no_logs_hint": "Aucun journal disponible",
@@ -169,6 +174,18 @@
             },
             "theming": {
                 "no_themes_hint": "Aucun thème trouvé"
+            },
+            "manage_rule_feature": {
+                "disable_state_option": "Désactivé",
+                "disable_state_subtext": "Cette règle ne s’applique à personne.",
+                "whitelist_state_option": "Personne, sauf…",
+                "whitelist_state_subtext": "Cette règle s’applique uniquement aux amis et groupes sélectionnés ({count}).",
+                "whitelist_state_button": "Choisir les amis et groupes à inclure",
+                "blacklist_state_option": "Tout le monde, sauf…",
+                "blacklist_state_subtext": "Cette règle s’applique à tous les amis et groupes sauf ceux sélectionnés ({count}).",
+                "blacklist_state_button": "Choisir les amis et groupes à exclure",
+                "clear_list_button": "Vider la liste",
+                "dialog_clear_confirmation_text": "Vider la liste des amis et groupes sélectionnés ?"
             }
         },
         "dialogs": {
@@ -273,7 +290,7 @@
         "properties": {
             "downloader": {
                 "name": "Téléchargeur",
-                "description": "Télécharger médias de Snapchat",
+                "description": "Téléchargements et formats des médias",
                 "properties": {
                     "save_folder": {
                         "name": "Dossier d'enregistrement",
@@ -360,12 +377,26 @@
                     "auto_download_voice_notes": {
                         "name": "Téléchargement automatique des messages vocaux",
                         "description": "Télécharge automatiquement les messages vocaux lors de leur lecture"
+                    },
+                    "logging_options": {
+                        "name": "Messages de téléchargement",
+                        "description": "Choisis les messages à afficher pendant un téléchargement.",
+                        "properties": {
+                            "logging": {
+                                "name": "Étapes à afficher",
+                                "description": "Affiche les messages correspondant aux étapes sélectionnées."
+                            },
+                            "disappearing_rate": {
+                                "name": "Durée d’affichage",
+                                "description": "Entre 100 et 3 000 millisecondes."
+                            }
+                        }
                     }
                 }
             },
             "user_interface": {
                 "name": "Interface utilisateur",
-                "description": "Changer l'apparence de Snapchat",
+                "description": "Thèmes, icônes et affichage",
                 "properties": {
                     "enable_app_appearance": {
                         "name": "Activer les paramètres d'apparence de l'appli",
@@ -392,6 +423,10 @@
                             "home_tab": {
                                 "name": "Onglet d'accueil",
                                 "description": "Remplacement de l'onglet à l'ouverture"
+                            },
+                            "simple_snapchat": {
+                                "name": "Interface simplifiée",
+                                "description": "Active ou désactive la présentation simplifiée de Snapchat."
                             }
                         }
                     },
@@ -408,7 +443,7 @@
                         "description": "Masque le bouton de restauration"
                     },
                     "hide_ui_components": {
-                        "name": "Masque les composants de l'interface utilisateur",
+                        "name": "Masquer des éléments de l’interface",
                         "description": "Sélectionner quels éléments de l'interface est à masqué"
                     },
                     "disable_spotlight": {
@@ -468,13 +503,26 @@
                         "name": "Thème personnalisé"
                     },
                     "auto_close_friend_feed_menu": {
-                        "description": "Ferme automatiquement le menu Friend Feed après avoir appuyé sur un bouton de réglage"
+                        "description": "Ferme le menu du fil d’amis dès que tu choisis un réglage.",
+                        "name": "Fermer le menu après un choix"
+                    },
+                    "icon_style": {
+                        "name": "Style des icônes",
+                        "description": "Choisis le style des icônes des menus, des boutons de téléchargement et des indicateurs de message."
+                    },
+                    "hide_quick_add_suggestions": {
+                        "name": "Masquer les suggestions d’ajout rapide",
+                        "description": "Masque les suggestions de nouveaux amis."
+                    },
+                    "custom_friend_feed_label": {
+                        "name": "Titre du fil d’amis",
+                        "description": "Personnalise le titre affiché au-dessus du fil d’amis."
                     }
                 }
             },
             "messaging": {
                 "name": "Messagerie",
-                "description": "Changez la façon dont vous interagissez avec vos amis",
+                "description": "Discussions et notifications",
                 "properties": {
                     "anonymous_story_viewing": {
                         "name": "Anonymiser le visionnage des stories",
@@ -653,8 +701,8 @@
                 }
             },
             "global": {
-                "name": "Global",
-                "description": "Modifier les paramètres globaux de Snapchat",
+                "name": "Général",
+                "description": "Lecture, volume et préférences générales",
                 "properties": {
                     "snapchat_plus": {
                         "name": "Snapchat Plus",
@@ -788,14 +836,14 @@
             },
             "rules": {
                 "name": "Règles",
-                "description": "Gérer les fonctionnalités automatiques pour les personnes individuelles"
+                "description": "Réglages par contact"
             },
             "camera": {
                 "name": "Caméra",
-                "description": "Ajuster les bons réglages pour le Snap parfait",
+                "description": "Aperçu, résolution et vidéo",
                 "properties": {
                     "immersive_camera_preview": {
-                        "name": "Aperçu de la caméra immersif",
+                        "name": "Aperçu immersif de la caméra",
                         "description": "Empêche Snapchat de recadrer l'aperçu de la caméra\nCela peut faire clignoter la caméra sur certains appareils"
                     },
                     "force_camera_source_encoding": {
@@ -837,8 +885,8 @@
                 }
             },
             "streaks_reminder": {
-                "name": "Rappels des Flammes",
-                "description": "Vous informe périodiquement concernant vos flammes",
+                "name": "Rappels des flammes",
+                "description": "Fréquence et regroupement des rappels",
                 "properties": {
                     "interval": {
                         "name": "Fréquence",
@@ -856,7 +904,7 @@
             },
             "experimental": {
                 "name": "Expérimental",
-                "description": "Fonctionnalités expérimentales",
+                "description": "Options en cours de test",
                 "properties": {
                     "native_hooks": {
                         "name": "Hooks natifs",
@@ -890,6 +938,10 @@
                             "custom_emoji_font": {
                                 "name": "Police Emoji personnalisée",
                                 "description": "Vous permet d'utiliser une police emoji personnalisée. Fonctionne uniquement avec les polices .ttf"
+                            },
+                            "custom_shared_library": {
+                                "name": "Bibliothèque partagée personnalisée",
+                                "description": "Bibliothèque réservée aux essais."
                             }
                         },
                         "description": "Fonctionnalités non fiables qui se greffent au code natif de Snapchat"
@@ -1043,12 +1095,16 @@
                     "voice_note_auto_play": {
                         "name": "Note vocale Lecture automatique",
                         "description": "Lecture automatique de la note vocale suivante après la fin de la note en cours"
+                    },
+                    "friend_notes": {
+                        "name": "Notes sur les amis",
+                        "description": "Ajoute des notes aux fiches de tes amis."
                     }
                 }
             },
             "scripting": {
-                "name": "Scripting",
-                "description": "Exécuter des scripts personnalisés pour étendre Luna Snap",
+                "name": "Scripts",
+                "description": "Configuration des scripts",
                 "properties": {
                     "developer_mode": {
                         "name": "Mode Développeur",
@@ -1069,6 +1125,10 @@
                     "auto_reload": {
                         "description": "Recharge automatiquement les scripts lorsqu'ils sont modifiés",
                         "name": "Rechargement automatique"
+                    },
+                    "old_tool_box_add_view": {
+                        "name": "Ancienne boîte à outils",
+                        "description": "Utilise l’ancien affichage de la boîte à outils. Cette option est temporaire."
                     }
                 }
             },
@@ -1213,7 +1273,12 @@
                 "hide_live_location_share_button": "Supprimer le bouton de partage de la localisation en direct",
                 "hide_profile_call_buttons": "Supprimer les boutons d'appel sur le profil",
                 "hide_post_to_story_buttons": "Supprimez les boutons Publier dans votre Story avant d'envoyer un Snap",
-                "hide_map_reactions": "Supprimer les réactions de la carte"
+                "hide_map_reactions": "Supprimer les réactions de la carte",
+                "hide_snap_create_group_buttons": "Masquer les boutons de création de groupe",
+                "hide_chat_camera_button": "Masquer le bouton de la caméra dans le chat",
+                "hide_chat_gallery_button": "Masquer le bouton de la galerie dans le chat",
+                "hide_explorer_token_button": "Masquer le bouton des jetons",
+                "hide_gift_snapchat_plus_reminders": "Masquer les rappels de cadeau Snapchat+"
             },
             "edit_text_override": {
                 "bypass_text_input_limit": "Contourner la limite de saisie de texte",
@@ -1282,7 +1347,45 @@
                 "lava_flow": "Coulée de lave",
                 "amoled_dark_mode": "Mode sombre AMOLED",
                 "galaxy_glitter": "Galaxie Paillettes",
-                "cherry_bomb": "Bombe cerise"
+                "cherry_bomb": "Bombe cerise",
+                "custom": "Thèmes personnalisés (à gérer depuis les raccourcis)",
+                "material_you_light": "Material You clair (Android 12 et versions ultérieures)",
+                "material_you_dark": "Material You sombre (Android 12 et versions ultérieures)",
+                "light_blue": "Bleu clair",
+                "dark_blue": "Bleu foncé",
+                "midnight_slate": "Ardoise de minuit",
+                "earthy_autumn": "Couleurs d’automne",
+                "spicy_chili": "Piment rouge",
+                "spring_meadow": "Prairie de printemps",
+                "midnight_library": "Bibliothèque de minuit",
+                "lemon_sorbet": "Sorbet citron",
+                "cosmic_night": "Nuit cosmique",
+                "spicy_mustard": "Jaune moutarde",
+                "peppermint_candy": "Bonbon à la menthe",
+                "gingerbread_house": "Maison en pain d’épices",
+                "art_deco_glam": "Art déco",
+                "ocean_depths": "Profondeurs marines",
+                "bubblegum_pink": "Rose bonbon",
+                "firefly_night": "Nuit des lucioles",
+                "apple_orchard": "Verger",
+                "lavender_field": "Champ de lavande",
+                "lemon_drop": "Pastille au citron",
+                "modern_farmhouse": "Ferme moderne"
+            },
+            "simple_snapchat": {
+                "always_enabled": "Toujours activée",
+                "always_disabled": "Toujours désactivée"
+            },
+            "snapchat_plus": {
+                "not_subscribed": "Sans abonnement",
+                "basic": "Standard",
+                "ad_free": "Sans publicité"
+            },
+            "icon_style": {
+                "outlined": "Contour",
+                "filled": "Plein",
+                "sharp": "Angles droits",
+                "two-tone": "Bicolore"
             }
         }
     },
@@ -1404,7 +1507,8 @@
             "title": "Télécharger le média Dash",
             "segment_text": "Segment {from} - {to}"
         },
-        "dash_no_chapter": "Aucun chapitre trouvé"
+        "dash_no_chapter": "Aucun chapitre trouvé",
+        "content_saved_toast": "Enregistré !"
     },
     "streaks_reminder": {
         "notification_title": "Rappels des flammes",
@@ -1549,6 +1653,10 @@
         "theming": {
             "name": "Thèmes",
             "description": "Personnaliser l'apparence de Snapchat"
+        },
+        "disclaimer_statement": {
+            "name": "Avertissement",
+            "description": "Lire l’avertissement"
         }
     },
     "mark_as_seen": {

@@ -17,7 +17,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,6 +34,9 @@ import me.rhunk.snapenhance.common.ui.transparentTextFieldColors
 import me.rhunk.snapenhance.common.util.ktx.getUrlFromClipboard
 import me.rhunk.snapenhance.storage.*
 import me.rhunk.snapenhance.ui.manager.Routes
+import me.rhunk.snapenhance.ui.manager.Luna
+import me.rhunk.snapenhance.ui.manager.SkyChooser
+import me.rhunk.snapenhance.ui.manager.words
 import me.rhunk.snapenhance.ui.util.ActivityLauncherHelper
 import me.rhunk.snapenhance.ui.util.openFile
 import me.rhunk.snapenhance.ui.util.pagerTabIndicatorOffset
@@ -152,7 +154,7 @@ class ThemingRoot: Routes.Route() {
                 OutlinedTextField(
                     value = searchFilter.value,
                     onValueChange = { searchFilter.value = it },
-                    placeholder = { Text("Search") },
+                    placeholder = { Text(words("Rechercher","Search")) },
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(focusRequester)
@@ -175,8 +177,9 @@ class ThemingRoot: Routes.Route() {
         }
     }
 
+    private var showImportFromUrlDialog by mutableStateOf(false)
+
     override val floatingActionButton: @Composable () -> Unit = {
-        var showImportFromUrlDialog by remember { mutableStateOf(false) }
 
         if (showImportFromUrlDialog) {
             var url by remember { mutableStateOf("") }
@@ -184,7 +187,7 @@ class ThemingRoot: Routes.Route() {
 
             AlertDialog(
                 onDismissRequest = { showImportFromUrlDialog = false },
-                title = { Text("Import theme from URL") },
+                title = { Text(words("Importer un thème par lien","Import theme from URL")) },
                 text = {
                     val focusRequester = remember { FocusRequester() }
                     TextField(
@@ -226,63 +229,54 @@ class ThemingRoot: Routes.Route() {
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Import")
+                        Text(words("Importer","Import"))
                     }
                 }
             )
         }
-        Column(
-            horizontalAlignment = Alignment.End
-        ) {
-            when (currentPage) {
-                0 -> {
-                    ExtendedFloatingActionButton(
-                        onClick = {
-                            routes.editTheme.navigate()
-                        },
-                        icon = {
-                            Icon(Icons.Rounded.Add, contentDescription = null)
-                        },
-                        text = {
-                            Text("New theme")
+        if (currentPage == 1) {
+            ExtendedFloatingActionButton(
+                onClick = { routes.manageRepos.navigate() },
+                icon = { Icon(Icons.Rounded.Public, contentDescription = null) },
+                text = { Text(words("Gérer les dépôts","Manage repositories")) }
+            )
+        }
+    }
+
+    @Composable
+    private fun ThemeTools() {
+        Column(Modifier.fillMaxWidth().padding(horizontal=11.dp,vertical=8.dp)) {
+            Text(words("Ambiance de Luna Snap","Luna Snap appearance"),fontSize=20.sp,
+                fontWeight=FontWeight.Bold,letterSpacing=(-.4).sp)
+            Spacer(Modifier.height(15.dp))
+            SkyChooser(context.translation.loadedLocale.language=="fr")
+            HorizontalDivider(Modifier.padding(vertical=15.dp))
+            Text(words("Thèmes Snapchat","Snapchat themes"),fontSize=20.sp,
+                fontWeight=FontWeight.Bold,letterSpacing=(-.4).sp)
+            Spacer(Modifier.height(15.dp))
+            Button(onClick={routes.editTheme.navigate()},
+                modifier=Modifier.fillMaxWidth().heightIn(min=51.dp)) {
+                Icon(Icons.Rounded.Add,null,Modifier.size(21.dp))
+                Spacer(Modifier.width(7.dp))
+                Text(words("Créer un thème","New theme"),fontWeight=FontWeight.Bold)
+            }
+            Row(Modifier.fillMaxWidth().padding(top=10.dp).height(IntrinsicSize.Min),
+                horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                listOf(Icons.Rounded.Upload,Icons.Rounded.Link)
+                    .forEachIndexed { index, icon ->
+                        FilledTonalButton(
+                            onClick={if(index==0) importTheme() else showImportFromUrlDialog=true},
+                            modifier=Modifier.weight(1f).fillMaxHeight().heightIn(min=48.dp),
+                            colors=ButtonDefaults.filledTonalButtonColors(
+                                containerColor=MaterialTheme.colorScheme.surface,
+                                contentColor=MaterialTheme.colorScheme.onSurface),
+                            contentPadding=PaddingValues(horizontal=10.dp,vertical=10.dp)
+                        ) {
+                            Icon(icon,null,Modifier.size(19.dp),tint=MaterialTheme.colorScheme.primary)
+                            Spacer(Modifier.width(6.dp))
+                            Text(if(index==0) words("Depuis un fichier","From a file") else words("Depuis un lien","From a link"), fontSize=13.sp)
                         }
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    ExtendedFloatingActionButton(
-                        onClick = {
-                            importTheme()
-                        },
-                        icon = {
-                            Icon(Icons.Rounded.Upload, contentDescription = null)
-                        },
-                        text = {
-                            Text("Import from file")
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    ExtendedFloatingActionButton(
-                        onClick = { showImportFromUrlDialog = true },
-                        icon = {
-                            Icon(Icons.Rounded.Link, contentDescription = null)
-                        },
-                        text = {
-                            Text("Import from URL")
-                        }
-                    )
-                }
-                1 -> {
-                    ExtendedFloatingActionButton(
-                        onClick = {
-                            routes.manageRepos.navigate()
-                        },
-                        icon = {
-                            Icon(Icons.Rounded.Public, contentDescription = null)
-                        },
-                        text = {
-                            Text("Manage repositories")
-                        }
-                    )
-                }
+                    }
             }
         }
     }
@@ -308,17 +302,13 @@ class ThemingRoot: Routes.Route() {
             contentPadding = PaddingValues(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            item {
-                if (themes.isEmpty()) {
-                    Text(
-                        text = translation["no_themes_hint"],
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Light
-                    )
+            if (searchFilter.value.isBlank()) item { ThemeTools() }
+            if (themes.isEmpty()) {
+                item {
+                    Text(if (searchFilter.value.isBlank()) words("Aucun thème installé","No installed themes")
+                        else translation["no_themes_hint"], color=Luna.muted,
+                        modifier=Modifier.fillMaxWidth().padding(18.dp),fontSize=14.sp,
+                        textAlign=androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
             items(themes, key = { it.id }) { theme ->
@@ -380,7 +370,7 @@ class ThemingRoot: Routes.Route() {
                     }
                     AlertDialog(
                         onDismissRequest = { showSettings = false },
-                        title = { Text("Theme settings") },
+                        title = { Text(words("Réglages du thème","Theme settings")) },
                         text = {
                             Column(
                                 modifier = Modifier.fillMaxWidth(),
@@ -416,7 +406,7 @@ class ThemingRoot: Routes.Route() {
     @OptIn(ExperimentalFoundationApi::class)
     override val content: @Composable (NavBackStackEntry) -> Unit = {
         val coroutineScope = rememberCoroutineScope()
-        val titles = remember { listOf("Installed Themes", "Catalog") }
+        val titles = listOf(words("Mes thèmes","Installed themes"), words("Catalogue","Catalog"))
         val pagerState = rememberPagerState { titles.size }
         currentPage = pagerState.currentPage
 

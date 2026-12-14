@@ -277,7 +277,7 @@ class MessagingPreview: Routes.Route() {
 
         if (selectedMessages.isNotEmpty()) {
             IconButton(onClick = { selectedMessages.clear() }) {
-                Icon(imageVector = Icons.Rounded.Close, contentDescription = "Close")
+                Icon(imageVector = Icons.Rounded.Close, contentDescription = context.translation["modal_option.close"])
             }
         }
 

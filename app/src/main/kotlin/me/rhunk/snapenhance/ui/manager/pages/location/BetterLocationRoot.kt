@@ -31,6 +31,7 @@ import me.rhunk.snapenhance.storage.addOrUpdateLocationCoordinate
 import me.rhunk.snapenhance.storage.getLocationCoordinates
 import me.rhunk.snapenhance.storage.removeLocationCoordinate
 import me.rhunk.snapenhance.ui.manager.Routes
+import me.rhunk.snapenhance.ui.manager.words
 import me.rhunk.snapenhance.ui.util.AlertDialogs
 import me.rhunk.snapenhance.ui.util.DialogProperties
 import me.rhunk.snapenhance.ui.util.coil.BitmojiImage
@@ -326,7 +327,7 @@ class BetterLocationRoot : Routes.Route() {
                                 addSavedCoordinateDialog = true
                             }
                         ) {
-                            Icon(Icons.Rounded.Add, contentDescription = "Add")
+                            Icon(Icons.Rounded.Add, contentDescription = words("Ajouter", "Add"))
                         }
                     }
                 }
@@ -447,13 +448,13 @@ class BetterLocationRoot : Routes.Route() {
                             FilledIconButton(onClick = {
                                 showEditDialog = true
                             }) {
-                                Icon(Icons.Rounded.Edit, contentDescription = "Delete")
+                                Icon(Icons.Rounded.Edit, contentDescription = words("Modifier", "Edit"))
                             }
                             Spacer(modifier = Modifier.width(4.dp))
                             FilledIconButton(onClick = {
                                 showDeleteDialog = true
                             }) {
-                                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete")
+                                Icon(Icons.Rounded.DeleteOutline, contentDescription = words("Supprimer", "Delete"))
                             }
                         }
                     }

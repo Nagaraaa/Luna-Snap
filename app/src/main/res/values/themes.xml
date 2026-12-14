@@ -4,7 +4,8 @@
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
-        <item name="android:navigationBarColor">#0D0F1E</item>
+        <item name="android:navigationBarColor">#0D1023</item>
+        <item name="android:statusBarColor">#161630</item>
         <item name="android:textColor">@color/primaryText</item>
         <item name="android:editTextColor">@color/primaryText</item>
         <item name="android:alertDialogTheme">@android:style/Theme.DeviceDefault.Dialog.Alert</item>

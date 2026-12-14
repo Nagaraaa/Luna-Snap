@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import me.rhunk.snapenhance.common.bridge.wrapper.LocaleWrapper
 import me.rhunk.snapenhance.ui.setup.screens.SetupScreen
-import me.rhunk.snapenhance.ui.util.ObservableMutableState
 import java.util.Locale
 
 
@@ -36,7 +35,8 @@ class PickLanguageScreen : SetupScreen(){
         LocaleWrapper.fetchAvailableLocales(context.androidContext)
     }
 
-    private lateinit var selectedLocale: ObservableMutableState<String>
+    internal var selectedLocale by mutableStateOf("")
+        private set
 
     private fun getLocaleDisplayName(locale: String): String {
         locale.split("_").let {
@@ -58,20 +58,14 @@ class PickLanguageScreen : SetupScreen(){
     }
 
     override fun onLeave() {
-        context.config.locale = selectedLocale.value
+        context.config.locale = selectedLocale
         context.config.writeConfig()
     }
 
     override fun init() {
         val deviceLocale = Locale.getDefault().toString()
-        selectedLocale =
-            ObservableMutableState(
-                defaultValue = availableLocales.firstOrNull {
-                        locale -> locale == deviceLocale
-                } ?: LocaleWrapper.DEFAULT_LOCALE
-            ) { _, newValue ->
-                setLocale(newValue)
-            }.also { reloadTranslation(it.value) }
+        selectedLocale = availableLocales.firstOrNull { it == deviceLocale } ?: LocaleWrapper.DEFAULT_LOCALE
+        reloadTranslation(selectedLocale)
     }
 
     @Composable
@@ -99,7 +93,8 @@ class PickLanguageScreen : SetupScreen(){
                                     .height(70.dp)
                                     .fillMaxWidth()
                                     .clickable {
-                                        selectedLocale.value = locale
+                                        selectedLocale = locale
+                                        setLocale(locale)
                                         isDialog = false
                                     },
                                 contentAlignment = Alignment.Center
@@ -125,7 +120,7 @@ class PickLanguageScreen : SetupScreen(){
             Button(onClick = {
                 isDialog = true
             }) {
-                Text(text = remember(selectedLocale.value) { getLocaleDisplayName(selectedLocale.value) }, fontSize = 16.sp,
+                Text(text = remember(selectedLocale) { getLocaleDisplayName(selectedLocale) }, fontSize = 16.sp,
                     fontWeight = FontWeight.Normal)
             }
         }

@@ -96,7 +96,9 @@
                 "config_export_failure_toast": "Failed to export config {error}",
                 "saved_config_snackbar": "Config saved",
                 "older_required": "This feature requires Snapchat v{version} or older to work correctly",
-                "newer_required": "This feature requires Snapchat v{version} or newer to work correctly"
+                "newer_required": "This feature requires Snapchat v{version} or newer to work correctly",
+                "unknown_version": "Snapchat version unknown. This setting is unavailable.",
+                "import_adjusted": "Import complete. Settings skipped or adjusted: {count}."
             },
             "manage_rule_feature": {
                 "disable_state_option": "Disabled",

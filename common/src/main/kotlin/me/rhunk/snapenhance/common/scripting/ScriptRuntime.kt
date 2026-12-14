@@ -16,12 +16,15 @@ open class ScriptRuntime(
     val logger = ScriptingLogger(logger)
 
     lateinit var scripting: IScripting
+    var onModuleError: ((String) -> Unit)? = null
     var buildModuleObject: ScriptableObject.(JSModule) -> Unit = {}
 
-    private val modules = mutableMapOf<String, JSModule>()
+    private val modules = java.util.Collections.synchronizedMap(linkedMapOf<String, JSModule>())
+
+    fun loadedPaths() = synchronized(modules) { modules.keys.toList() }
 
     fun eachModule(f: JSModule.() -> Unit) {
-        modules.values.forEach { module ->
+        synchronized(modules) { modules.values.toList() }.forEach { module ->
             runCatching {
                 module.f()
             }.onFailure {
@@ -31,7 +34,7 @@ open class ScriptRuntime(
     }
 
     fun getModuleByName(name: String): JSModule? {
-        return modules.values.find { it.moduleInfo.name == name }
+        return synchronized(modules) { modules.values.find { it.moduleInfo.name == name } }
     }
 
     fun removeModule(scriptPath: String) {

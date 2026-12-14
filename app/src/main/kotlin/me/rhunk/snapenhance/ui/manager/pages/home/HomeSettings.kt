@@ -2,11 +2,16 @@ package me.rhunk.snapenhance.ui.manager.pages.home
 
 import android.content.SharedPreferences
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.*
+import me.rhunk.snapenhance.ui.manager.Luna
+import me.rhunk.snapenhance.ui.manager.LunaBadge
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -92,31 +97,25 @@ class HomeSettings : Routes.Route() {
             }
         }
 
-        ShiftedRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 55.dp)
-                .clickable {
-                    takeAction()
-                },
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(text = context.translation["actions.$key.name"], fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 20.sp)
-                context.translation.getOrNull("actions.$key.description")?.let { Text(text = it, fontSize = 12.sp, fontWeight = FontWeight.Light, lineHeight = 15.sp) }
+        val icon = EnumAction.entries.firstOrNull { it.key == key }?.icon ?: when (key) {
+            "change_language" -> Icons.Rounded.Language
+            "regen_mappings" -> Icons.Rounded.Refresh
+            else -> Icons.Rounded.Info
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
+            .clip(Luna.shape).background(MaterialTheme.colorScheme.surface).border(1.dp,MaterialTheme.colorScheme.outlineVariant,Luna.shape)
+            .clickable { takeAction() }.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            LunaBadge(icon,Luna.color(key))
+            Column(Modifier.weight(1f).padding(horizontal=12.dp)) {
+                val disclaimer = key == "disclaimer_statement" && context.translation.loadedLocale.language == "fr"
+                val title = if (disclaimer) "Avertissement" else context.translation["actions.$key.name"]
+                Text(title,fontSize=16.sp,fontWeight=FontWeight.SemiBold,lineHeight=21.sp)
+                val hint = if (disclaimer) "Relire les risques liés au module" else
+                    context.translation.getOrNull("actions.$key.description")
+                hint?.let { Text(it,Modifier.padding(top=3.dp),color=Luna.muted,fontSize=13.sp,lineHeight=17.sp) }
             }
-            IconButton(onClick = { takeAction() },
-                modifier = Modifier.padding(end = 2.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+            Icon(Icons.Rounded.NorthEast,null,Modifier.size(18.dp),tint=Luna.muted)
         }
     }
 

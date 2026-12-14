@@ -7,6 +7,17 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -17,6 +28,14 @@ import me.rhunk.snapenhance.common.ui.AppMaterialTheme
 class MainActivity : ComponentActivity() {
     private lateinit var navController: NavHostController
     private lateinit var managerContext: RemoteSideContext
+    private lateinit var displayedLocale: String
+
+    override fun onResume() {
+        super.onResume()
+        managerContext.activity = this
+        // Setup shares the context. Rebuild routes that cached translated labels in the old locale.
+        if (displayedLocale != managerContext.translation.userLocale) recreate()
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -36,9 +55,10 @@ class MainActivity : ComponentActivity() {
 
         managerContext = SharedContextHolder.remote(this).apply {
             activity = this@MainActivity
-            checkForRequirements()
+            if (!config.needsRecovery) checkForRequirements()
         }
 
+        displayedLocale = managerContext.translation.userLocale
         val routes = Routes(managerContext)
         routes.getRoutes().forEach { it.init() }
 
@@ -49,15 +69,51 @@ class MainActivity : ComponentActivity() {
                     it.navController = navController
                 })
             }
-            val startDestination = remember { intent.getStringExtra("route") ?: routes.home.routeInfo.id }
+            val startDestination = remember {
+                if (managerContext.config.needsRecovery) routes.home.routeInfo.id
+                else intent.getStringExtra("route") ?: routes.home.routeInfo.id
+            }
 
-            AppMaterialTheme {
+            LunaMaterial(managerContext) {
                 Scaffold(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    topBar = { navigation.TopBar() },
+                    modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(
+                        0f to lerp(MaterialTheme.colorScheme.background,MaterialTheme.colorScheme.primary,.066f), .38f to MaterialTheme.colorScheme.background, 1f to MaterialTheme.colorScheme.background
+                    )),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
                     bottomBar = { navigation.BottomBar() },
                     floatingActionButton = { navigation.FloatingActionButton() }
-                ) { innerPadding -> navigation.Content(innerPadding, startDestination) }
+                ) { innerPadding ->
+                    navigation.Content(innerPadding, startDestination)
+                    androidx.compose.runtime.LaunchedEffect(navController) {
+                        if (managerContext.config.needsRecovery && navController.currentDestination?.route != routes.maintenance.routeInfo.id) {
+                            routes.maintenance.navigate()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun LunaMaterial(context: RemoteSideContext, content: @Composable () -> Unit) {
+    val skies = remember(context) { SkyPreferences(context.sharedPreferences) }
+    CompositionLocalProvider(LocalSky provides skies) {
+        val sky = skies.sky
+        val accent by animateColorAsState(sky.accent, tween(360), label="Luna accent")
+        val background by animateColorAsState(sky.canvas, tween(360), label="Nightfall")
+        val surface by animateColorAsState(sky.surface, tween(360), label="Luna surface")
+        AppMaterialTheme {
+            val palette = MaterialTheme.colorScheme.copy(
+                background=background, surface=surface, surfaceVariant=lerp(surface,accent,.09f),
+                onSurfaceVariant=Luna.muted, primary=accent, secondary=accent, onPrimary=Luna.ink,
+                primaryContainer=sky.highlight, onPrimaryContainer=Color.White,
+                surfaceContainer=surface, surfaceContainerLow=surface,
+                surfaceContainerHigh=lerp(surface,accent,.06f), outlineVariant=lerp(surface,accent,.13f)
+            )
+            MaterialTheme(colorScheme=palette) {
+                content()
             }
         }
     }

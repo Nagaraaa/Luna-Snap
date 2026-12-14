@@ -29,6 +29,8 @@ import me.rhunk.snapenhance.common.bridge.wrapper.LocaleWrapper
 import me.rhunk.snapenhance.common.bridge.wrapper.LoggerWrapper
 import me.rhunk.snapenhance.common.bridge.wrapper.MappingsWrapper
 import me.rhunk.snapenhance.common.config.ModConfig
+import me.rhunk.snapenhance.ui.manager.pages.features.FeatureHistory
+import me.rhunk.snapenhance.common.config.ProfileStore
 import me.rhunk.snapenhance.common.logger.fatalCrash
 import me.rhunk.snapenhance.common.util.constantLazyBridge
 import me.rhunk.snapenhance.common.util.getPurgeTime
@@ -43,6 +45,8 @@ import me.rhunk.snapenhance.ui.manager.data.SnapchatAppInfo
 import me.rhunk.snapenhance.ui.overlay.RemoteOverlay
 import me.rhunk.snapenhance.ui.setup.Requirements
 import me.rhunk.snapenhance.ui.setup.SetupActivity
+import me.rhunk.snapenhance.maintenance.Incident
+import me.rhunk.snapenhance.maintenance.Maintenance
 import java.io.ByteArrayInputStream
 import java.lang.ref.WeakReference
 import java.security.cert.CertificateFactory
@@ -63,7 +67,10 @@ class RemoteSideContext(
 
     val sharedPreferences: SharedPreferences get() = androidContext.getSharedPreferences("prefs", 0)
     val fileHandleManager = RemoteFileHandleManager(this)
-    val config = ModConfig(androidContext, constantLazyBridge { fileHandleManager })
+    internal val maintenance = Maintenance(androidContext)
+    val profiles = ProfileStore(androidContext.noBackupFilesDir.resolve("settings-profiles"))
+    internal val featureHistory = FeatureHistory(androidContext.noBackupFilesDir.resolve("feature-changes-v1.json"))
+    val config = ModConfig(androidContext, constantLazyBridge { fileHandleManager }, profiles, featureHistory::saved)
     val translation = LocaleWrapper(constantLazyBridge { fileHandleManager })
     val mappings = MappingsWrapper(constantLazyBridge { fileHandleManager })
     val taskManager = TaskManager(this)
@@ -101,6 +108,11 @@ class RemoteSideContext(
                 log.init()
                 log.verbose("Loading RemoteSideContext")
                 config.load()
+                if (config.needsRecovery) {
+                    maintenance.report(Incident.CONFIG)
+                    scriptManager.setPaused(true)
+                }
+                if (config.backupFailed) maintenance.report(Incident.BACKUP)
                 launch {
                     mappings.apply {
                         init(androidContext)
@@ -112,6 +124,10 @@ class RemoteSideContext(
                 }
                 database.init()
                 streaksReminder.init()
+                if (!maintenance.paused.value && !maintenance.starting(true)) {
+                    maintenance.report(Incident.STORAGE)
+                    scriptManager.setPaused(true)
+                }
                 scriptManager.init()
                 launch {
                     taskManager.init()
@@ -130,8 +146,11 @@ class RemoteSideContext(
             androidContext.fatalCrash(it)
         }
 
-        scriptManager.runtime.eachModule {
-            callFunction("module.onSnapEnhanceLoad", androidContext)
+        if (!maintenance.paused.value) {
+            scriptManager.runtime.eachModule {
+                callFunction("module.onSnapEnhanceLoad", androidContext)
+            }
+            if (!maintenance.starting(false)) maintenance.report(Incident.STORAGE)
         }
     }
 

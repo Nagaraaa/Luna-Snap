@@ -26,6 +26,7 @@ import me.rhunk.snapenhance.R
 import me.rhunk.snapenhance.RemoteSideContext
 import me.rhunk.snapenhance.common.ui.createComposeView
 import me.rhunk.snapenhance.ui.manager.Navigation
+import me.rhunk.snapenhance.ui.manager.LunaMaterial
 import me.rhunk.snapenhance.ui.manager.Routes
 
 
@@ -56,14 +57,13 @@ class RemoteOverlay(
 
         val navigation = remember { Navigation(context, navHostController) }
 
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            topBar = { navigation.TopBar() }
-        ) { innerPadding ->
-            navigation.Content(
-                innerPadding,
-                startDestination = remember { startRoute(navigation.routes).routeInfo.id }
-            )
+        LunaMaterial(context) {
+            Scaffold(containerColor = MaterialTheme.colorScheme.background) { innerPadding ->
+                navigation.Content(
+                    innerPadding,
+                    startDestination = remember { startRoute(navigation.routes).routeInfo.id }
+                )
+            }
         }
     }
 

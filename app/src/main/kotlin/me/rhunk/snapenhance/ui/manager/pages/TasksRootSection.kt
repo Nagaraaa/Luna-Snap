@@ -25,11 +25,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
-import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavBackStackEntry
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
-import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import me.rhunk.snapenhance.bridge.DownloadCallback
@@ -42,32 +41,25 @@ import me.rhunk.snapenhance.download.DownloadProcessor
 import me.rhunk.snapenhance.download.FFMpegProcessor
 import me.rhunk.snapenhance.task.*
 import me.rhunk.snapenhance.ui.manager.Routes
-import me.rhunk.snapenhance.ui.util.OnLifecycleEvent
+import me.rhunk.snapenhance.ui.manager.Luna
+import me.rhunk.snapenhance.ui.manager.LunaEmpty
+import me.rhunk.snapenhance.ui.manager.words
 import me.rhunk.snapenhance.ui.util.coil.cacheKey
 import java.io.File
 import java.util.UUID
 import kotlin.math.absoluteValue
 
 class TasksRootSection : Routes.Route() {
-    private var activeTasks by mutableStateOf(listOf<PendingTask>())
-    private lateinit var recentTasks: MutableList<Task>
     private val taskSelection = mutableStateListOf<Pair<Task, DocumentFile?>>()
-
-    private fun fetchActiveTasks(scope: CoroutineScope = context.coroutineScope) {
-        scope.launch(Dispatchers.IO) {
-            activeTasks = context.taskManager.getActiveTasks().values.sortedByDescending { it.taskId }.toMutableList()
-        }
-    }
 
     private fun mergeSelection(selection: List<Pair<Task, DocumentFile>>) {
         val firstTask = selection.first().first
 
         val taskHash = UUID.randomUUID().toString().longHashCode().absoluteValue.toString(16)
         val pendingTask = context.taskManager.createPendingTask(
-            Task(TaskType.DOWNLOAD, "Merge ${selection.size} files", firstTask.author, taskHash)
+            Task(TaskType.DOWNLOAD, words("Fusion de ${selection.size} fichiers", "Merge ${selection.size} files"), firstTask.author, taskHash)
         )
         pendingTask.status = TaskStatus.RUNNING
-        fetchActiveTasks()
 
         context.coroutineScope.launch {
             val filesToMerge = mutableListOf<File>()
@@ -78,7 +70,7 @@ class TasksRootSection : Routes.Route() {
                 }
 
                 runCatching {
-                    pendingTask.updateProgress("Copying ${documentFile.name}")
+                    pendingTask.updateProgress(words("Copie de ${documentFile.name}", "Copying ${documentFile.name}"))
                     context.androidContext.contentResolver.openInputStream(documentFile.uri)?.use { inputStream ->
                         //copy with progress
                         val length = documentFile.length().toFloat()
@@ -87,7 +79,7 @@ class TasksRootSection : Routes.Route() {
                             var read: Int
                             while (inputStream.read(buffer).also { read = it } != -1) {
                                 outputStream.write(buffer, 0, read)
-                                pendingTask.updateProgress("Copying ${documentFile.name}", (outputStream.channel.position().toFloat() / length * 100f).toInt())
+                                pendingTask.updateProgress(words("Copie de ${documentFile.name}", "Copying ${documentFile.name}"), (outputStream.channel.position().toFloat() / length * 100f).toInt())
                             }
                             outputStream.flush()
                             filesToMerge.add(tempFile)
@@ -154,7 +146,7 @@ class TasksRootSection : Routes.Route() {
                         taskSelection.clear()
                     }.map { it.first to it.second!! })
                 }) {
-                    Icon(Icons.Rounded.Merge, contentDescription = "Merge")
+                    Icon(Icons.Rounded.Merge, contentDescription = words("Fusionner", "Merge"))
                 }
             }
         }
@@ -162,7 +154,7 @@ class TasksRootSection : Routes.Route() {
         IconButton(onClick = {
             showConfirmDialog = true
         }) {
-            Icon(Icons.Rounded.Delete, contentDescription = "Clear tasks")
+            Icon(Icons.Rounded.Delete, contentDescription = words("Effacer les tâches", "Clear tasks"))
         }
 
         if (showConfirmDialog) {
@@ -213,24 +205,12 @@ class TasksRootSection : Routes.Route() {
                                             documentFile?.delete()
                                         }
                                     }
-                                    recentTasks.remove(task)
                                 }
-                                activeTasks = activeTasks.filter { task -> !taskSelection.map { it.first }.contains(task.task) }
                                 taskSelection.clear()
                             } else {
                                 coroutineScope.launch(Dispatchers.IO) {
                                     context.taskManager.clearAllTasks()
                                 }
-                                recentTasks.clear()
-                                activeTasks.forEach {
-                                    runCatching {
-                                        it.cancel()
-                                    }.onFailure { throwable ->
-                                        context.log.error("Failed to cancel task $it", throwable)
-                                    }
-                                }
-                                activeTasks = listOf()
-                                context.taskManager.getActiveTasks().clear()
                             }
                         }
                     ) {
@@ -253,8 +233,8 @@ class TasksRootSection : Routes.Route() {
     @Composable
     private fun TaskCard(modifier: Modifier, task: Task, pendingTask: PendingTask? = null) {
         var taskStatus by remember { mutableStateOf(task.status) }
-        var taskProgressLabel by remember { mutableStateOf<String?>(null) }
-        var taskProgress by remember { mutableIntStateOf(-1) }
+        var taskProgressLabel by remember { mutableStateOf(pendingTask?.progressLabel) }
+        var taskProgress by remember { mutableIntStateOf(pendingTask?.progress ?: -1) }
         val isSelected by remember { derivedStateOf { taskSelection.any { it.first == task } } }
 
         var documentFileMimeType by remember { mutableStateOf("") }
@@ -277,11 +257,8 @@ class TasksRootSection : Routes.Route() {
             }
         ) }
 
-        LaunchedEffect(Unit) {
+        DisposableEffect(pendingTask) {
             pendingTask?.addListener(listener)
-        }
-
-        DisposableEffect(Unit) {
             onDispose {
                 pendingTask?.removeListener(listener)
             }
@@ -367,17 +344,17 @@ class TasksRootSection : Routes.Route() {
                             )
                         } else {
                             when {
-                                !isDocumentFileReadable -> Icon(Icons.Rounded.DeleteOutline, contentDescription = "File not found")
+                                !isDocumentFileReadable -> Icon(Icons.Rounded.DeleteOutline, contentDescription = words("Fichier introuvable", "File not found"))
                                 documentFileMimeType.contains("image") -> Icon(Icons.Rounded.Image, contentDescription = "Image")
-                                documentFileMimeType.contains("video") -> Icon(Icons.Rounded.Videocam, contentDescription = "Video")
+                                documentFileMimeType.contains("video") -> Icon(Icons.Rounded.Videocam, contentDescription = words("Vidéo", "Video"))
                                 documentFileMimeType.contains("audio") -> Icon(Icons.Rounded.MusicNote, contentDescription = "Audio")
-                                else -> Icon(Icons.Rounded.FileCopy, contentDescription = "File")
+                                else -> Icon(Icons.Rounded.FileCopy, contentDescription = words("Fichier", "File"))
                             }
                         }
                     } ?: run {
                         when (task.type) {
-                            TaskType.DOWNLOAD -> Icon(Icons.Rounded.Download, contentDescription = "Download")
-                            TaskType.CHAT_ACTION -> Icon(Icons.Rounded.ChatBubble, contentDescription = "Chat Action")
+                            TaskType.DOWNLOAD -> Icon(Icons.Rounded.Download, contentDescription = words("Téléchargement", "Download"))
+                            TaskType.CHAT_ACTION -> Icon(Icons.Rounded.ChatBubble, contentDescription = words("Action de discussion", "Chat Action"))
                         }
                     }
                 }
@@ -401,7 +378,11 @@ class TasksRootSection : Routes.Route() {
                     ) {
                         if (taskStatus.isFinalStage()) {
                             if (taskStatus != TaskStatus.SUCCESS) {
-                                Text("$taskStatus", style = MaterialTheme.typography.bodySmall)
+                                Text(
+                                    if (taskStatus == TaskStatus.CANCELLED) words("Annulée", "Cancelled")
+                                    else words("Échec", "Failed"),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
                             }
                         } else {
                             taskProgressLabel?.let {
@@ -430,13 +411,13 @@ class TasksRootSection : Routes.Route() {
                                 context.log.error("Failed to cancel task $pendingTask", throwable)
                             }
                         }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Cancel")
+                            Icon(Icons.Rounded.Close, contentDescription = words("Annuler", "Cancel"))
                         }
                     } else {
                         when (taskStatus) {
-                            TaskStatus.SUCCESS -> Icon(Icons.Rounded.Check, contentDescription = "Success", tint = MaterialTheme.colorScheme.primary)
-                            TaskStatus.FAILURE -> Icon(Icons.Rounded.Error, contentDescription = "Failure", tint = MaterialTheme.colorScheme.error)
-                            TaskStatus.CANCELLED -> Icon(Icons.Rounded.Cancel, contentDescription = "Cancelled", tint = MaterialTheme.colorScheme.error)
+                            TaskStatus.SUCCESS -> Icon(Icons.Rounded.Check, contentDescription = words("Terminée", "Success"), tint = MaterialTheme.colorScheme.primary)
+                            TaskStatus.FAILURE -> Icon(Icons.Rounded.Error, contentDescription = words("Échec", "Failure"), tint = MaterialTheme.colorScheme.error)
+                            TaskStatus.CANCELLED -> Icon(Icons.Rounded.Cancel, contentDescription = words("Annulée", "Cancelled"), tint = MaterialTheme.colorScheme.error)
                             else -> {}
                         }
                     }
@@ -447,35 +428,25 @@ class TasksRootSection : Routes.Route() {
 
     override val content: @Composable (NavBackStackEntry) -> Unit = {
         val scrollState = rememberLazyListState()
-        val scope = rememberCoroutineScope()
-        recentTasks = remember { mutableStateListOf() }
-        var lastFetchedTaskId by remember { mutableStateOf(null as Long?) }
+        val manager = context.taskManager
+        val revision by manager.revision.collectAsState()
+        val activeTasks = remember(revision) { manager.getActiveTasks().values.sortedByDescending { it.taskId } }
+        val activeHashes = remember(activeTasks) { activeTasks.mapTo(hashSetOf()) { it.task.hash } }
+        val recentTasks = remember { mutableStateListOf<Task>() }
+        var nextPage by remember(revision) { mutableStateOf<Long?>(null) }
 
-        fun fetchNewRecentTasks() {
-            scope.launch(Dispatchers.IO) {
-                val tasks = context.taskManager.fetchStoredTasks(lastFetchedTaskId ?: Long.MAX_VALUE, limit = 20)
-                if (tasks.isNotEmpty()) {
-                    lastFetchedTaskId = tasks.keys.last()
-                    val activeTaskIds = activeTasks.map { it.taskId }
-                    recentTasks.addAll(tasks.filter { it.key !in activeTaskIds }.values)
-                }
-            }
+        suspend fun loadPage(before: Long, size: Int) {
+            val result = withContext(Dispatchers.IO) { manager.fetchStoredTasks(before, size + 1) }
+            val page = result.entries.take(size)
+            if (before == Long.MAX_VALUE) recentTasks.clear()
+            recentTasks.addAll(page.map { it.value })
+            nextPage = page.lastOrNull()?.key?.takeIf { result.size > size }
         }
-
-        LaunchedEffect(Unit) {
-            fetchActiveTasks(this)
+        LaunchedEffect(revision) {
+            loadPage(Long.MAX_VALUE, maxOf(20, recentTasks.size))
         }
-
         DisposableEffect(Unit) {
-            onDispose {
-                taskSelection.clear()
-            }
-        }
-
-        OnLifecycleEvent { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                fetchActiveTasks(scope)
-            }
+            onDispose { taskSelection.clear() }
         }
 
         LazyColumn(
@@ -484,28 +455,21 @@ class TasksRootSection : Routes.Route() {
         ) {
             item {
                 if (activeTasks.isEmpty() && recentTasks.isEmpty()) {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        translation["no_tasks"].let {
-                            Icon(Icons.Rounded.CheckCircle, contentDescription = it, tint = MaterialTheme.colorScheme.primary)
-                            Text(it, style = MaterialTheme.typography.bodyLarge)
-                        }
-                    }
+                    LunaEmpty(Icons.Rounded.TaskAlt,Luna.mint,translation["no_tasks"],
+                        words("Les tâches en cours et terminées apparaîtront ici.",
+                            "Active and completed tasks will appear here."))
                 }
             }
             items(activeTasks, key = { it.taskId }) {pendingTask ->
                 TaskCard(modifier = Modifier.padding(8.dp), pendingTask.task, pendingTask = pendingTask)
             }
-            items(recentTasks, key = { it.hash }) { task ->
-                TaskCard(modifier = Modifier.padding(8.dp), task)
+            items(recentTasks.filterNot { it.hash in activeHashes }, key = { it.hash }) { task ->
+                key(task.status, task.extra) { TaskCard(modifier = Modifier.padding(8.dp), task) }
             }
             item {
                 Spacer(modifier = Modifier.height(40.dp))
-                LaunchedEffect(remember { derivedStateOf { scrollState.firstVisibleItemIndex } }) {
-                    fetchNewRecentTasks()
+                nextPage?.let { cursor ->
+                    LaunchedEffect(revision, cursor) { loadPage(cursor, 20) }
                 }
             }
         }

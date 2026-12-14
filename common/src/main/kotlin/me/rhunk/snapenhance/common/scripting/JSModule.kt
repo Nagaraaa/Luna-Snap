@@ -155,6 +155,7 @@ class JSModule(
             }
 
             moduleObject.putFunction("logError") { args ->
+                scriptRuntime.onModuleError?.invoke(moduleInfo.name)
                 scriptRuntime.logger.error(argsToString(arrayOf(args?.get(0))), args?.getOrNull(1) as? Throwable ?: Throwable())
                 Undefined.instance
             }
@@ -265,6 +266,7 @@ class JSModule(
                 runCatching {
                     function.call(this, moduleObject, moduleObject, args)
                 }.onFailure {
+                    scriptRuntime.onModuleError?.invoke(moduleInfo.name)
                     scriptRuntime.logger.error("Error while calling function $name", it)
                 }
             }

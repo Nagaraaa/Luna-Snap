@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import androidx.documentfile.provider.DocumentFile
 import me.rhunk.snapenhance.RemoteSideContext
+import me.rhunk.snapenhance.maintenance.Incident
 import me.rhunk.snapenhance.bridge.scripting.AutoReloadListener
 import me.rhunk.snapenhance.bridge.scripting.IPCListener
 import me.rhunk.snapenhance.bridge.scripting.IScripting
@@ -22,11 +23,20 @@ import java.io.File
 import java.io.InputStream
 import kotlin.system.exitProcess
 
+internal class ScriptChangedException : IllegalStateException()
+
 class RemoteScriptManager(
     val context: RemoteSideContext,
 ) : IScripting.Stub() {
+    internal val console = ScriptConsole()
+    internal val drafts = ScriptDrafts(context.androidContext.noBackupFilesDir.resolve("script-drafts"))
+
     val runtime = ScriptRuntime(context.androidContext, context.log).apply {
         scripting = this@RemoteScriptManager
+        onModuleError = { name ->
+            context.maintenance.report(Incident.SCRIPT)
+            console.report(getModulePath(name) ?: name, false, ScriptIssue(ScriptProblem.RUNTIME))
+        }
     }
 
     private val approvals = context.androidContext.getSharedPreferences("luna.script.trust", 0)
@@ -36,7 +46,7 @@ class RemoteScriptManager(
         return getScriptInputStream(path) { input -> input?.use(ScriptReview::snapshot) }
     }
 
-    fun fingerprint(path: String): String? {
+    private fun fingerprint(path: String): String? {
         val bytes = snapshot(path) ?: return null
         val current = bytes.inputStream().bufferedReader().use { it.readModuleInfo() }
         if (cachedModuleInfo[path] != current) return null
@@ -48,50 +58,127 @@ class RemoteScriptManager(
         ScriptReview.accepts(bytes, approvals.getString(path, null))
     }.getOrDefault(false)
 
-    fun setApproval(path: String, expected: String?) {
+    private fun setApproval(path: String, expected: String?) {
         val edit = approvals.edit()
         if (expected == null) edit.remove(path)
         else {
-            check(fingerprint(path) == expected) { "File changed since review" }
+            if (runCatching { fingerprint(path) }.getOrNull() != expected) throw ScriptChangedException()
             edit.putString(path, expected)
         }
         check(edit.commit()) { "Cannot save script decision" }
     }
 
     private var autoReloadListener: AutoReloadListener? = null
-    private val autoReloadHandler by lazy {
-        AutoReloadHandler(context.coroutineScope) {
+    private val autoReloadHandler = AutoReloadHandler(context.coroutineScope) { name ->
+        val mode = context.config.root.scripting.autoReload.getNullable()
+        if (mode != null && !paused && approved(name)) {
             runCatching {
                 autoReloadListener?.restartApp()
-                if (context.config.root.scripting.autoReload.getNullable() == "all") {
-                    exitProcess(1)
-                }
+                if (mode == "all") exitProcess(1)
             }.onFailure {
                 context.log.warn("Failed to restart app")
                 autoReloadListener = null
             }
-        }.apply {
-            start()
+        }
+    }
+
+    private val paused get() = context.maintenance.paused.value || context.config.needsRecovery
+
+    @Synchronized internal fun setPaused(value: Boolean) {
+        check(value || !context.config.needsRecovery)
+        context.maintenance.pause(value)
+        if (value) {
+            autoReloadHandler.clear()
+            runtime.loadedPaths().forEach { path ->
+                runCatching { runtime.unload(path) }.onFailure { context.maintenance.report(Incident.SCRIPT) }
+            }
         }
     }
 
     @Volatile private var cachedModuleInfo: Map<String, ModuleInfo> = emptyMap()
     private val ipcListeners = IPCListeners()
 
-    fun getSyncedModules(): List<ModuleInfo> {
-        return cachedModuleInfo.values.toList()
+    @Synchronized
+    internal fun sync(): List<ScriptFile> {
+        val candidates = runCatching {
+            getScriptsFolder()?.listFiles().orEmpty().mapNotNull { file ->
+                val path = file.name ?: return@mapNotNull null
+                if (!path.endsWith(".js") || '/' in path || '\\' in path) null else path to file
+            }
+        }.getOrElse {
+            console.report("", false, ScriptIssue(ScriptProblem.READ))
+            emptyList()
+        }.distinctBy { it.first }.sortedBy { it.first }.map { (path, file) ->
+            runCatching {
+                val bytes = checkNotNull(context.androidContext.contentResolver.openInputStream(file.uri))
+                    .use(ScriptReview::snapshot)
+                ScriptInspector.inspect(path, bytes, syntax = false)
+            }.getOrElse {
+                ScriptFile(path, issue = ScriptIssue(if (it is IllegalArgumentException) ScriptProblem.LIMIT else ScriptProblem.READ))
+            }.copy(decision = approvals.getString(path, null))
+        }
+        val library = ScriptInspector.unique(candidates)
+        cachedModuleInfo = library.mapNotNull { item ->
+            if (item.issue == null && item.info != null) item.path to item.info else null
+        }.toMap()
+        library.forEach { item -> item.issue?.let { console.report(item.path, false, it) } }
+        return library
     }
 
-    @Synchronized
-    fun sync() {
-        val candidates = getScriptFileNames().distinct().mapNotNull { name ->
-            runCatching {
-                val bytes = snapshot(name) ?: return@mapNotNull null
-                name to bytes.inputStream().bufferedReader().use { it.readModuleInfo() }
-            }.onFailure { context.log.warn("Rejected malformed local script") }.getOrNull()
+    internal fun source(file: ScriptFile): String {
+        val bytes = if (file.draft) drafts.read(file.path) else checkNotNull(snapshot(file.path))
+        check(ScriptReview.accepts(bytes, file.digest))
+        return bytes.decodeToString(throwOnInvalidSequence = true)
+    }
+
+    internal fun review(file: ScriptFile): ScriptFile {
+        check(!file.draft && file.issue == null)
+        val checked = ScriptInspector.inspect(file.path, checkNotNull(snapshot(file.path)))
+        check(checked.digest == file.digest && checked.info == file.info)
+        return checked.copy(decision = file.decision)
+    }
+
+    @Synchronized internal fun changeApproval(file: ScriptFile, allow: Boolean) {
+        check(!file.draft)
+        if (!allow) {
+            setApproval(file.path, null)
+            unloadScript(file.path)
+            return
         }
-        val grouped = candidates.groupBy { it.second.name }
-        cachedModuleInfo = candidates.filter { grouped[it.second.name]?.size == 1 }.toMap()
+        check(!paused && file.issue == null)
+        val info = checkNotNull(file.info)
+        setApproval(file.path, checkNotNull(file.digest))
+        try {
+            unloadScript(file.path)
+            if (info.executionSides?.contains(BindingSide.MANAGER.key) != false) {
+                loadScript(file.path)
+                runtime.getModuleByName(info.name)?.callFunction("module.onSnapEnhanceLoad")
+            }
+        } catch (e: Throwable) {
+            setApproval(file.path, null)
+            unloadScript(file.path)
+            throw e
+        }
+    }
+
+    internal fun remove(file: ScriptFile, dataOnly: Boolean) {
+        val digest = checkNotNull(file.digest)
+        if (file.draft) {
+            check(!dataOnly)
+            drafts.remove(file.path, digest)
+            return
+        }
+        val target = checkNotNull(getScriptsFolder()?.findFile(file.path))
+        val bytes = context.androidContext.contentResolver.openInputStream(target.uri)?.use(ScriptReview::snapshot)
+        check(bytes != null && ScriptReview.accepts(bytes, digest))
+        if (dataOnly) {
+            val info = checkNotNull(file.info)
+            check(!file.approved && cachedModuleInfo[file.path] == info)
+            check(getModuleDataFolder(info.name).deleteRecursively())
+        } else {
+            changeApproval(file, false)
+            check(target.delete())
+        }
     }
 
     fun init() {
@@ -103,11 +190,14 @@ class RemoteScriptManager(
             )
         }
 
+        if (paused) return
         sync()
         getEnabledScripts(listOf(BindingSide.MANAGER.key)).forEach { name ->
             runCatching {
                 loadScript(name)
             }.onFailure {
+                context.maintenance.report(Incident.SCRIPT)
+                console.report(name, false, ScriptIssue(ScriptProblem.LOAD))
                 context.log.error("Failed to load script $name", it)
             }
         }
@@ -121,11 +211,12 @@ class RemoteScriptManager(
         val content = checkNotNull(getScriptContent(path)) { "Script is not approved or changed" }
         runtime.load(path, content)
         if (context.config.root.scripting.autoReload.getNullable() != null) {
-            autoReloadHandler.addFile(getScriptsFolder()?.findFile(path) ?: return)
+            autoReloadHandler.addFile(path, getScriptsFolder()?.findFile(path) ?: return)
         }
     }
 
     fun unloadScript(scriptPath: String) {
+        autoReloadHandler.remove(scriptPath)
         runtime.unload(scriptPath)
     }
 
@@ -147,11 +238,8 @@ class RemoteScriptManager(
         DocumentFile.fromTreeUri(context.androidContext, Uri.parse(context.config.root.scripting.moduleFolder.get()))
     }.getOrNull()
 
-    private fun getScriptFileNames(): List<String> {
-        return (getScriptsFolder() ?: return emptyList()).listFiles().filter { it.name?.endsWith(".js") ?: false }.map { it.name!! }
-    }
-
     private fun getEnabledScripts(sides: List<String>): List<String> {
+        if (paused) return emptyList()
         return cachedModuleInfo.entries.filter { (name, info) ->
             ScriptReview.executableFor(approved(name), info.executionSides, sides)
         }.map { it.key }
@@ -161,8 +249,9 @@ class RemoteScriptManager(
 
     override fun getScriptContent(moduleName: String): ParcelFileDescriptor? {
         // Only hand out the exact bytes that were checked. Never reopen the provider after validation.
+        if (paused) return null
         val bytes = snapshot(moduleName) ?: return null
-        if (!ScriptReview.accepts(bytes, approvals.getString(moduleName, null))) return null
+        if (paused || !ScriptReview.accepts(bytes, approvals.getString(moduleName, null))) return null
         return bytes.inputStream().toParcelFileDescriptor(context.coroutineScope)
     }
 

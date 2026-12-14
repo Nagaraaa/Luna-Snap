@@ -47,18 +47,23 @@ data class Task(
     val author: String?,
     val hash: String
 ) {
-    var changeListener: () -> Unit = {}
+    @Volatile var changeListener: () -> Unit = {}
 
     var extra: String? = null
         set(value) {
             field = value
             changeListener()
         }
-    var status: TaskStatus = TaskStatus.PENDING
+    @Volatile var status: TaskStatus = TaskStatus.PENDING
         set(value) {
             field = value
             changeListener()
         }
+}
+
+// This row has no running owner (for example after a process restart).
+internal fun Task.asHistory(): Task = apply {
+    if (!status.isFinalStage()) status = TaskStatus.FAILURE
 }
 
 class PendingTask(
@@ -76,13 +81,20 @@ class PendingTask(
     }
 
     var status
-        get() = task.status;
+        get() = task.status
         set(value) {
-            task.status = value;
-            synchronized(listeners) {
-                listeners.forEach { it.onStateChange(value) }
-            }
+            transition(value)
         }
+
+    @Synchronized
+    private fun transition(value: TaskStatus): Boolean {
+        if (task.status.isFinalStage()) return false
+        task.status = value
+        synchronized(listeners) {
+            listeners.forEach { it.onStateChange(value) }
+        }
+        return true
+    }
 
     var progressLabel: String? = null
         set(value) {
@@ -112,7 +124,7 @@ class PendingTask(
     }
 
     fun fail(reason: String) {
-        status = TaskStatus.FAILURE
+        if (!transition(TaskStatus.FAILURE)) return
         synchronized(listeners) {
             listeners.forEach { it.onCancel() }
         }
@@ -120,14 +132,14 @@ class PendingTask(
     }
 
     fun success() {
-        status = TaskStatus.SUCCESS
+        if (!transition(TaskStatus.SUCCESS)) return
         synchronized(listeners) {
             listeners.forEach { it.onSuccess() }
         }
     }
 
     fun cancel() {
-        status = TaskStatus.CANCELLED
+        if (!transition(TaskStatus.CANCELLED)) return
         synchronized(listeners) {
             listeners.forEach { it.onCancel() }
         }

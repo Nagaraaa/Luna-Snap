@@ -7,12 +7,12 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.documentfile.provider.DocumentFile
 import com.google.gson.GsonBuilder
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.job
-import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import me.rhunk.snapenhance.RemoteSideContext
+import me.rhunk.snapenhance.maintenance.Incident
 import me.rhunk.snapenhance.bridge.DownloadCallback
 import me.rhunk.snapenhance.common.Constants
 import me.rhunk.snapenhance.common.ReceiversConfig
@@ -57,6 +57,11 @@ class DownloadProcessor (
     private val callback: DownloadCallback
 ) {
 
+    private companion object {
+        val publishLock = Any()
+        val reservations = DownloadReservations()
+    }
+
     private val translation by lazy {
         remoteSideContext.translation.getCategory("download_processor")
     }
@@ -90,7 +95,7 @@ class DownloadProcessor (
     private fun newFFMpegProcessor(pendingTask: PendingTask) = FFMpegProcessor.newFFMpegProcessor(remoteSideContext, pendingTask)
 
     suspend fun saveMediaToGallery(pendingTask: PendingTask, inputFile: File, metadata: DownloadMetadata) {
-        if (coroutineContext.job.isCancelled) return
+        coroutineContext.ensureActive()
 
         runCatching {
             var fileType = FileType.fromFile(inputFile)
@@ -107,7 +112,7 @@ class DownloadProcessor (
 
                     pendingTask.updateProgress("Converting image to $format")
                     inputFile.outputStream().use {
-                        bitmap.compress(compressFormat, 100, it)
+                        check(bitmap.compress(compressFormat, 100, it))
                     }
                     fileType = FileType.fromFile(inputFile)
                 }
@@ -128,46 +133,43 @@ class DownloadProcessor (
                 }
             }
 
-            // checks if the file already exists and if it does, compares its contents with the input file, if contents differ, deletes existing file.
-            outputFileFolder.findFile(fileName)?.let { existingFile ->
+            val resolver = remoteSideContext.androidContext.contentResolver
+            val job = coroutineContext.job
+            val active = { job.ensureActive() }
+            val existing = outputFileFolder.findFile(fileName)
+            if (existing != null && existing.length() == inputFile.length()) {
                 pendingTask.updateProgress("Comparing existing media")
-                if (existingFile.length() != inputFile.length()) {
-                    existingFile.delete()
-                    return@let
+                val original = inputFile.inputStream().use { MediaCopy.digest(it, active) }
+                val same = resolver.openInputStream(existing.uri)?.use {
+                    original.contentEquals(MediaCopy.digest(it, active))
+                } == true
+                if (same) {
+                    pendingTask.task.extra = existing.uri.toString()
+                    pendingTask.success()
+                    callbackOnFailure(translation["already_downloaded_toast"])
+                    return
                 }
-
-                remoteSideContext.androidContext.contentResolver.openInputStream(existingFile.uri)?.use { existingInputStream ->
-                    val buffer1 = ByteArray(1024 * 1024)
-                    val buffer2 = ByteArray(1024 * 1024)
-                    var read1: Int
-                    var read2: Int
-
-                    inputFile.inputStream().use { inputStream ->
-                        while (true) {
-                            read1 = inputStream.read(buffer1)
-                            read2 = existingInputStream.read(buffer2)
-                            if (read1 != read2 || !buffer1.contentEquals(buffer2)) {
-                                existingFile.delete()
-                                return@let
-                            }
-                            if (read1 == -1) break
-                        }
-                    }
-                }
-
-                pendingTask.task.extra = existingFile.uri.toString()
-                pendingTask.success()
-                callbackOnFailure(translation["already_downloaded_toast"])
-                return
             }
 
-            val outputFile = outputFileFolder.createFile(fileType.mimeType, fileName)!!
-
-            pendingTask.updateProgress("Saving media to gallery")
-            remoteSideContext.androidContext.contentResolver.openOutputStream(outputFile.uri)!!.use { outputStream ->
-                inputFile.inputStream().use { inputStream ->
-                    inputStream.copyTo(outputStream)
+            // Only our newly created temporary document may be discarded on failure.
+            active()
+            val outputFile = checkNotNull(outputFileFolder.createFile(fileType.mimeType,
+                ".luna-${java.util.UUID.randomUUID()}.part"))
+            check(outputFile.uri != existing?.uri)
+            try {
+                pendingTask.updateProgress("Saving media to gallery")
+                val expected = checkNotNull(resolver.openOutputStream(outputFile.uri)).use { output ->
+                    inputFile.inputStream().use { MediaCopy.digest(it, active, output) }
                 }
+                checkNotNull(resolver.openInputStream(outputFile.uri)).use { MediaCopy.verify(expected, it, active) }
+                synchronized(publishLock) {
+                    active()
+                    val name = MediaCopy.availableName(fileName) { outputFileFolder.findFile(it) != null }
+                    check(outputFile.renameTo(name)) { "Provider cannot rename media" }
+                }
+            } catch (failure: Exception) {
+                runCatching { outputFile.delete() }
+                throw failure
             }
 
             pendingTask.task.extra = outputFile.uri.toString()
@@ -183,8 +185,13 @@ class DownloadProcessor (
             }
 
             remoteSideContext.log.verbose("download complete")
-            callbackOnSuccess(fileName)
+            callbackOnSuccess(outputFile.name ?: fileName)
         }.onFailure { exception ->
+            if (exception is CancellationException) {
+                pendingTask.cancel()
+                throw exception
+            }
+            remoteSideContext.maintenance.report(Incident.MEDIA)
             remoteSideContext.log.error("Failed to save media to gallery", exception)
             callbackOnFailure(translation.format("failed_gallery_toast", "error" to exception.toString()), exception.message)
             pendingTask.fail("Failed to save media to gallery")
@@ -195,8 +202,8 @@ class DownloadProcessor (
         return File.createTempFile("media", ".tmp")
     }
 
-    private fun downloadInputMedias(pendingTask: PendingTask, downloadRequest: DownloadRequest) = runBlocking {
-        val jobs = mutableListOf<Job>()
+    private suspend fun downloadInputMedias(pendingTask: PendingTask, downloadRequest: DownloadRequest): Map<InputMedia, File> {
+        val job = coroutineContext.job
         val downloadedMedias = mutableMapOf<InputMedia, File>()
         var totalSize = 1L
         val inputMediaDownloadedBytes = mutableMapOf<InputMedia, Long>()
@@ -209,31 +216,39 @@ class DownloadProcessor (
             )
         }
 
-        downloadRequest.inputMedias.forEach { inputMedia ->
-            fun setProgress(progress: String) {
-                inputMediaProgress[inputMedia] = progress
-                updateDownloadProgress()
-            }
+        try {
+            downloadRequest.inputMedias.forEach { inputMedia ->
+                fun setProgress(progress: String) {
+                    inputMediaProgress[inputMedia] = progress
+                    updateDownloadProgress()
+                }
 
-            fun handleInputStream(inputStream: InputStream, estimatedSize: Long = 0L) {
-                createMediaTempFile().apply {
-                    val decryptedInputStream = (inputMedia.encryption?.decryptInputStream(inputStream) ?: inputStream).buffered()
-                    val buffer = ByteArray(1024 * 1024 * 2) // 2MB
-                    var read: Int
-                    var totalRead = 0L
+                fun handleInputStream(inputStream: InputStream, estimatedSize: Long = 0L) {
+                    val temp = createMediaTempFile()
+                    downloadedMedias[inputMedia] = temp
+                    temp.apply {
+                        val decryptedInputStream = (inputMedia.encryption?.decryptInputStream(inputStream) ?: inputStream).buffered()
+                        val buffer = ByteArray(64 * 1024)
+                        var read: Int
+                        var totalRead = 0L
+                        var nextUpdate = 0L
 
-                    outputStream().use { outputStream ->
-                        while (decryptedInputStream.read(buffer).also { read = it } != -1) {
-                            outputStream.write(buffer, 0, read)
-                            totalRead += read
-                            inputMediaDownloadedBytes[inputMedia] = totalRead
-                            setProgress("${totalRead / 1024}KB/${estimatedSize / 1024}KB")
+                        outputStream().use { outputStream ->
+                            while (decryptedInputStream.read(buffer).also { read = it } != -1) {
+                                job.ensureActive()
+                                outputStream.write(buffer, 0, read)
+                                totalRead += read
+                                inputMediaDownloadedBytes[inputMedia] = totalRead
+                                if (totalRead >= nextUpdate) {
+                                    setProgress("${totalRead / 1024}KB/${estimatedSize / 1024}KB")
+                                    nextUpdate = totalRead + 512 * 1024
+                                }
+                            }
                         }
                     }
-                }.also { downloadedMedias[inputMedia] = it }
-            }
+                }
 
-            launch {
+                job.ensureActive()
                 when (inputMedia.type) {
                     DownloadMediaType.PROTO_MEDIA -> {
                         RemoteMediaResolver.downloadBoltMedia(Base64.UrlSafe.decode(inputMedia.content), decryptionCallback = { it }, resultCallback = { inputStream, length ->
@@ -247,10 +262,14 @@ class DownloadProcessor (
                         with(URL(inputMedia.content).openConnection() as HttpURLConnection) {
                             requestMethod = "GET"
                             setRequestProperty("User-Agent", Constants.USER_AGENT)
-                            connect()
-                            totalSize += contentLength.toLong()
-                            inputStream.use {
-                                handleInputStream(it, estimatedSize = contentLength.toLong())
+                            connectTimeout = 15_000
+                            readTimeout = 30_000
+                            try {
+                                connect()
+                                totalSize += contentLengthLong.coerceAtLeast(0)
+                                inputStream.use { handleInputStream(it, contentLengthLong.coerceAtLeast(0)) }
+                            } finally {
+                                disconnect()
                             }
                         }
                     }
@@ -266,11 +285,12 @@ class DownloadProcessor (
                         }
                     }
                 }
-            }.also { jobs.add(it) }
+            }
+        } catch (failure: Exception) {
+            downloadedMedias.values.forEach { it.delete() }
+            throw failure
         }
-
-        jobs.joinAll()
-        downloadedMedias
+        return downloadedMedias
     }
 
     private suspend fun downloadRemoteMedia(pendingTask: PendingTask, metadata: DownloadMetadata, downloadedMedias: Map<InputMedia, DownloadedFile>, downloadRequest: DownloadRequest) {
@@ -348,49 +368,69 @@ class DownloadProcessor (
 
     fun enqueue(downloadRequest: DownloadRequest, downloadMetadata: DownloadMetadata) {
         remoteSideContext.coroutineScope.launch {
-            remoteSideContext.taskManager.getTaskByHash(downloadMetadata.mediaIdentifier)?.let { task ->
-                remoteSideContext.log.debug("already queued or downloaded")
-
-                if (task.status.isFinalStage()) {
-                    if (task.status != TaskStatus.SUCCESS) return@let
-                    // check if the media file has been deleted
-                    if (task.type == TaskType.DOWNLOAD) {
-                        val outputFile = runCatching {
-                            DocumentFile.fromTreeUri(remoteSideContext.androidContext, Uri.parse(task.extra))
-                        }.getOrNull()
-
-                        if (outputFile != null && !outputFile.exists()) {
-                            return@let
-                        }
-                    }
-                    callbackOnFailure(translation["already_downloaded_toast"], null)
-                } else {
-                    callbackOnFailure(translation["already_queued_toast"], null)
-                }
+            val key = downloadMetadata.mediaIdentifier
+            if (!reservations.reserve(key)) {
+                callbackOnFailure(translation["already_queued_toast"])
                 return@launch
             }
-
-            remoteSideContext.log.debug("downloading media")
-            val pendingTask = remoteSideContext.taskManager.createPendingTask(
-                Task(
-                    type = TaskType.DOWNLOAD,
-                    title = downloadMetadata.downloadSource,
-                    author = downloadMetadata.mediaAuthor,
-                    hash = downloadMetadata.mediaIdentifier
-                )
-            ).apply {
-                status = TaskStatus.RUNNING
-                addListener(PendingTaskListener(onCancel = {
-                    coroutineContext.job.cancel()
-                }))
-                updateProgress("Downloading...")
+            try {
+                process(downloadRequest, downloadMetadata)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                remoteSideContext.maintenance.report(Incident.DOWNLOAD)
+                callbackOnFailure(translation["failed_generic_toast"])
+            } finally {
+                reservations.release(key)
             }
+        }
+    }
 
-            runCatching {
-                if (downloadRequest.isAudioStream) {
-                    val streamUrl = downloadRequest.inputMedias.first().content
-                    val outputFile = File.createTempFile("audio_stream", ".mp3")
+    private suspend fun process(downloadRequest: DownloadRequest, downloadMetadata: DownloadMetadata) {
+        val job = coroutineContext.job
+        remoteSideContext.taskManager.getTaskByHash(downloadMetadata.mediaIdentifier)?.let { task ->
+            remoteSideContext.log.debug("already queued or downloaded")
 
+            if (task.status.isFinalStage()) {
+                if (task.status != TaskStatus.SUCCESS) return@let
+                // check if the media file has been deleted
+                if (task.type == TaskType.DOWNLOAD) {
+                    val outputFile = runCatching {
+                        DocumentFile.fromSingleUri(remoteSideContext.androidContext, Uri.parse(task.extra))
+                    }.getOrNull()
+
+                    if (outputFile != null && !outputFile.exists()) {
+                        return@let
+                    }
+                }
+                callbackOnFailure(translation["already_downloaded_toast"], null)
+            } else {
+                callbackOnFailure(translation["already_queued_toast"], null)
+            }
+            return
+        }
+
+        remoteSideContext.log.debug("downloading media")
+        val pendingTask = remoteSideContext.taskManager.createPendingTask(
+            Task(
+                type = TaskType.DOWNLOAD,
+                title = downloadMetadata.downloadSource,
+                author = downloadMetadata.mediaAuthor,
+                hash = downloadMetadata.mediaIdentifier
+            )
+        ).apply {
+            status = TaskStatus.RUNNING
+            addListener(PendingTaskListener(onCancel = {
+                job.cancel()
+            }))
+            updateProgress("Downloading...")
+        }
+
+        runCatching {
+            if (downloadRequest.isAudioStream) {
+                val streamUrl = downloadRequest.inputMedias.first().content
+                val outputFile = File.createTempFile("audio_stream", ".mp3")
+                try {
                     callbackOnProgress("Downloading audio stream")
                     pendingTask.updateProgress("Downloading audio stream")
                     newFFMpegProcessor(pendingTask).execute(FFMpegProcessor.Request(
@@ -400,83 +440,90 @@ class DownloadProcessor (
                         audioStreamFormat = downloadRequest.audioStreamFormat
                     ))
                     saveMediaToGallery(pendingTask, outputFile, downloadMetadata)
-                    return@launch
+                } finally {
+                    outputFile.delete()
                 }
+                return
+            }
 
-                //first download all input medias into cache
-                val downloadedMedias = downloadInputMedias(pendingTask, downloadRequest).map {
-                    it.key to DownloadedFile(it.value, FileType.fromFile(it.value))
-                }.toMap().toMutableMap()
-                remoteSideContext.log.verbose("downloaded ${downloadedMedias.size} medias")
+            //first download all input medias into cache
+            val downloadedMedias = downloadInputMedias(pendingTask, downloadRequest).map {
+                it.key to DownloadedFile(it.value, FileType.fromFile(it.value))
+            }.toMap().toMutableMap()
+            remoteSideContext.log.verbose("downloaded ${downloadedMedias.size} medias")
 
-                var shouldMergeOverlay = downloadRequest.shouldMergeOverlay
+            var shouldMergeOverlay = downloadRequest.shouldMergeOverlay
 
-                //if there is a zip file, extract it and replace the downloaded media with the extracted ones
-                downloadedMedias.values.find { it.fileType == FileType.ZIP }?.let { zipFile ->
-                    val oldDownloadedMedias = downloadedMedias.toMap()
-                    downloadedMedias.clear()
+            //if there is a zip file, extract it and replace the downloaded media with the extracted ones
+            downloadedMedias.values.find { it.fileType == FileType.ZIP }?.let { zipFile ->
+                val oldDownloadedMedias = downloadedMedias.toMap()
+                downloadedMedias.clear()
 
-                    zipFile.file.inputStream().use { zipFileInputStream ->
-                        MediaDownloaderHelper.getSplitElements(zipFileInputStream) { type, inputStream ->
-                            createMediaTempFile().apply {
-                                outputStream().use {
-                                    inputStream.copyTo(it)
-                                }
-                            }.also {
-                                downloadedMedias[InputMedia(
-                                    type = DownloadMediaType.LOCAL_MEDIA,
-                                    content = it.absolutePath,
-                                    isOverlay = type == SplitMediaAssetType.OVERLAY
-                                )] = DownloadedFile(it, FileType.fromFile(it))
+                zipFile.file.inputStream().use { zipFileInputStream ->
+                    MediaDownloaderHelper.getSplitElements(zipFileInputStream) { type, inputStream ->
+                        createMediaTempFile().apply {
+                            outputStream().use {
+                                inputStream.copyTo(it)
                             }
+                        }.also {
+                            downloadedMedias[InputMedia(
+                                type = DownloadMediaType.LOCAL_MEDIA,
+                                content = it.absolutePath,
+                                isOverlay = type == SplitMediaAssetType.OVERLAY
+                            )] = DownloadedFile(it, FileType.fromFile(it))
                         }
                     }
-
-                    oldDownloadedMedias.forEach { (_, value) ->
-                        value.file.delete()
-                    }
-
-                    shouldMergeOverlay = true
                 }
 
-                if (shouldMergeOverlay) {
-                    assert(downloadedMedias.size == 2)
-                    val media = downloadedMedias.entries.first { !it.key.isOverlay }.value
-                    val overlayMedia = downloadedMedias.entries.first { it.key.isOverlay }.value
-
-                    val renamedMedia = renameFromFileType(media.file, media.fileType)
-                    val renamedOverlayMedia = renameFromFileType(overlayMedia.file, overlayMedia.fileType)
-                    val mergedOverlay: File = File.createTempFile("merged", ".mp4")
-                    runCatching {
-                        callbackOnProgress(translation.format("processing_toast", "path" to media.file.nameWithoutExtension))
-
-                        newFFMpegProcessor(pendingTask).execute(FFMpegProcessor.Request(
-                            action = FFMpegProcessor.Action.MERGE_OVERLAY,
-                            inputs = listOf(renamedMedia.absolutePath),
-                            output = mergedOverlay,
-                            overlay = renamedOverlayMedia
-                        ))
-
-                        saveMediaToGallery(pendingTask, mergedOverlay, downloadMetadata)
-                    }.onFailure { exception ->
-                        if (coroutineContext.job.isCancelled) return@onFailure
-                        remoteSideContext.log.error("Failed to merge overlay", exception)
-                        callbackOnFailure(translation.format("failed_processing_toast", "error" to exception.toString()), exception.message)
-                        pendingTask.fail("Failed to merge overlay")
-                    }
-
-                    mergedOverlay.delete()
-                    renamedOverlayMedia.delete()
-                    renamedMedia.delete()
-                    return@launch
+                oldDownloadedMedias.forEach { (_, value) ->
+                    value.file.delete()
                 }
 
-                downloadRemoteMedia(pendingTask, downloadMetadata, downloadedMedias, downloadRequest)
-            }.onFailure { exception ->
-                pendingTask.fail("Failed to download media")
-                remoteSideContext.log.error("Failed to download media", exception)
-                callbackOnFailure(translation["failed_generic_toast"], exception.message)
+                shouldMergeOverlay = true
             }
+
+            if (shouldMergeOverlay) {
+                assert(downloadedMedias.size == 2)
+                val media = downloadedMedias.entries.first { !it.key.isOverlay }.value
+                val overlayMedia = downloadedMedias.entries.first { it.key.isOverlay }.value
+
+                val renamedMedia = renameFromFileType(media.file, media.fileType)
+                val renamedOverlayMedia = renameFromFileType(overlayMedia.file, overlayMedia.fileType)
+                val mergedOverlay: File = File.createTempFile("merged", ".mp4")
+                runCatching {
+                    callbackOnProgress(translation.format("processing_toast", "path" to media.file.nameWithoutExtension))
+
+                    newFFMpegProcessor(pendingTask).execute(FFMpegProcessor.Request(
+                        action = FFMpegProcessor.Action.MERGE_OVERLAY,
+                        inputs = listOf(renamedMedia.absolutePath),
+                        output = mergedOverlay,
+                        overlay = renamedOverlayMedia
+                    ))
+
+                    saveMediaToGallery(pendingTask, mergedOverlay, downloadMetadata)
+                }.onFailure { exception ->
+                    if (coroutineContext.job.isCancelled) return@onFailure
+                    remoteSideContext.log.error("Failed to merge overlay", exception)
+                    callbackOnFailure(translation.format("failed_processing_toast", "error" to exception.toString()), exception.message)
+                    pendingTask.fail("Failed to merge overlay")
+                }
+
+                mergedOverlay.delete()
+                renamedOverlayMedia.delete()
+                renamedMedia.delete()
+                return
+            }
+
+            downloadRemoteMedia(pendingTask, downloadMetadata, downloadedMedias, downloadRequest)
+        }.onFailure { exception ->
+            if (exception is CancellationException || job.isCancelled) {
+                pendingTask.cancel()
+                return
+            }
+            remoteSideContext.maintenance.report(Incident.DOWNLOAD)
+            pendingTask.fail("Failed to download media")
+            remoteSideContext.log.error("Failed to download media", exception)
+            callbackOnFailure(translation["failed_generic_toast"], exception.message)
         }
     }
 

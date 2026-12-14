@@ -20,7 +20,7 @@ fun AppDatabase.getGroups(): List<MessagingGroupInfo> {
 }
 
 fun AppDatabase.getFriends(descOrder: Boolean = false): List<MessagingFriendInfo> {
-    return database.rawQuery("SELECT * FROM friends LEFT OUTER JOIN streaks ON friends.userId = streaks.id ORDER BY id ${if (descOrder) "DESC" else "ASC"}", null).use { cursor ->
+    return database.rawQuery("SELECT * FROM friends LEFT OUTER JOIN streaks ON friends.userId = streaks.id ORDER BY friends.id ${if (descOrder) "DESC" else "ASC"}", null).use { cursor ->
         val friends = mutableListOf<MessagingFriendInfo>()
         while (cursor.moveToNext()) {
             runCatching {
@@ -184,4 +184,3 @@ fun AppDatabase.clearRuleIds(type: String) {
         database.execSQL("DELETE FROM rules WHERE type = ?", arrayOf(type))
     }
 }
-

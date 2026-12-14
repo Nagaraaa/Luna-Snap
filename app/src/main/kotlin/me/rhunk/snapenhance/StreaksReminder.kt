@@ -12,12 +12,18 @@ import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.launch
 import me.rhunk.snapenhance.bridge.ForceStartActivity
 import me.rhunk.snapenhance.common.util.snap.BitmojiSelfie
-import me.rhunk.snapenhance.storage.getFriendStreaks
+import me.rhunk.snapenhance.common.data.MessagingFriendInfo
 import me.rhunk.snapenhance.storage.getFriends
 import me.rhunk.snapenhance.ui.util.coil.ImageRequestHelper
+import java.util.UUID
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
+
+internal fun List<MessagingFriendInfo>.dueReminders(remainingHours: Int) = mapNotNull { friend ->
+    val streak = friend.streaks ?: return@mapNotNull null
+    if (streak.notify && streak.isAboutToExpire(remainingHours)) streak to friend else null
+}
 
 class StreaksReminder(
     private val remoteSideContext: RemoteSideContext? = null
@@ -55,9 +61,7 @@ class StreaksReminder(
                 PendingIntent.FLAG_IMMUTABLE)
         )
 
-        val notifyFriendList = remoteSideContext.database.getFriends()
-            .associateBy { remoteSideContext.database.getFriendStreaks(it.userId) }
-            .filter { (streaks, _) -> streaks != null && streaks.notify && streaks.isAboutToExpire(remainingHours) }
+        val notifyFriendList = remoteSideContext.database.getFriends().dueReminders(remainingHours)
 
         val notificationManager = getNotificationManager(ctx)
         val streaksReminderTranslation = remoteSideContext.translation.getCategory("streaks_reminder")
@@ -83,7 +87,7 @@ class StreaksReminder(
                     .setContentTitle(streaksReminderTranslation["notification_title"])
                     .setContentText(streaksReminderTranslation.format("notification_text",
                         "friend" to (friend.displayName ?: friend.mutableUsername),
-                        "hoursLeft" to (streaks?.hoursLeft() ?: 0).toString()
+                        "hoursLeft" to streaks.hoursLeft().toString()
                     ))
                     .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                     .setAutoCancel(true)
@@ -107,7 +111,8 @@ class StreaksReminder(
                     notificationBuilder.setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
                 }
 
-                notificationManager.notify(friend.userId.hashCode(), notificationBuilder.build().apply {
+                val tag = UUID.nameUUIDFromBytes(friend.userId.toByteArray()).toString()
+                notificationManager.notify(tag, 1, notificationBuilder.build().apply {
                     flags = NotificationCompat.FLAG_ONLY_ALERT_ONCE
                 })
             }

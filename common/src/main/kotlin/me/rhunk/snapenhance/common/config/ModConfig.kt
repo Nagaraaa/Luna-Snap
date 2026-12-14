@@ -6,6 +6,7 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
 import me.rhunk.snapenhance.bridge.ConfigStateListener
 import me.rhunk.snapenhance.bridge.storage.FileHandleManager
+import me.rhunk.snapenhance.common.Constants
 import me.rhunk.snapenhance.common.bridge.InternalFileHandleType
 import me.rhunk.snapenhance.common.bridge.InternalFileWrapper
 import me.rhunk.snapenhance.common.bridge.wrapper.LocaleWrapper
@@ -14,10 +15,19 @@ import me.rhunk.snapenhance.common.logger.AbstractLogger
 import me.rhunk.snapenhance.common.util.LazyBridgeValue
 import kotlin.properties.Delegates
 
+enum class ConfigOrigin { LOAD, EDIT, PROFILE, UNDO, IMPORT, RESET, RESTORE }
+
 class ModConfig(
     private val context: Context,
-    fileHandleManager: LazyBridgeValue<FileHandleManager>
+    fileHandleManager: LazyBridgeValue<FileHandleManager>,
+    private val profiles: ProfileStore? = null,
+    private val onSaved: ((RootConfig, JsonObject, ConfigOrigin) -> Unit)? = null
 ) {
+    @Volatile var needsRecovery = false
+        private set
+    @Volatile var backupFailed = false
+        private set
+    private var lastSaved: JsonObject? = null
     private val fileWrapper = InternalFileWrapper(fileHandleManager, InternalFileHandleType.CONFIG, "{}")
     var locale: String = LocaleWrapper.DEFAULT_LOCALE
 
@@ -29,32 +39,75 @@ class ModConfig(
     lateinit var root: RootConfig
         private set
 
+    val snapchatVersion by lazy {
+        runCatching { context.packageManager.getPackageInfo(Constants.SNAPCHAT_PACKAGE_NAME, 0).longVersionCode }.getOrNull()
+    }
+
     fun isInitialized() = ::root.isInitialized
 
     private fun createRootConfig() = RootConfig().apply { lateInit(context) }
 
+    @Synchronized
     fun load() {
+        needsRecovery = false
         wasPresent = fileWrapper.exists()
         root = createRootConfig().apply {
             if (!wasPresent) {
-                writeConfigObject(this)
+                writeConfigObject(this, origin = ConfigOrigin.LOAD)
                 return@apply
             }
             runCatching {
-                loadConfig(this)
+                val source = fileWrapper.readBytes()
+                loadConfig(this, source)
+                rememberBackup(source)
             }.onFailure {
-                writeConfigObject(this)
+                needsRecovery = true
+                AbstractLogger.directDebug("Unreadable settings. Automatic writes suspended.")
+                val archive = profiles?.archive
+                if (archive != null) {
+                    for (backup in archive.list()) {
+                        if (runCatching { loadConfig(this, archive.bytes(backup)) }.isSuccess) break
+                    }
+                }
             }
         }
+        if (profiles != null) lastSaved = ProfileSettings.capture(root)
+        if (onSaved != null) notifySaved(root, root.toJson(), ConfigOrigin.LOAD)
     }
 
-    private fun loadConfig(config: RootConfig) {
-        val configFileContent = fileWrapper.readBytes()
-        val configObject = gson.fromJson(configFileContent.toString(Charsets.UTF_8), JsonObject::class.java)
-        locale = configObject.get("_locale")?.asString ?: LocaleWrapper.DEFAULT_LOCALE
-        config.fromJson(configObject)
+    private fun loadConfig(config: RootConfig, bytes: ByteArray): Int {
+        val json = requireNotNull(gson.fromJson(bytes.decodeToString(throwOnInvalidSequence = true), JsonObject::class.java))
+        val requested = json["_locale"]?.asString ?: LocaleWrapper.DEFAULT_LOCALE
+        val adjusted = config.readSettings(json, snapchatVersion)
+        locale = requested
+        return adjusted
     }
 
+    private fun rememberBackup(bytes: ByteArray) {
+        val store = profiles ?: return
+        backupFailed = runCatching { store.archive.remember(bytes) }.isFailure
+    }
+
+    /** The caller must confirm the snapshot. Never silently replace unreadable settings. */
+    @Synchronized
+    fun restore(backup: ConfigBackup?) {
+        val store = checkNotNull(profiles)
+        check(backup != null || needsRecovery)
+        val oldLocale = locale
+        val candidate = createRootConfig()
+        try {
+            if (backup != null) loadConfig(candidate, store.archive.bytes(backup))
+            if (needsRecovery) store.archive.preserveDamaged(fileWrapper.readBytes())
+            writeConfigObject(candidate, origin = ConfigOrigin.RESTORE)
+        } catch (e: Exception) {
+            locale = oldLocale
+            throw e
+        }
+        root.readSettings(candidate.toJson(), snapchatVersion)
+        needsRecovery = false
+    }
+
+    @Synchronized
     fun exportToString(
         exportSensitiveData: Boolean = true,
         config: RootConfig = root,
@@ -64,17 +117,59 @@ class ModConfig(
         })
     }
 
+    @Synchronized
     fun reset() {
-        root = RootConfig().apply {
-            writeConfigObject(this)
-        }
+        val defaults = createRootConfig()
+        writeConfigObject(defaults, origin = ConfigOrigin.RESET)
+        root.readSettings(defaults.toJson(), snapchatVersion)
     }
 
+    @Synchronized
+    fun snapshot(): JsonObject = ProfileSettings.capture(root)
+
+    // A settings screen can still be saving in the background when Profiles opens.
+    @Synchronized
+    fun checkpointIfChanged() {
+        if (lastSaved != null && lastSaved != snapshot()) writeConfigObject(root)
+    }
+
+    @Synchronized
+    fun preview(profile: SettingsProfile): ProfilePreview =
+        ProfileSettings.prepare(root, createRootConfig(), profile, snapchatVersion)
+
+    @Synchronized
+    fun applyProfile(approved: ProfilePreview) {
+        val store = checkNotNull(profiles)
+        val target = approved.profile
+        val stored = if (target.id == "undo") store.undo() else store.list().find { it.id == target.id }
+        val candidate = createRootConfig()
+        ProfileSettings.confirm(root, candidate, approved, stored, snapchatVersion)
+        writeConfigObject(candidate, before = approved.original,
+            origin = if (target.id == "undo") ConfigOrigin.UNDO else ConfigOrigin.PROFILE)
+        root.readSettings(candidate.toJson(), snapchatVersion)
+    }
+
+    @Synchronized
     fun writeConfig(dispatchConfigListener: Boolean = true) {
         writeConfigObject(root, dispatchConfigListener)
     }
 
-    private fun writeConfigObject(config: RootConfig, dispatchConfigListener: Boolean = true) {
+    // The local activity log is optional. Its failure must not invalidate a committed edit.
+    private fun notifySaved(config: RootConfig, json: JsonObject, origin: ConfigOrigin) {
+        try {
+            onSaved?.invoke(config, json, origin)
+        } catch (_: Exception) {
+            AbstractLogger.directDebug("Settings history unavailable")
+        }
+    }
+
+    private fun writeConfigObject(
+        config: RootConfig,
+        dispatchConfigListener: Boolean = true,
+        before: JsonObject? = lastSaved,
+        origin: ConfigOrigin = ConfigOrigin.EDIT
+    ) {
+        check(!needsRecovery || origin == ConfigOrigin.RESTORE) { "Settings require recovery" }
         var shouldRestart = false
         var shouldCleanCache = false
         var configChanged = false
@@ -111,12 +206,24 @@ class ModConfig(
         }
 
         val oldConfig = runCatching { fileWrapper.readBytes().toString(Charsets.UTF_8) }.getOrNull()
-        fileWrapper.writeBytes(exportToString(config = config).toByteArray(Charsets.UTF_8))
+        val json = config.toJson().apply { addProperty("_locale", locale) }
+        val bytes = gson.toJson(json).toByteArray(Charsets.UTF_8)
+        if (profiles != null) {
+            if (origin == ConfigOrigin.EDIT && oldConfig == bytes.toString(Charsets.UTF_8)) return
+            val next = ProfileSettings.capture(config)
+            profiles.commit(InternalFileHandleType.CONFIG.resolve(context), bytes, before, next)
+            lastSaved = next
+            rememberBackup(bytes)
+        } else {
+            fileWrapper.writeBytes(bytes)
+        }
+
+        if (onSaved != null && origin != ConfigOrigin.LOAD) notifySaved(config, json, origin)
 
         configStateListener?.takeIf { dispatchConfigListener && it.asBinder().pingBinder() }?.also {
             runCatching {
                 compareDiff(createRootConfig().apply {
-                    fromJson(gson.fromJson(oldConfig ?: return@runCatching, JsonObject::class.java))
+                    readSettings(gson.fromJson(oldConfig ?: return@runCatching, JsonObject::class.java), snapchatVersion)
                 }, config)
 
                 if (configChanged) {
@@ -130,10 +237,26 @@ class ModConfig(
         }
     }
 
-    fun loadFromString(string: String) {
-        val configObject = gson.fromJson(string, JsonObject::class.java)
-        locale = configObject.get("_locale")?.asString ?: LocaleWrapper.DEFAULT_LOCALE
-        root.fromJson(configObject)
-        writeConfig()
+    @Synchronized
+    fun loadFromString(string: String): Int {
+        val json = requireNotNull(gson.fromJson(string, JsonObject::class.java))
+        val version = snapchatVersion
+        val candidate = createRootConfig()
+        candidate.readSettings(root.toJson(), version)
+        var adjusted = candidate.readSettings(json, version, importing = true)
+        val oldLocale = locale
+        json["_locale"]?.let { requested ->
+            if (requested.isJsonPrimitive && requested.asJsonPrimitive.isString &&
+                requested.asString in LocaleWrapper.fetchAvailableLocales(context)
+            ) locale = requested.asString else adjusted++
+        }
+        try {
+            writeConfigObject(candidate, before = if (profiles == null) null else snapshot(), origin = ConfigOrigin.IMPORT)
+        } catch (e: Exception) {
+            locale = oldLocale
+            throw e
+        }
+        root.readSettings(candidate.toJson(), version)
+        return adjusted
     }
 }

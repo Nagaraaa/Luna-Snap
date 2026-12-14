@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,6 +31,9 @@ import me.rhunk.snapenhance.common.ui.rememberAsyncMutableState
 import me.rhunk.snapenhance.common.util.snap.BitmojiSelfie
 import me.rhunk.snapenhance.storage.*
 import me.rhunk.snapenhance.ui.manager.Routes
+import me.rhunk.snapenhance.ui.manager.Luna
+import me.rhunk.snapenhance.ui.manager.LunaEmpty
+import me.rhunk.snapenhance.ui.manager.words
 import me.rhunk.snapenhance.ui.util.coil.BitmojiImage
 import me.rhunk.snapenhance.ui.util.pagerTabIndicatorOffset
 
@@ -63,11 +66,9 @@ class SocialRootSection : Routes.Route() {
 
             if (listSize == 0) {
                 item {
-                    Text(
-                        text = translation["empty_hint"], modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(10.dp), textAlign = TextAlign.Center
-                    )
+                    LunaEmpty(Icons.Rounded.Group, Luna.sky,
+                        if (scope == SocialScope.FRIEND) words("Aucun ami à afficher","No friends to show")
+                        else words("Aucun groupe à afficher","No groups to show"))
                 }
             }
 

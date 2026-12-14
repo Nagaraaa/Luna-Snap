@@ -5,7 +5,7 @@ import java.io.InputStream
 import java.security.MessageDigest
 
 internal object ScriptReview {
-    private const val LIMIT = 1024 * 1024
+    const val LIMIT = 1024 * 1024
 
     fun snapshot(stream: InputStream): ByteArray {
         val sink = ByteArrayOutputStream()

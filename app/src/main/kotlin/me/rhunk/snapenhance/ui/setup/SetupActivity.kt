@@ -25,9 +25,11 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import me.rhunk.snapenhance.SharedContextHolder
 import me.rhunk.snapenhance.common.ui.AppMaterialTheme
+import me.rhunk.snapenhance.ui.manager.pages.home.SetupDiagnosticButton
 import me.rhunk.snapenhance.ui.setup.screens.SetupScreen
 import me.rhunk.snapenhance.ui.setup.screens.impl.*
 
@@ -83,6 +85,7 @@ class SetupActivity : ComponentActivity() {
             screen.init()
         }
 
+        val languagePicker = requiredScreens.filterIsInstance<PickLanguageScreen>().firstOrNull()
         setContent {
             val navController = rememberNavController()
             var canGoNext by remember { mutableStateOf(false) }
@@ -92,7 +95,7 @@ class SetupActivity : ComponentActivity() {
                 requiredScreens.firstOrNull()?.onLeave()
                 if (requiredScreens.size > 1) {
                     canGoNext = false
-                    requiredScreens.removeFirst()
+                    requiredScreens.removeAt(0)
                     navController.navigate(requiredScreens.first().route)
                 } else {
                     endActivity()
@@ -102,6 +105,16 @@ class SetupActivity : ComponentActivity() {
             AppMaterialTheme {
                 Scaffold(
                     containerColor = MaterialTheme.colorScheme.background,
+                    topBar = {
+                        val entry by navController.currentBackStackEntryAsState()
+                        when (entry?.destination?.route) {
+                            "language", "permissions", "saveFolder" -> {
+                                val language = languagePicker?.selectedLocale?.substringBefore('_')
+                                    ?: setupContext.translation.loadedLocale.language
+                                SetupDiagnosticButton(setupContext, french = language == "fr")
+                            }
+                        }
+                    },
                     bottomBar = {
                         Column(
                             modifier = Modifier
@@ -141,10 +154,15 @@ class SetupActivity : ComponentActivity() {
                             startDestination = requiredScreens.first().route
                         ) {
                             requiredScreens.forEach { screen ->
-                                screen.allowNext = { canGoNext = it }
+                                screen.allowNext = {
+                                    if (requiredScreens.firstOrNull() === screen) canGoNext = it
+                                }
                                 screen.goNext = {
-                                    canGoNext = true
-                                    nextScreen()
+                                    // A delayed permission result can arrive after navigation.
+                                    if (requiredScreens.firstOrNull() === screen) {
+                                        canGoNext = true
+                                        nextScreen()
+                                    }
                                 }
                                 composable(screen.route) {
                                     BackHandler(true) {}
