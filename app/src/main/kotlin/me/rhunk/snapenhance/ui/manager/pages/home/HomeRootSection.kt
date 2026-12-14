@@ -119,11 +119,14 @@ class HomeRootSection : Routes.Route() {
                         fontSize=15.sp,color=Luna.muted,letterSpacing=0.sp)
                 }
                 Spacer(Modifier.height(16.dp))
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(14.dp)) {
-                    ExploreTile(words("Fonctions","Features"),false,Modifier.weight(1f).fillMaxHeight()) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                    ExploreTile(words("Fonctions","Features"),TileArt.FEATURES,Modifier.weight(1f).fillMaxHeight()) {
                         routes.features.navigateReset()
                     }
-                    ExploreTile(words("Thèmes","Themes"),true,Modifier.weight(1f).fillMaxHeight()) {
+                    ExploreTile(words("Galerie","Gallery"),TileArt.GALLERY,Modifier.weight(1f).fillMaxHeight()) {
+                        routes.gallery.navigate()
+                    }
+                    ExploreTile(words("Thèmes","Themes"),TileArt.THEMES,Modifier.weight(1f).fillMaxHeight()) {
                         routes.theming.navigate()
                     }
                 }

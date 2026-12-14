@@ -115,10 +115,16 @@ internal fun LunaHeader(french: Boolean, onFiles: () -> Unit, onSettings: () -> 
     }
 }
 
+internal enum class TileArt { FEATURES, GALLERY, THEMES }
+
 @Composable
-internal fun ExploreTile(title: String, palette: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun ExploreTile(title: String, art: TileArt, modifier: Modifier, onClick: () -> Unit) {
     val sky = LocalSky.current.sky
-    val tint = if (palette) sky.accent else if(sky == Sky.LUNAR) Luna.sky else Luna.lilac
+    val tint = when (art) {
+        TileArt.FEATURES -> if (sky == Sky.LUNAR) Luna.sky else Luna.lilac
+        TileArt.GALLERY -> if (sky == Sky.DUSK) Luna.mint else Luna.rose
+        TileArt.THEMES -> sky.accent
+    }
     val shades = listOf(lerp(sky.surface,tint,.19f),lerp(sky.surface,tint,.025f))
     Box(modifier.clip(Luna.shape).background(Brush.linearGradient(shades))
         .border(1.dp,tint.copy(.18f),Luna.shape).clickable(role=Role.Button,onClick=onClick)) {
@@ -131,11 +137,33 @@ internal fun ExploreTile(title: String, palette: Boolean, modifier: Modifier, on
             glint(size.width*.50f,size.height*.40f,4.dp.toPx(),tint)
             glint(size.width*.40f,size.height*.21f,2.dp.toPx(),Color.White)
         }
-        Icon(Icons.Rounded.NorthEast,null,Modifier.align(Alignment.TopEnd).padding(15.dp).size(18.dp),tint=tint)
-        Column(Modifier.padding(start=16.dp,end=12.dp,top=14.dp,bottom=16.dp)) {
-            Canvas(Modifier.size(54.dp)) {
+        Icon(Icons.Rounded.NorthEast,null,Modifier.align(Alignment.TopEnd).padding(10.dp).size(15.dp),tint=tint)
+        Column(Modifier.padding(start=12.dp,end=6.dp,top=12.dp,bottom=13.dp)) {
+            Canvas(Modifier.size(46.dp)) {
                 scale(size.width/54f,size.height/54f,Offset.Zero) {
-                    if (palette) {
+                    if (art == TileArt.GALLERY) {
+                        val radius = androidx.compose.ui.geometry.CornerRadius(6f)
+                        val card = androidx.compose.ui.geometry.Size(39f, 35f)
+                        rotate(-14f, Offset(24f, 24f)) {
+                            drawRoundRect(Brush.linearGradient(listOf(Color(0xFFFFD798), Color(0xFFFF78A3))),
+                                Offset(4f, 4f), card, radius)
+                        }
+                        rotate(7f, Offset(29f, 31f)) {
+                            drawRoundRect(Brush.verticalGradient(listOf(Color(0xFFFFE6FC), Color(0xFFFF95BF))),
+                                Offset(11f, 14f), card, radius)
+                            drawRoundRect(Brush.verticalGradient(listOf(Color(0xFF7248C6), Color(0xFFFF99B4)), 17f, 42f),
+                                Offset(14f, 17f), androidx.compose.ui.geometry.Size(33f, 25f),
+                                androidx.compose.ui.geometry.CornerRadius(4f))
+                            drawCircle(Color(0xFFFFEEC7), 4f, Offset(24f, 25f))
+                            drawPath(Path().apply {
+                                moveTo(14f, 38f); lineTo(23f, 31f); lineTo(29f, 35f)
+                                lineTo(37f, 26f); lineTo(47f, 36f); lineTo(47f, 39f)
+                                quadraticTo(47f, 42f, 43f, 42f); lineTo(18f, 42f)
+                                quadraticTo(14f, 42f, 14f, 38f)
+                            }, Color(0xFF523378))
+                            glint(39f, 19f, 7f, Color.White)
+                        }
+                    } else if (art == TileArt.THEMES) {
                         // Three enamel swatches pivot around the same point.
                         listOf(-7f,30f,67f).forEachIndexed { index,angle ->
                             val colors = listOf(Color(0xFF9B93FF),Color(0xFFFFABD0),Color(0xFF81F1DE))
@@ -169,7 +197,7 @@ internal fun ExploreTile(title: String, palette: Boolean, modifier: Modifier, on
                 }
             }
             Text(title,Modifier.padding(top=7.dp),fontWeight=FontWeight.Bold,
-                fontSize=18.sp,lineHeight=22.sp,letterSpacing=(-.4).sp)
+                fontSize=16.sp,lineHeight=20.sp,letterSpacing=(-.4).sp)
         }
     }
 }
