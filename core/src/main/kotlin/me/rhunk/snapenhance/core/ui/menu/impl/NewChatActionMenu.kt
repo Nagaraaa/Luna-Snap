@@ -1,17 +1,17 @@
 package me.rhunk.snapenhance.core.ui.menu.impl
 
+import me.rhunk.snapenhance.core.ui.menu.luna.EditHistoryMenu
+import me.rhunk.snapenhance.core.ui.menu.luna.MenuAction
+import me.rhunk.snapenhance.core.ui.menu.luna.MenuGroup
 import android.content.Context
 import android.text.format.Formatter
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
@@ -21,18 +21,11 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import me.rhunk.snapenhance.bridge.logger.LoggedChatEdit
@@ -55,11 +48,8 @@ import me.rhunk.snapenhance.core.ui.debugEditText
 import me.rhunk.snapenhance.core.ui.iterateParent
 import me.rhunk.snapenhance.core.ui.menu.AbstractMenu
 import me.rhunk.snapenhance.core.ui.triggerCloseTouchEvent
-import me.rhunk.snapenhance.core.util.ktx.getIdentifier
-import me.rhunk.snapenhance.core.util.ktx.isDarkTheme
 import me.rhunk.snapenhance.core.util.ktx.setObjectField
 import me.rhunk.snapenhance.core.util.ktx.vibrateLongPress
-import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import kotlin.io.encoding.Base64
@@ -82,26 +72,9 @@ class NewChatActionMenu : AbstractMenu() {
     fun showChatEditHistory(
         edits: List<LoggedChatEdit>,
     ) {
-        createComposeAlertDialog(context.mainActivity!!) {
-            LazyColumn(
-                modifier = Modifier.padding(16.dp),
-            ) {
-                itemsIndexed(edits) { index, edit ->
-                    Column(
-                        modifier = Modifier.padding(8.dp).fillMaxWidth().pointerInput(Unit) {
-                            detectTapGestures(
-                                onLongPress = {
-                                    context.androidContext.copyToClipboard(edit.message)
-                                }
-                            )
-                        },
-                        horizontalAlignment = Alignment.Start,
-                    ) {
-                        Text(edit.message)
-                        Text(text = DateFormat.getDateTimeInstance().format(edit.timestamp) + " (${index + 1})", fontSize = 12.sp, fontWeight = FontWeight.Light)
-                    }
-                }
-            }
+        createComposeAlertDialog(context.mainActivity!!) { dialog ->
+            EditHistoryMenu(context.translation::get, edits, { it.message }, { java.util.Date(it.timestamp) },
+                onClose = { dialog.dismiss() }, onCopy = { context.androidContext.copyToClipboard(it.message) })
         }.show()
     }
 
@@ -301,12 +274,6 @@ class NewChatActionMenu : AbstractMenu() {
         val messaging = context.feature(Messaging::class)
 
         val composeView = createComposeView(event.view.context) {
-            val primaryColor = remember { if (event.view.context.isDarkTheme()) Color.White else Color.Black }
-            val avenirNextMediumFont = remember {
-                FontFamily(
-                    Font(context.userInterface.getFontResource(600) ?: throw IllegalStateException("Font not found"), FontWeight.Medium)
-                )
-            }
             val getIconStyle = context.config.userInterface.iconStyle.getNullable()
 
             val removeRedEyeIconStyle = if (getIconStyle != null) {
@@ -405,31 +372,10 @@ class NewChatActionMenu : AbstractMenu() {
                 icon: ImageVector,
                 text: String,
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(modifier)
-                        .padding(top = 11.dp, bottom = 11.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .padding(start = 16.dp),
-                        imageVector = icon,
-                        tint = primaryColor,
-                        contentDescription = text
-                    )
-                    Text(text, color = primaryColor, fontFamily = avenirNextMediumFont, fontSize = 16.sp)
-                }
-                Spacer(modifier = Modifier
-                    .height(1.dp)
-                    .fillMaxWidth()
-                    .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)))
+                MenuAction(icon, text, modifier, destructive = icon == bookmarkRemoveIconStyle)
             }
 
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            MenuGroup {
                 if (context.config.downloader.downloadContextMenu.get()) {
                     ListButton(icon = removeRedEyeIconStyle, text = context.translation["chat_action_menu.preview_button"], modifier = Modifier.clickable {
                         closeActionMenu()

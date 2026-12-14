@@ -1,5 +1,6 @@
 package me.rhunk.snapenhance.core.features.impl.experiments
 
+import me.rhunk.snapenhance.core.ui.menu.luna.VideoMenu
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ContentResolver
@@ -31,7 +32,7 @@ import me.rhunk.snapenhance.common.util.ktx.getTypeArguments
 import me.rhunk.snapenhance.core.event.events.impl.ActivityResultEvent
 import me.rhunk.snapenhance.core.event.events.impl.AddViewEvent
 import me.rhunk.snapenhance.core.features.Feature
-import me.rhunk.snapenhance.core.ui.ViewAppearanceHelper
+import me.rhunk.snapenhance.common.ui.createComposeAlertDialog
 import me.rhunk.snapenhance.core.util.dataBuilder
 import me.rhunk.snapenhance.core.util.hook.HookStage
 import me.rhunk.snapenhance.core.util.hook.hook
@@ -180,12 +181,16 @@ class MediaFilePicker : Feature("Media File Picker") {
                     return@subscribe
                 }
 
-                ViewAppearanceHelper.newAlertDialogBuilder(context.mainActivity!!)
-                    .setTitle("Convert video file")
-                    .setItems(arrayOf("Send as video/audio", "Send as audio only")) { _, which ->
-                        startConversation(which == 1)
-                    }
-                    .setNegativeButton("Cancel") { dialog, _ -> dialog.dismiss() }.show()
+                createComposeAlertDialog(context.mainActivity!!) { dialog ->
+                    VideoMenu(
+                        text = context.translation::get,
+                        onCancel = { dialog.dismiss() },
+                        onSelect = { audioOnly ->
+                            dialog.dismiss()
+                            startConversation(audioOnly)
+                        }
+                    )
+                }.show()
             }
 
             val buttonTag = Random.nextInt(0, 65535)

@@ -1505,7 +1505,7 @@
         "preview_button": "Preview",
         "download_button": "Download",
         "delete_logged_message_button": "Delete Logged Message",
-        "show_chat_edit_history": "Show Chat Edit History",
+        "show_chat_edit_history": "Edit history",
         "convert_message": "Convert Message",
         "edit_message": "Edit Message"
     },
@@ -1788,6 +1788,23 @@
         "sigColorBackgroundSurfaceTranslucent": "Translucent Background Surface Color",
         "sigColorStoryRingFriendsFeedStoryRing": "Story Ring Friends Feed Story Ring Color",
         "sigColorStoryRingDiscoverTabThumbnailStoryRing": "Story Ring Discover Tab Thumbnail Story Ring Color"
+    },
+    "luna_menu": {
+        "send": "Send as",
+        "ORIGINAL": "Chat",
+        "SNAP": "Snap",
+        "NOTE": "Voice",
+        "duration": "Duration",
+        "save": "Allow saving in chat",
+        "video_format": "Video format",
+        "audio_only": "Audio only",
+        "with_sound": "Video with sound",
+        "history": "Edit history",
+        "tools": "Chat tools",
+        "open_chat": "Open a conversation first",
+        "unavailable": "Tool unavailable",
+        "speed": "Playback speed",
+        "close": "Close"
     },
     "send_override_dialog": {
         "title": "Send media as {type}",

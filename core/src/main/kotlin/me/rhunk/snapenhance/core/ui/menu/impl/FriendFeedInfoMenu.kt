@@ -1,5 +1,7 @@
 package me.rhunk.snapenhance.core.ui.menu.impl
 
+import me.rhunk.snapenhance.core.ui.menu.luna.MenuGroup
+import me.rhunk.snapenhance.core.ui.menu.luna.MenuAction
 import android.content.DialogInterface
 import android.content.res.Resources
 import android.graphics.BitmapFactory
@@ -31,12 +33,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -64,7 +62,6 @@ import me.rhunk.snapenhance.core.ui.children
 import me.rhunk.snapenhance.core.ui.menu.AbstractMenu
 import me.rhunk.snapenhance.core.ui.randomTag
 import me.rhunk.snapenhance.core.ui.triggerRootCloseTouchEvent
-import me.rhunk.snapenhance.core.util.ktx.isDarkTheme
 import java.net.HttpURLConnection
 import java.net.URL
 import java.text.DateFormat
@@ -391,56 +388,19 @@ class FriendFeedInfoMenu : AbstractMenu() {
 
     @Composable
     private fun MenuElement(
-        index: Int,
         icon: ImageVector,
         text: String,
         onClick: () -> Unit,
         onLongClick: (() -> Unit)? = null,
         content: @Composable RowScope.() -> Unit = {}
     ) {
-        if (index > 0) {
-            Spacer(modifier = Modifier
-                .height(1.dp)
-                .background(remember {
-                    if (context.androidContext.isDarkTheme()) Color(0x1affffff) else Color(
-                        0xffeeeeee
-                    )
-                })
-                .fillMaxWidth())
-        }
-        Surface(
-            color = Color(context.userInterface.actionSheetBackground),
-            contentColor = Color(context.userInterface.colorPrimary),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .pointerInput(Unit) {
-                        detectTapGestures(
-                            onLongPress = {
-                                onLongClick?.invoke()
-                            },
-                            onTap = {
-                                onClick()
-                            }
-                        )
-                    }
-                    .heightIn(min = 55.dp)
-                    .padding(start = 16.dp, end = 16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(icon, contentDescription = null, modifier = Modifier
-                    .size(32.dp)
-                    .padding(end = 8.dp))
-                Text(
-                    text = text,
-                    modifier = Modifier.weight(1f),
-                    lineHeight = 18.sp,
-                    fontSize = 16.sp,
-                )
-                content()
-            }
-        }
+        MenuAction(
+            icon = icon, label = text, modifier = Modifier
+                .pointerInput(onClick, onLongClick) {
+                    detectTapGestures(onLongPress = { onLongClick?.invoke() }, onTap = { onClick() })
+                },
+            trailing = content
+        )
     }
 
     private val recyclerViewTag = randomTag()
@@ -596,14 +556,10 @@ class FriendFeedInfoMenu : AbstractMenu() {
 
         @Composable
         fun ComposeFriendFeedMenu() {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                var elementIndex by remember { mutableIntStateOf(0) }
+            MenuGroup {
 
                 if (friendFeedMenuOptions.contains("conversation_info")) {
                     MenuElement(
-                        remember { elementIndex++ },
                         removeRedEyeIconStyle,
                         translation["preview"],
                         onClick = {
@@ -632,7 +588,6 @@ class FriendFeedInfoMenu : AbstractMenu() {
                     }
 
                     MenuElement(
-                        remember { elementIndex++ },
                         icon = ruleFeature.ruleType.icon,
                         text = context.translation[ruleFeature.ruleType.translateOptionKey(ruleState.key)],
                         onClick = {
@@ -651,7 +606,6 @@ class FriendFeedInfoMenu : AbstractMenu() {
 
                 if (friendFeedMenuOptions.contains("mark_snaps_as_seen")) {
                     MenuElement(
-                        remember { elementIndex++ },
                         editNoteIconStyle,
                         translation["mark_snaps_as_seen"],
                         onClick = {
@@ -667,7 +621,6 @@ class FriendFeedInfoMenu : AbstractMenu() {
                     val markAsSeenTranslation = remember { context.translation.getCategory("mark_as_seen") }
 
                     MenuElement(
-                        remember { elementIndex++ },
                         removeRedEyeIconStyle,
                         translation["mark_stories_as_seen_locally"],
                         onClick = {
@@ -701,13 +654,7 @@ class FriendFeedInfoMenu : AbstractMenu() {
 
         viewConsumer(
             createComposeView(actionSheetItemsContainer.context) {
-                CompositionLocalProvider(
-                    LocalTextStyle provides LocalTextStyle.current.merge(TextStyle(fontFamily = FontFamily(
-                        Font(context.userInterface.getFontResource(600) ?: throw IllegalStateException("Avenir Next font not found"), FontWeight.Medium)
-                    )))
-                ) {
-                    ComposeFriendFeedMenu()
-                }
+                ComposeFriendFeedMenu()
             }.apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,

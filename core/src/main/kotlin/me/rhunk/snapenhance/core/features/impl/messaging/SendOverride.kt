@@ -1,21 +1,10 @@
 package me.rhunk.snapenhance.core.features.impl.messaging
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import me.rhunk.snapenhance.core.ui.menu.luna.SendMenu
+import me.rhunk.snapenhance.core.ui.menu.luna.selectedDuration
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Photo
-import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import me.rhunk.snapenhance.common.data.ContentType
 import me.rhunk.snapenhance.common.ui.createComposeAlertDialog
 import me.rhunk.snapenhance.common.util.protobuf.ProtoEditor
@@ -29,15 +18,12 @@ import me.rhunk.snapenhance.core.features.impl.experiments.MediaFilePicker
 import me.rhunk.snapenhance.core.messaging.MessageSender
 import me.rhunk.snapenhance.core.util.ktx.getObjectFieldOrNull
 import java.util.Locale
-import kotlin.time.DurationUnit
-import kotlin.time.toDuration
 
 
 class SendOverride : Feature("Send Override") {
     private var selectedType by mutableStateOf("SNAP")
     private var customDuration by mutableFloatStateOf(10f)
 
-    @OptIn(ExperimentalLayoutApi::class)
     override fun init() {
         val stripMediaMetadata = context.config.messaging.stripMediaMetadata.get()
         var postSavePolicy: Int? = null
@@ -240,138 +226,20 @@ class SendOverride : Feature("Send Override") {
 
             context.runOnUiThread {
                 createComposeAlertDialog(context.mainActivity!!) { alertDialog ->
-                    val mainTranslation = remember {
-                        context.translation.getCategory("send_override_dialog")
-                    }
-
-                    @Composable
-                    fun ActionTile(
-                        modifier: Modifier = Modifier,
-                        selected: Boolean = false,
-                        icon: ImageVector,
-                        title: String,
-                        onClick: () -> Unit
-                    ) {
-                        Card(
-                            modifier = modifier,
-                            onClick = onClick,
-                            elevation = if (selected) CardDefaults.elevatedCardElevation(disabledElevation = 3.dp) else CardDefaults.cardElevation(),
-                            colors = if (selected) CardDefaults.elevatedCardColors() else CardDefaults.cardColors()
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .padding(16.dp)
-                                    .size(75.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Icon(icon, contentDescription = title, modifier = Modifier
-                                    .size(32.dp)
-                                    .padding(4.dp))
-                                Text(title, modifier = Modifier.fillMaxWidth(), fontSize = 12.sp, fontWeight = FontWeight.Light, softWrap = true, lineHeight = 14.sp, textAlign = TextAlign.Center)
+                    SendMenu(
+                        text = context.translation::get,
+                        mode = selectedType,
+                        duration = customDuration,
+                        onMode = { selectedType = it },
+                        onDuration = { customDuration = it },
+                        onCancel = { alertDialog.dismiss() },
+                        onSend = {
+                            alertDialog.dismiss()
+                            if (sendMedia(selectedType, selectedDuration(selectedType, customDuration))) {
+                                event.invokeOriginal()
                             }
                         }
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        val translation = remember {
-                            context.translation.getCategory("features.options.gallery_media_send_override")
-                        }
-
-                        Text(fontSize = 20.sp, fontWeight = FontWeight.Medium, text = "Send as ${
-                            translation[selectedType]}", modifier = Modifier.padding(5.dp))
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly
-                        ) {
-                            ActionTile(selected = selectedType == "ORIGINAL", icon = Icons.Rounded.Photo, title =
-                            translation["ORIGINAL"]) {
-                                selectedType = "ORIGINAL"
-                            }
-                            ActionTile(selected = selectedType == "SNAP" || selectedType == "SAVEABLE_SNAP", icon = Icons.Rounded.PhotoCamera, title = translation["SNAP"]) {
-                                selectedType = "SNAP"
-                            }
-                            ActionTile(selected = selectedType == "NOTE", icon = Icons.Rounded.MusicNote, title = translation["NOTE"]) {
-                                selectedType = "NOTE"
-                            }
-                        }
-
-                        fun convertDuration(duration: Float): Int? {
-                            return when  {
-                                duration in -2f..-1f -> 100
-                                duration in -1f..-0f -> 250
-                                duration in -0f..1f -> 500
-                                duration >= 11f -> null
-                                else -> ((duration * 1000).toInt() / 1000) * 1000
-                            }
-                        }
-
-                        when (selectedType) {
-                            "SNAP", "SAVEABLE_SNAP" -> {
-                                fun toggleSaveable() {
-                                    selectedType = if (selectedType == "SAVEABLE_SNAP") "SNAP" else "SAVEABLE_SNAP"
-                                }
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().clickable {
-                                        toggleSaveable()
-                                    },
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ){
-                                    Checkbox(
-                                        checked = selectedType == "SAVEABLE_SNAP",
-                                        onCheckedChange = {
-                                            toggleSaveable()
-                                        }
-                                    )
-                                    Text(text = mainTranslation["saveable_snap_hint"], lineHeight = 15.sp)
-                                }
-                                Column(
-                                    modifier = Modifier.padding(start = 8.dp)
-                                ) {
-                                    Text(
-                                        text = mainTranslation.format("duration",
-                                            "duration" to (convertDuration(customDuration)?.toDuration(DurationUnit.MILLISECONDS)?.toString(DurationUnit.SECONDS, 2) ?: mainTranslation["unlimited_duration"])
-                                        )
-                                    )
-                                    Slider(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        enabled = selectedType != "SAVEABLE_SNAP",
-                                        value = customDuration,
-                                        onValueChange = {
-                                            customDuration = it
-                                        },
-                                        valueRange = -2f..11f,
-                                    )
-                                }
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            OutlinedButton(onClick = {
-                                alertDialog.dismiss()
-                            }) {
-                                Text(context.translation["button.cancel"])
-                            }
-                            Button(onClick = {
-                                alertDialog.dismiss()
-                                if (sendMedia(selectedType, if (selectedType != "SAVEABLE_SNAP" ) convertDuration(customDuration) else null)) {
-                                    event.invokeOriginal()
-                                }
-                            }) {
-                                Text(context.translation["button.send"])
-                            }
-                        }
-                    }
+                    )
                 }.show()
             }
         }

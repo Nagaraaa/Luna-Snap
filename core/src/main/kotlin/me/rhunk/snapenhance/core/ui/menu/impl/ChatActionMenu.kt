@@ -1,10 +1,12 @@
 package me.rhunk.snapenhance.core.ui.menu.impl
 
+import me.rhunk.snapenhance.core.ui.menu.luna.Night
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.ShapeDrawable
 import android.view.Gravity
 import android.view.View
+import androidx.compose.ui.graphics.toArgb
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.Button
@@ -48,7 +50,7 @@ class ChatActionMenu : AbstractMenu() {
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply {
                 this@ChatActionMenu.context.userInterface.apply {
-                    background = createRoundedBackground(actionSheetBackground, 16F, true)
+                    background = createRoundedBackground(Night.card.toArgb(), dpToPx(16).toFloat(), true)
                 }
                 setMargins(chatActionMenuItemMargin, 0, chatActionMenuItemMargin, defaultGap)
             }
@@ -93,14 +95,14 @@ class ChatActionMenu : AbstractMenu() {
                     ).apply {
                         height = 1
                     }
-                    setBackgroundColor(0x1A000000)
+                    setBackgroundColor(Night.line.toArgb())
                 })
             }
 
             with(button) {
                 this@ChatActionMenu.context.userInterface.apply {
-                    background = createRoundedBackground(actionSheetBackground, 16F, true)
-                    setTextColor(colorPrimary)
+                    background = createRoundedBackground(Night.card.toArgb(), dpToPx(16).toFloat(), true)
+                    setTextColor(Night.snow.toArgb())
                     typeface = this@ChatActionMenu.context.userInterface.avenirNextTypeface
                 }
                 isAllCaps = false

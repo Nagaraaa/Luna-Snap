@@ -1,5 +1,7 @@
 package me.rhunk.snapenhance.core.features.impl.ui
 
+import me.rhunk.snapenhance.core.ui.menu.luna.ToolMenu
+import me.rhunk.snapenhance.core.ui.menu.luna.ToolSection
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.view.Gravity
@@ -7,29 +9,10 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.times
 import me.rhunk.snapenhance.common.scripting.ui.EnumScriptInterface
 import me.rhunk.snapenhance.common.scripting.ui.InterfaceManager
 import me.rhunk.snapenhance.common.scripting.ui.ScriptInterface
@@ -140,63 +123,22 @@ class ConversationToolbox : Feature("Conversation Toolbox") {
 
     private fun openToolbox() {
         val openedConversationId = context.feature(Messaging::class).openedConversationUUID?.toString() ?: run {
-            context.shortToast("You must open a conversation first")
+            context.shortToast(context.translation["luna_menu.open_chat"])
             return
         }
 
         createComposeAlertDialog(context.mainActivity!!) { alertDialog ->
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(
-                        min = 100.dp,
-                        max = LocalConfiguration.current.screenHeightDp * 0.8f.dp
-                    )
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Text("Conversation Toolbox", fontSize = 20.sp, modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(10.dp), textAlign = TextAlign.Center)
-                Spacer(modifier = Modifier.height(10.dp))
-
+            ToolMenu(context.translation::get, onClose = { alertDialog.dismiss() }) {
                 composableList.reversed().forEach { (title, filter, composable) ->
                     if (!filter(openedConversationId)) return@forEach
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(5.dp),
-                        shape = MaterialTheme.shapes.medium
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .clickable {
-                                    expandedComposableCache[title] = !(expandedComposableCache[title] ?: false)
-                                }
-                                .fillMaxWidth()
-                                .padding(10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Image(
-                                imageVector = if (expandedComposableCache[title] == true) Icons.Rounded.KeyboardArrowDown else Icons.Rounded.KeyboardArrowUp,
-                                contentDescription = null,
-                                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
-                            )
-                            Text(title, fontSize = 16.sp, fontStyle = FontStyle.Italic)
-                        }
-                        if (expandedComposableCache[title] == true) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(10.dp)
-                            ) {
-                                runCatching {
-                                    composable(alertDialog, openedConversationId)
-                                }.onFailure { throwable ->
-                                    Text("Failed to load composable: ${throwable.message}")
-                                    context.log.error("Failed to load composable: ${throwable.message}", throwable)
-                                }
-                            }
+                    ToolSection(title, expandedComposableCache[title] == true, toggle = {
+                        expandedComposableCache[title] = !(expandedComposableCache[title] ?: false)
+                    }) {
+                        runCatching {
+                            composable(alertDialog, openedConversationId)
+                        }.onFailure { throwable ->
+                            Text(context.translation["luna_menu.unavailable"])
+                            context.log.error("Failed to load composable: ${throwable.message}", throwable)
                         }
                     }
                 }

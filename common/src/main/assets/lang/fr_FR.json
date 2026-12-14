@@ -1394,16 +1394,16 @@
         "stealth_mode": "Mode furtif",
         "auto_download_blacklist": "Liste noire des téléchargements automatiques",
         "anti_auto_save": "Empêcher l'enregistrement automatique",
-        "mark_snaps_as_seen": "Marquer les Snaps comme vu",
+        "mark_snaps_as_seen": "Marquer les Snaps comme vus",
         "mark_stories_as_seen_locally": "Marquer localement les Stories comme vues"
     },
     "chat_action_menu": {
         "preview_button": "Aperçu",
         "download_button": "Télécharger",
-        "delete_logged_message_button": "Supprimer le message enregistré",
+        "delete_logged_message_button": "Supprimer la copie locale",
         "convert_message": "Convertir le message",
         "edit_message": "Modifier le message",
-        "show_chat_edit_history": "Afficher l'historique des modifications du chat"
+        "show_chat_edit_history": "Historique des modifications"
     },
     "opera_context_menu": {
         "download": "Télécharger les médias",
@@ -1757,6 +1757,23 @@
         "scButtonColor": "Couleur du bouton Snapchat",
         "tabTextColor": "Couleur du texte de l'onglet",
         "statusBarForeground": "Couleur de premier plan de la barre d'état"
+    },
+    "luna_menu": {
+        "send": "Mode d’envoi",
+        "ORIGINAL": "Chat",
+        "SNAP": "Snap",
+        "NOTE": "Vocal",
+        "duration": "Durée",
+        "save": "Enregistrable dans le chat",
+        "video_format": "Format vidéo",
+        "audio_only": "Audio seul",
+        "with_sound": "Vidéo avec son",
+        "history": "Modifications",
+        "tools": "Outils du chat",
+        "open_chat": "Ouvre une conversation",
+        "unavailable": "Outil indisponible",
+        "speed": "Vitesse de lecture",
+        "close": "Fermer"
     },
     "send_override_dialog": {
         "title": "Envoyer des médias en tant que {type}",
