@@ -32,7 +32,11 @@ Sous Linux et macOS, remplace `.\gradlew.bat` par `./gradlew`.
 .\gradlew.bat :app:lintArmv8Debug :core:lintDebug :common:lintDebug :mapper:lintDebug :manager:lintDebug
 ```
 
-Les tests locaux couvrent notamment les profils, les scripts, les sauvegardes et la copie des médias. Ils ne valident pas la compatibilité avec Snapchat.
+Les tests couvrent les profils, les scripts, les sauvegardes, les médias et les préférences par conversation. La compatibilité avec Snapchat reste à vérifier sur chaque version.
+
+## Captures de la documentation
+
+Utilise uniquement l’émulateur avec des données fictives. Vérifie la barre d’état, les noms et les métadonnées avant publication. Aucune capture d’un téléphone personnel ne doit entrer dans le dépôt.
 
 ## Modules
 

@@ -10,9 +10,17 @@ Utilise le signalement privé de GitHub s’il est disponible dans l’onglet **
 
 [Snapchat classe les émulateurs, SnapEnhance et SE Extended parmi les outils non autorisés](https://help.snapchat.com/hc/fr-fr/articles/7012343686932-Puis-je-utiliser-des-applications-et-modules-tiers-avec-Snapchat). Un compte peut être bloqué, même s’il sert uniquement aux tests.
 
-## Sélection d’amis
+## Actions sur les amis
 
-Si un filtre masque un ami sélectionné, Luna Snap bloque la confirmation. Modifier la sélection annule la confirmation précédente.
+**Protéger mes amis** est activé par défaut dans **Fonctions → Général**. Ce réglage bloque les ajouts et retraits lancés par Luna et conserve les confirmations de retrait et de blocage. Les boutons natifs de Snapchat restent disponibles. Importer des réglages ne peut pas désactiver cette protection.
+
+Luna vérifie le compte avant une action. Si un filtre masque un ami sélectionné ou si la sélection change, la confirmation précédente devient invalide.
+
+## Préférences d’envoi
+
+**Retenir pour ce chat** mémorise le mode et la durée dans le stockage privé de l’application hôte. La clé est une empreinte du compte et de la conversation. Le préréglage ne contient ni nom, ni message, ni média.
+
+Le choix reste manuel. Les envois à plusieurs conversations ne reprennent aucun préréglage. Pour oublier un choix, décoche l’option dans **Luna Dock → Réglage du chat**, puis valide.
 
 ## Scripts locaux
 
